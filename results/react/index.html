@@ -998,7 +998,7 @@ main code{font-family:var(--mono);font-size:.88em;letter-spacing:var(--tracking-
 .sub-h+.scroll,.sub-h+.legend{margin-top:clamp(20px,2.6vw,30px)}
 .rsec .head+.scroll,.rsec .head+.notes,.rsec .head+.kv{margin-top:clamp(36px,5vw,60px)}
 .after+.scroll{margin-top:clamp(24px,3vw,38px)}
-.rt td.w{font-family:var(--sans);font-weight:var(--w-regular);font-size:var(--text-5);line-height:var(--leading-snug);letter-spacing:0;color:var(--ink-2)}   /* a cell of words */
+.rt td.w{font-family:var(--sans);font-weight:var(--w-regular);font-size:var(--text-5);line-height:var(--leading-snug);letter-spacing:0;color:var(--ink-2)}   /* a cell of words. Words with elements among them (code, a link) stand in one span: on a phone the cell is a flex row, and without the span each element and each run of text between two of them is an item of that row, side by side and never wrapping */
 .rt .bad{color:var(--red)}
 @media (max-width:759px){
   .rt,.rt tbody,.rt tfoot{display:block}
@@ -1395,7 +1395,7 @@ figure{margin:0}
             <tr><th scope="row">Build the react package</th><td class="w" data-l="what">React's own Rollup build, development and production</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
             <tr><th scope="row">Load the development build</th><td class="w" data-l="what">The entry, the JSX runtimes and the compiler runtime; the exported names are held against the original's</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
             <tr><th scope="row">Load the production build</th><td class="w" data-l="what">The same, built for production</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
-            <tr><th scope="row">Load the server build, production</th><td class="w" data-l="what">The entry and the JSX runtimes under the <code>react-server</code> condition</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Load the server build, production</th><td class="w" data-l="what"><span>The entry and the JSX runtimes under the <code>react-server</code> condition</span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
             <tr><th scope="row">Load the server build, development</th><td class="w" data-l="what">The same, built for development</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
           </tbody>
           <tfoot>
