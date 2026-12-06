@@ -5,6 +5,9 @@ The project page of *nanolize*: https://nvlabs.github.io/nanolize/
 This branch (`project-page`) holds the page's sources and the built page. GitHub Pages serves the branch's root as it
 is (Settings, Pages: deploy from the branch `project-page`, folder `/`).
 
+The folder `doc/` is the built documentation site, https://nvlabs.github.io/nanolize/doc. Its sources are on the branch
+`doc`, whose README says how to build it and how to replace this folder. Nothing else on this branch reads it.
+
 ## Change the page
 
 1. Edit the sources (the table below says which file holds what).

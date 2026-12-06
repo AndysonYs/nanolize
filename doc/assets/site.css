@@ -1,0 +1,363 @@
+/* nanolize type. Three families, all open-licensed (SIL OFL 1.1) variable fonts, hosted by the site itself.
+   The model is Anthropic's own type: a serif for headlines, a sans for text and interface, a mono for readouts.
+   Anthropic's faces (Anthropic Serif, Sans and Mono; before them Tiempos and Styrene) are not open, so these are
+   the nearest open ones, set the way Anthropic sets its own: a fixed optical size and a little extra weight for
+   display, wider letter spacing for small text, and no synthesised bold or italic.
+   The files in fonts/ are Fontsource's (packages, versions and checksums: fonts.py); nothing is loaded from another host.
+   Each family comes in two files, Latin and extended Latin, and a browser fetches the second only when a page has
+   such letters (names like Dvořák or Łukasz). The serif also has an italic, for emphasis inside a headline. */
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-opsz-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* ----- families. The Latin face comes first; Chinese falls to the reader's own system face, serif with serif,
+     sans with sans, so a Chinese page needs no download. ----- */
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+
+  /* ----- sizes for text: nine steps (the homepage has twenty-one values today) ----- */
+  --text-1:.6875rem;   /* 11px  tags inside diagrams */
+  --text-2:.75rem;     /* 12px  mono labels */
+  --text-3:.8125rem;   /* 13px  mono readouts, badges */
+  --text-4:.875rem;    /* 14px  small text, terminal lines */
+  --text-5:.9375rem;   /* 15px  navigation, small buttons, notes */
+  --text-6:1.0625rem;  /* 17px  body */
+  --text-7:1.1875rem;  /* 19px  item titles */
+  --text-8:1.3125rem;  /* 21px  panel titles */
+  --text-9:1.5rem;     /* 24px  minor headings */
+  /* ----- sizes for display: steps that grow with the window. The two small ones are the homepage's since design 23:
+     its statement and its section headlines stand clearly under its headline. A repository's page keeps
+     --display-3 for its headline and --display-2 for its section headlines. ----- */
+  --display-s1:clamp(1.375rem,2.5vw,2.125rem); /* the homepage's statement, 22 to 34px */
+  --display-s2:clamp(1.625rem,3.1vw,2.75rem);  /* the homepage's section headlines, 26 to 44px */
+  --display-1:clamp(1.75rem,3.9vw,3rem);       /* big numbers */
+  --display-2:clamp(1.75rem,4.3vw,3.6rem);     /* a repository page's section headlines (the statement, until design 22) */
+  --display-3:clamp(2.1rem,5.2vw,4rem);        /* a repository page's headline (section headlines, until design 22) */
+  --display-4:clamp(2.75rem,7.2vw,5.9rem);     /* the page's headline */
+
+  /* ----- line height, letter spacing, weight ----- */
+  --leading-flat:1; --leading-display:1.08; --leading-snug:1.3; --leading-lede:1.45; --leading-label:1.5; --leading-body:1.55; --leading-code:1.9;
+  --tracking-display:-.02em; --tracking-tight:-.015em; --tracking-normal:0; --tracking-small:.01em; --tracking-micro:.018em; --tracking-wide:.06em;
+  --w-regular:400; --w-medium:500; --w-semibold:600; --w-bold:700;
+
+  /* ----- the serif at display sizes. Left to itself the font would pick its finest cut (optical size 60) for a
+     headline; fixed at 24 and a little heavier, it stands sturdier and wider, nearer Anthropic's serif, and its
+     thin strokes hold on a dark ground. ----- */
+  --serif-display-opsz:24; --serif-display-weight:430;
+}
+body{font-synthesis:none}      /* no bold or italic made up by the browser: every style shown is a real font */
+
+/* ----- roles: what each kind of text is set in ----- */
+.t-hero,.t-headline,.t-statement,.t-number,.t-lede{font-family:var(--serif);font-weight:var(--serif-display-weight);font-variation-settings:"opsz" var(--serif-display-opsz);letter-spacing:var(--tracking-display)}
+.t-hero{font-size:var(--display-4);line-height:1.06}
+.t-headline{font-size:var(--display-3);line-height:var(--leading-display)}
+.t-statement{font-size:var(--display-2);line-height:1.18;letter-spacing:-.014em}
+/* a lede the way Anthropic opens a page: one sentence in the bold sans, the rest in the serif */
+.t-lede{font-size:var(--display-2);line-height:1.2;letter-spacing:-.012em}
+.t-lede b{font-family:var(--sans);font-weight:var(--w-bold);font-variation-settings:normal;letter-spacing:-.025em}
+.t-number{font-size:var(--display-1);line-height:var(--leading-flat);font-variant-numeric:tabular-nums}
+.t-title{font-family:var(--sans);font-weight:var(--w-medium);font-size:var(--text-8);line-height:1.1;letter-spacing:-.02em}
+.t-item{font-family:var(--sans);font-weight:var(--w-medium);font-size:var(--text-7);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
+.t-body{font-family:var(--sans);font-weight:var(--w-regular);font-size:var(--text-6);line-height:var(--leading-body)}
+.t-small{font-family:var(--sans);font-weight:var(--w-regular);font-size:var(--text-5);line-height:var(--leading-body)}
+.t-button{font-family:var(--sans);font-weight:var(--w-semibold);font-size:var(--text-6);line-height:1}
+.t-label{font-family:var(--mono);font-weight:var(--w-regular);font-size:var(--text-2);line-height:var(--leading-label);letter-spacing:var(--tracking-small)}
+.t-micro{font-family:var(--mono);font-weight:var(--w-regular);font-size:var(--text-1);line-height:var(--leading-label);letter-spacing:var(--tracking-micro)}
+.t-readout{font-family:var(--mono);font-weight:var(--w-medium);font-size:var(--text-3);line-height:1.35;letter-spacing:var(--tracking-small);font-variant-numeric:tabular-nums}
+.t-code{font-family:var(--mono);font-weight:var(--w-regular);font-size:var(--text-4);line-height:var(--leading-code)}
+
+/* nanolize colours. Generated by design/palette.py from five seeds; change the seeds there, not the values here.
+   Twelve steps a colour: 1-2 backgrounds, 3-5 component backgrounds, 6-8 borders, 9-10 solid fills, 11-12 text.
+   The dark theme is the default (the homepage); .theme-light or data-theme="light" on any element turns its inside light. */
+
+:root, .theme-dark, [data-theme="dark"] {
+  color-scheme: dark;
+  --gray-1: #050607; --gray-2: #0C0E10; --gray-3: #16181B; --gray-4: #1F2224; --gray-5: #272A2D; --gray-6: #323538; --gray-7: #414448; --gray-8: #5B5F62; --gray-9: #6B6E72; --gray-10: #787C7F; --gray-11: #B1B4B8; --gray-12: #ECEEF0;
+  --gray-a1: rgba(0, 0, 0, 0); --gray-a2: rgba(194, 222, 250, 0.037); --gray-a3: rgba(215, 228, 254, 0.081); --gray-a4: rgba(227, 245, 255, 0.117); --gray-a5: rgba(226, 240, 254, 0.154); --gray-a6: rgba(232, 243, 254, 0.198); --gray-a7: rgba(233, 242, 254, 0.263); --gray-a8: rgba(239, 249, 255, 0.367); --gray-a9: rgba(241, 247, 255, 0.432); --gray-a10: rgba(243, 250, 255, 0.484); --gray-a11: rgba(246, 250, 255, 0.714); --gray-a12: rgba(251, 253, 255, 0.94);   /* the same grays as tints, for lines and fills over a picture */
+  --green-1: #040702; --green-2: #090D06; --green-3: #131E09; --green-4: #1C2F03; --green-5: #273E08; --green-6: #334F0D; --green-7: #3F6114; --green-8: #4C7614; --green-9: #76B900; --green-10: #81C521; --green-11: #8BCE37; --green-12: #CAF0A7;
+  --green-contrast: #1B2611;   /* text on --green-9 */
+  --red-1: #0A0404; --red-2: #120707; --red-3: #2F0409; --red-4: #46000C; --red-5: #590515; --red-6: #6D1722; --red-7: #8A2A33; --red-8: #B73C47; --red-9: #E6364E; --red-10: #F5465A; --red-11: #FF9597; --red-12: #FFD3D2;
+  --red-contrast: #FFFFFF;   /* text on --red-9 */
+  --yellow-1: #070602; --yellow-2: #0F0C04; --yellow-3: #1F1800; --yellow-4: #2B2200; --yellow-5: #392E00; --yellow-6: #4A3D00; --yellow-7: #605110; --yellow-8: #7D6A1D; --yellow-9: #FDD506; --yellow-10: #FFE16A; --yellow-11: #F5CF1B; --yellow-12: #F8EAB3;
+  --yellow-contrast: #282109;   /* text on --yellow-9 */
+  --blue-1: #02060F; --blue-2: #030B17; --blue-3: #021A38; --blue-4: #002751; --blue-5: #013569; --blue-6: #0E447E; --blue-7: #1E5797; --blue-8: #296DB9; --blue-9: #248FFF; --blue-10: #499DFF; --blue-11: #7AB6FF; --blue-12: #CCE3FF;
+  --blue-contrast: #142234;   /* text on --blue-9 */
+
+  /* ----- what the pages ask for, by job. The names on the left are the ones src/base.html already uses. ----- */
+  --bg: var(--gray-1); --panel: var(--gray-2);
+  --card: linear-gradient(180deg, var(--gray-2), color-mix(in oklab, var(--gray-2), var(--gray-1))); --nav-bg: color-mix(in srgb, var(--bg) 70%, transparent);
+  --line-2: var(--gray-a3); --line: var(--gray-a4); --line-strong: var(--gray-a6);
+  --ink: var(--gray-12); --ink-2: var(--gray-11); --ink-sub: var(--gray-11); --ink-3: #7F8386; --mute: var(--gray-8);
+  --grad-a: #FFFFFF; --grad-b: var(--gray-10);
+  --green: var(--green-9); --green-f: var(--green-9);
+  --red: var(--red-11); --red-f: var(--red-9); --red-ink: var(--red-12);
+  --hi: 255,255,255; --g: 118,185,0; --r: 230,54,78;   /* triples, for rgba(var(--g), .08) */
+
+  /* ----- states in the product: a soft ground, a border, coloured text, a solid fill and the text on it ----- */
+  --ok-soft: var(--green-3); --ok-line: var(--green-7); --ok-text: var(--green-11); --ok: var(--green-9); --on-ok: var(--green-contrast);
+  --bad-soft: var(--red-3); --bad-line: var(--red-7); --bad-text: var(--red-11); --bad: var(--red-9); --on-bad: var(--red-contrast);
+  --warn-soft: var(--yellow-3); --warn-line: var(--yellow-7); --warn-text: var(--yellow-11); --warn: var(--yellow-9); --on-warn: var(--yellow-contrast);
+  --info-soft: var(--blue-3); --info-line: var(--blue-7); --info-text: var(--blue-11); --info: var(--blue-9); --on-info: var(--blue-contrast);
+  --pick-soft: var(--blue-3); --pick-line: var(--blue-7); --pick-text: var(--blue-11); --pick: var(--blue-9); --on-pick: var(--blue-contrast);
+}
+
+.theme-light, [data-theme="light"] {
+  color-scheme: light;
+  --gray-1: #FBFDFE; --gray-2: #F7F9FB; --gray-3: #EEF0F3; --gray-4: #E6E9EB; --gray-5: #DFE1E4; --gray-6: #D7DADC; --gray-7: #CBCED1; --gray-8: #B8BBBF; --gray-9: #898C90; --gray-10: #7E8286; --gray-11: #606468; --gray-12: #1D2022;
+  --gray-a1: rgba(0, 0, 0, 0); --gray-a2: rgba(1, 3, 66, 0.016); --gray-a3: rgba(1, 3, 42, 0.052); --gray-a4: rgba(1, 15, 28, 0.084); --gray-a5: rgba(1, 3, 22, 0.112); --gray-a6: rgba(1, 10, 18, 0.144); --gray-a7: rgba(1, 8, 20, 0.192); --gray-a8: rgba(0, 6, 18, 0.267); --gray-a9: rgba(0, 5, 12, 0.455); --gray-a10: rgba(0, 7, 14, 0.499); --gray-a11: rgba(0, 5, 11, 0.618); --gray-a12: rgba(0, 3, 5, 0.885);   /* the same grays as tints, for lines and fills over a picture */
+  --green-1: #FBFDF9; --green-2: #F6FBF2; --green-3: #E3FBD0; --green-4: #D2F7B1; --green-5: #C0EE95; --green-6: #AEE27B; --green-7: #97D05B; --green-8: #7ABD0F; --green-9: #76B900; --green-10: #6EAC0E; --green-11: #4B7800; --green-12: #2C440F;
+  --green-contrast: #1B2611;   /* text on --green-9 */
+  --red-1: #FFFCFC; --red-2: #FFF7F7; --red-3: #FFEAEA; --red-4: #FFDCDB; --red-5: #FFCECD; --red-6: #FEBDBD; --red-7: #F6A9A9; --red-8: #ED8E90; --red-9: #E6364E; --red-10: #D13046; --red-11: #D11A3D; --red-12: #67121E;
+  --red-contrast: #FFFFFF;   /* text on --red-9 */
+  --yellow-1: #FEFDF9; --yellow-2: #FFFBEC; --yellow-3: #FFF6D5; --yellow-4: #FFEFB4; --yellow-5: #FFE583; --yellow-6: #F3D76B; --yellow-7: #E1C867; --yellow-8: #CEB13A; --yellow-9: #FDD506; --yellow-10: #F0CB24; --yellow-11: #816B00; --yellow-12: #443C20;
+  --yellow-contrast: #282109;   /* text on --yellow-9 */
+  --blue-1: #FBFDFF; --blue-2: #F5FAFF; --blue-3: #E9F3FF; --blue-4: #DDECFF; --blue-5: #CBE2FF; --blue-6: #B4D5FE; --blue-7: #9AC4F9; --blue-8: #72ACF3; --blue-9: #248FFF; --blue-10: #2283EA; --blue-11: #156DC7; --blue-12: #073463;
+  --blue-contrast: #142234;   /* text on --blue-9 */
+
+  /* ----- what the pages ask for, by job. The names on the left are the ones src/base.html already uses. ----- */
+  --bg: var(--gray-2); --panel: #FFFFFF;
+  --card: var(--panel); --nav-bg: color-mix(in srgb, var(--bg) 70%, transparent);
+  --line-2: var(--gray-a4); --line: var(--gray-a5); --line-strong: var(--gray-a7);
+  --ink: var(--gray-12); --ink-2: var(--gray-11); --ink-sub: var(--gray-11); --ink-3: #686C70; --mute: var(--gray-8);
+  --grad-a: var(--gray-12); --grad-b: var(--gray-11);
+  --green: var(--green-11); --green-f: var(--green-9);
+  --red: var(--red-11); --red-f: var(--red-9); --red-ink: var(--red-12);
+  --hi: 29,32,34; --g: 118,185,0; --r: 230,54,78;   /* triples, for rgba(var(--g), .08) */
+
+  /* ----- states in the product: a soft ground, a border, coloured text, a solid fill and the text on it ----- */
+  --ok-soft: var(--green-3); --ok-line: var(--green-7); --ok-text: var(--green-11); --ok: var(--green-9); --on-ok: var(--green-contrast);
+  --bad-soft: var(--red-3); --bad-line: var(--red-7); --bad-text: var(--red-11); --bad: var(--red-9); --on-bad: var(--red-contrast);
+  --warn-soft: var(--yellow-3); --warn-line: var(--yellow-7); --warn-text: var(--yellow-11); --warn: var(--yellow-9); --on-warn: var(--yellow-contrast);
+  --info-soft: var(--blue-3); --info-line: var(--blue-7); --info-text: var(--blue-11); --info: var(--blue-9); --on-info: var(--blue-contrast);
+  --pick-soft: var(--blue-3); --pick-line: var(--blue-7); --pick-text: var(--blue-11); --pick: var(--blue-9); --on-pick: var(--blue-contrast);
+}
+
+/* The documentation site of nanolize. Type and colour are the project's own (design/type.css and design/colors.css,
+   which stand before this file in the built style sheet): a serif for headlines, a sans for text, a mono for code and
+   labels; gray and green in the ordinary way, blue for what is selected and for links, yellow for a caution.
+   Dark is the default, as on the project page; data-theme="light" on <html> turns the page light. */
+:root{ --lime:#C4F06E; --top:60px; --side:272px; --toc:224px; --sky:#050607 }
+[data-theme="light"]{ --lime:#4B7800 }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 20px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--text-6);line-height:var(--leading-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,pre,table,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.m{font-family:var(--mono);font-size:var(--text-2);line-height:var(--leading-label);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--ink-3)}
+.skip{position:absolute;left:16px;top:-60px;z-index:40;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:var(--w-semibold)}
+.skip:focus{top:10px}
+
+/* ---------- the bar on top ---------- */
+.top{position:sticky;top:0;z-index:20;height:var(--top);background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line-2)}
+.top-in{display:flex;align-items:center;gap:14px;height:100%;max-width:1440px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.mark{display:inline-flex;align-items:center;gap:.42em;font-size:1.125rem;line-height:1;white-space:nowrap;color:var(--ink);margin-right:auto}
+.mark .cv{display:block;flex:none;width:1.3em;height:1.3em}
+.mark .wm{font-weight:var(--w-bold);letter-spacing:-.025em}
+/* The name, as the project page sets it. In a text it is "nanolize" in italic, in the italic of the
+   face it stands in: the serif's, and bold, in a serif headline; the sans's in a text; in the mono the browser slants
+   it (.nz allows that; nothing else is slanted by the browser, font-synthesis is none on body). The serif's italic
+   is the type design's own (design/type.css); the sans's is the project page's, which holds only the name's letters.
+   The name beside the mark, above, is the mark's word: upright and bold. */
+@font-face{font-family:"DM Sans";font-style:italic;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-nanolize-italic.woff2) format("woff2");unicode-range:U+61,U+64-65,U+67,U+69,U+6C,U+6E-6F,U+73,U+7A}
+.nz{font-style:italic;font-synthesis:style}
+.doc h1 .nz,.prose h2 .nz{font-weight:700}
+.mark .tag{margin-left:.5em;padding:.28em .6em;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-strong);font-family:var(--mono);font-size:var(--text-1);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--ink-2)}
+.icon-btn{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink-2);cursor:pointer}
+.icon-btn:hover{background:var(--gray-a3);color:var(--ink)}
+.icon-btn svg{width:19px;height:19px;display:block}
+.menu-btn{display:none;margin-left:-8px}
+.search-btn{display:inline-flex;align-items:center;gap:10px;height:38px;min-width:220px;padding:0 10px 0 12px;border:0;border-radius:10px;background:var(--gray-a2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-3);font-size:var(--text-5);cursor:pointer}
+.search-btn:hover{box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--ink-2)}
+.search-btn svg{width:16px;height:16px;flex:none}
+.search-btn kbd{margin-left:auto}
+kbd{padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:var(--text-1);color:var(--ink-3)}
+.top-links{display:flex;align-items:center;gap:4px;font-size:var(--text-5);color:var(--ink-2)}
+.top-links a.txt{padding:8px 10px;border-radius:10px}
+.top-links a.txt:hover{color:var(--ink);background:var(--gray-a3)}
+.theme-btn .sun{display:none}
+[data-theme="light"] .theme-btn .sun{display:block}
+[data-theme="light"] .theme-btn .moon{display:none}
+
+/* ---------- the three columns ---------- */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--toc);max-width:1440px;margin:0 auto}
+.side{position:sticky;top:var(--top);align-self:start;height:calc(100vh - var(--top));overflow-y:auto;padding:26px 14px 40px 16px;border-right:1px solid var(--line-2);overscroll-behavior:contain}
+.side h2{margin:22px 10px 8px;font-weight:var(--w-regular)}
+.side h2:first-child{margin-top:0}
+.side a{display:block;padding:7px 10px;border-radius:9px;font-size:var(--text-5);line-height:1.35;color:var(--ink-2)}
+.side a:hover{color:var(--ink);background:var(--gray-a2)}
+.side a[aria-current=page]{color:var(--pick-text);background:var(--pick-soft);font-weight:var(--w-medium)}
+.side .ext{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2)}
+.side .ext a::after,.top-links a.txt::after{content:"\2197";margin-left:.35em;font-size:.85em;color:var(--ink-3)}
+.doc{min-width:0;padding:44px clamp(16px,4vw,56px) 0}
+.doc article{max-width:46rem;margin:0 auto}
+.toc{position:sticky;top:var(--top);align-self:start;max-height:calc(100vh - var(--top));overflow-y:auto;padding:48px 16px 40px 8px}
+.toc p{margin-bottom:10px}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:1px solid var(--line);font-size:var(--text-4);line-height:1.4;color:var(--ink-2)}
+.toc a.sub{padding-left:26px}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--pick)}
+
+/* ---------- the text of a page ---------- */
+.crumb{margin-bottom:14px}
+.doc h1{font-family:var(--serif);font-weight:var(--serif-display-weight);font-variation-settings:"opsz" var(--serif-display-opsz);font-size:var(--display-s2);line-height:var(--leading-display);letter-spacing:var(--tracking-display)}
+.lede{margin-top:16px;font-size:var(--text-7);line-height:var(--leading-lede);color:var(--ink-2)}
+.prose{margin-top:34px}
+.prose>*+*{margin-top:18px}
+.prose h2{margin-top:56px;font-family:var(--serif);font-weight:var(--serif-display-weight);font-variation-settings:"opsz" var(--serif-display-opsz);font-size:1.75rem;line-height:1.18;letter-spacing:-.014em;scroll-margin-top:calc(var(--top) + 20px)}
+.prose h3{margin-top:38px;font-weight:var(--w-medium);font-size:var(--text-8);line-height:1.2;letter-spacing:-.02em;scroll-margin-top:calc(var(--top) + 20px)}
+.prose h2 .anchor,.prose h3 .anchor{margin-left:.35em;color:var(--ink-3);opacity:0;font-family:var(--sans);font-weight:var(--w-regular);font-size:.7em;letter-spacing:0}
+.prose h2:hover .anchor,.prose h3:hover .anchor,.prose .anchor:focus-visible{opacity:1}
+.prose p a,.prose li a,.prose td a{color:var(--info-text);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--info-text) 40%,transparent);text-underline-offset:4px}
+.prose p a:hover,.prose li a:hover,.prose td a:hover{text-decoration-color:var(--info-text)}
+.prose ul,.prose ol{padding-left:1.35em}
+.prose li+li{margin-top:8px}
+.prose li::marker{color:var(--ink-3)}
+.prose strong{font-weight:var(--w-semibold)}
+.prose code{font-family:var(--mono);font-size:.855em;padding:.14em .4em;border-radius:6px;background:var(--gray-a3);overflow-wrap:anywhere}
+.prose img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+
+/* a block of code: a bar that says what it is, with a button that copies it */
+.code{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.code .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 8px 7px 16px;border-bottom:1px solid var(--line-2)}
+.code pre{padding:14px 16px 16px;overflow-x:auto;font-family:var(--mono);font-size:var(--text-4);line-height:1.75;color:var(--ink);tab-size:2}
+.code pre code{padding:0;background:none;font-size:inherit;overflow-wrap:normal;white-space:pre}
+.code .c{color:var(--ink-3)}
+.copy{height:28px;padding:0 12px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--mono);font-size:var(--text-2);letter-spacing:var(--tracking-small);cursor:pointer;color:var(--ink-2)}
+.copy:hover{box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--ink)}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.prose table{width:100%;border-collapse:collapse;font-size:var(--text-5);line-height:1.5}
+.prose th{padding:10px 16px;text-align:left;font-family:var(--mono);font-weight:var(--w-regular);font-size:var(--text-2);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--ink-3);background:var(--gray-a2);border-bottom:1px solid var(--line);white-space:nowrap}
+.prose td{padding:11px 16px;vertical-align:top;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+.prose tr:last-child td{border-bottom:0}
+.prose td:first-child{color:var(--ink)}
+.prose td code{white-space:nowrap;overflow-wrap:normal}
+
+/* a note and a caution */
+.aside{padding:14px 18px 16px;border-radius:14px;border:1px solid var(--info-line);background:var(--info-soft);font-size:var(--text-5)}
+.aside>*+*{margin-top:8px}
+.aside .aside-title{font-family:var(--mono);font-size:var(--text-2);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--info-text)}
+.aside.caution{border-color:var(--warn-line);background:var(--warn-soft)}
+.aside.caution .aside-title{color:var(--warn-text)}
+
+/* tabs: the same thing for one agent or another */
+.tabs{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tablist{display:flex;gap:2px;padding:6px 6px 0;border-bottom:1px solid var(--line);background:var(--gray-a2);overflow-x:auto}
+.tablist button{flex:none;padding:8px 14px 9px;border:0;border-bottom:2px solid transparent;background:none;font-size:var(--text-5);color:var(--ink-2);cursor:pointer;border-radius:8px 8px 0 0}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected=true]{color:var(--pick-text);border-bottom-color:var(--pick);font-weight:var(--w-medium)}
+.tabpanel{padding:16px}
+.tabpanel>*+*{margin-top:14px}
+
+/* cards, and cards that are links */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:14px}
+.card{padding:20px 20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.card h3{margin:0;font-weight:var(--w-medium);font-size:var(--text-7);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight)}
+.card p{margin-top:8px;font-size:var(--text-5);color:var(--ink-2)}
+.links{display:grid;gap:10px}
+.prose .linkcard{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.linkcard:hover{border-color:var(--line-strong)}
+.linkcard b{font-weight:var(--w-medium);font-size:var(--text-7);letter-spacing:var(--tracking-tight)}
+.linkcard span{grid-column:1;font-size:var(--text-5);color:var(--ink-2)}
+.linkcard i{grid-column:2;grid-row:1/3;font-style:normal;color:var(--ink-3);font-size:1.25rem}
+.linkcard:hover i{color:var(--ink)}
+
+/* previous and next, and the foot */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px}
+.pager a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:14px}
+.pager a:hover{border-color:var(--line-strong)}
+.pager a span{display:block}
+.pager a b{display:block;margin-top:4px;font-weight:var(--w-medium);font-size:var(--text-7);letter-spacing:var(--tracking-tight)}
+.pager .next{grid-column:2;text-align:right}
+.foot{max-width:46rem;margin:56px auto 0;padding:22px 0 44px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:var(--text-4);color:var(--ink-3)}
+.foot a:hover{color:var(--ink)}
+.foot span{margin-right:auto}
+
+/* ---------- the first page ---------- */
+.landing .shell{grid-template-columns:minmax(0,1fr)}
+.landing .side{display:none}
+.landing .doc{padding-top:28px}
+.landing .doc article{max-width:66rem}
+.landing .prose{max-width:66rem}
+.landing .prose>p{font-size:var(--text-7);line-height:var(--leading-lede);color:var(--ink-2)}
+.landing .foot{max-width:66rem}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 48px;padding:clamp(28px,5vw,64px);border-radius:24px;border:1px solid rgba(255,255,255,.09);background:var(--sky);color:#ECEEF0;overflow:hidden;color-scheme:dark}
+.hero .sky{position:absolute;inset:0;width:100%;height:100%}
+.hero>div,.hero>.big{position:relative}
+.hero .m{color:#7F8386}
+.hero h1{margin-top:14px;font-size:var(--display-3);color:#ECEEF0}
+.hero .tagline{margin-top:18px;max-width:34rem;font-size:var(--text-7);line-height:var(--leading-lede);color:#B1B4B8}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;font-weight:var(--w-semibold);font-size:var(--text-5);line-height:1;white-space:nowrap;cursor:pointer;transition:background .2s,box-shadow .2s}
+.btn.go{background:#ECEEF0;color:#050607}
+.btn.go:hover{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.1)}
+.btn.gh{color:#ECEEF0;background:rgba(5,6,7,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.btn.gh:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.hero .big{width:clamp(150px,19vw,236px);aspect-ratio:1;--green-f:#76B900;--lime:#C4F06E}
+.hero .big canvas{display:block;width:100%;height:100%}
+.landing .menu-btn{display:inline-grid}
+.landing .prose h2{margin-top:52px}
+.allpages{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:22px 28px}
+.allpages h3{margin:0 0 8px;font-family:var(--mono);font-weight:var(--w-regular);font-size:var(--text-2);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--ink-3)}
+.allpages ul{list-style:none;padding:0}
+.allpages li+li{margin-top:6px}
+.prose .allpages a{font-size:var(--text-5);color:var(--ink-2);text-decoration:none}
+.prose .allpages a:hover{color:var(--ink)}
+
+/* ---------- search ---------- */
+.search{width:min(640px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 80px));margin:64px auto 0;padding:0;border:1px solid var(--line-strong);border-radius:16px;background:var(--panel);color:var(--ink);overflow:hidden}
+.search::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.search[open]{display:flex;flex-direction:column}
+.search .field{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.search .field svg{width:18px;height:18px;flex:none;color:var(--ink-3)}
+.search input{flex:1;min-width:0;height:54px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:var(--text-6)}
+.search input::placeholder{color:var(--ink-3)}
+.search .results{flex:1;overflow-y:auto;padding:8px;overscroll-behavior:contain}
+.search .results a{display:block;padding:10px 12px;border-radius:10px}
+.search .results a.on,.search .results a:hover{background:var(--pick-soft)}
+.search .results b{display:block;font-weight:var(--w-medium);font-size:var(--text-5)}
+.search .results b em{font-style:normal;color:var(--ink-3);font-weight:var(--w-regular)}
+.search .results span{display:block;margin-top:2px;font-size:var(--text-4);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.search mark{background:none;color:var(--pick-text);font-weight:var(--w-semibold)}
+.search .hint{padding:18px 14px 20px;font-size:var(--text-4);color:var(--ink-3)}
+
+/* ---------- narrower windows ---------- */
+@media (max-width:1180px){
+  .shell{grid-template-columns:var(--side) minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:900px){
+  .menu-btn{display:inline-grid}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:var(--top) auto 0 0;z-index:18;width:min(320px,86vw);height:auto;background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .22s ease;visibility:hidden}
+  .side.open{transform:none;visibility:visible}
+  .scrim{position:fixed;inset:var(--top) 0 0 0;z-index:17;background:rgba(0,0,0,.5)}
+  .doc{padding-top:30px}
+  .search-btn{min-width:0;width:38px;padding:0;justify-content:center;background:none;box-shadow:none;color:var(--ink-2)}
+  .search-btn span,.search-btn kbd{display:none}
+  .search-btn svg{width:19px;height:19px}
+  .top-links a.txt{display:none}
+  .mark .tag{display:none}
+}
+.landing .side{display:block;position:fixed;inset:var(--top) auto 0 0;z-index:18;width:min(320px,86vw);height:auto;background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .22s ease;visibility:hidden}
+.landing .side.open{transform:none;visibility:visible}
+.landing .scrim{position:fixed;inset:var(--top) 0 0 0;z-index:17;background:rgba(0,0,0,.5)}
+@media (max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr);border-radius:18px}
+  .hero .big{order:-1;width:112px}
+  .pager{grid-template-columns:1fr}
+  .pager .next{grid-column:1}
+  .prose h2{font-size:1.5rem;margin-top:46px}
+  .tabpanel{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .side{transition:none} }

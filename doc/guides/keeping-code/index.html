@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Keeping original code · nanolize documentation</title>
+<meta name="description" content="Keep code as the original&#x27;s on the selection page or with carry=, and decide with untested= what becomes of code that cannot be verified.">
+<link rel="icon" type="image/png" href="../../assets/icon.png">
+<script>try{var t=localStorage.getItem('nz-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <button type="button" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="mark" href="../../" aria-label="nanolize documentation"><canvas class="cv" data-mark aria-hidden="true"></canvas><span class="wm">nanolize</span><span class="tag">Docs</span></a>
+  <button type="button" class="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+  <nav class="top-links" aria-label="Elsewhere"><a class="txt" href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Project page</a><a class="icon-btn" href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></nav>
+  <button type="button" class="icon-btn theme-btn" aria-label="Switch between dark and light"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+</div></header>
+<div class="shell">
+<aside class="side" id="side"><nav aria-label="Pages"><h2 class="m">Start here</h2><a href="../../getting-started/installation/">Installation</a><a href="../../getting-started/quick-start/">Quick start</a><a href="../../getting-started/examples/">Examples</a><h2 class="m">How it works</h2><a href="../../concepts/overview/">How a run works</a><a href="../../concepts/scope/">Capabilities and scope</a><a href="../../concepts/verification/">Checks and verification</a><a href="../../concepts/delivery/">What a run delivers</a><h2 class="m">Guides</h2><a href="../../guides/run-page/">The run pages</a><a href="../../guides/unattended/">Unattended runs</a><a href="../../guides/keeping-code/" aria-current=page>Keeping original code</a><a href="../../guides/performance/">Performance acceptance</a><a href="../../guides/clusters/">Parallel runs and clusters</a><a href="../../guides/housekeeping/">Stop, resume and reset</a><h2 class="m">Reference</h2><a href="../../reference/options/">Options</a><a href="../../reference/cli/">Command line</a><a href="../../reference/files/">Files and branches</a><a href="../../reference/documents/">More documents</a><h2 class="m">Project</h2><a href="../../project/contributing/">Contributing</a><a href="../../project/faq/">FAQ</a><div class="ext"><a href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">GitHub</a></div></nav></aside>
+<main class="doc" id="main"><article>
+<p class="crumb m">Guides</p><h1>Keeping original code</h1><p class="lede">Keep code as the original's on the selection page or with carry=, and decide with untested= what becomes of code that cannot be verified.</p><div class="prose"><p>A run rewrites what you select. Some code should stay as it is: hand-tuned device kernels, data tables, or code that nothing on this machine can verify. Kept code, the technical report's whitelist, goes into the result byte for byte. No author writes it, and it counts on neither side of the size.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Way to keep code</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The mark on the selection page</td>
+<td>You decide while you choose the scope</td>
+</tr>
+<tr>
+<td><code>carry=</code></td>
+<td>You know the paths when you start the run</td>
+</tr>
+<tr>
+<td><code>untested=keep</code>, the default</td>
+<td>The run finds that a capability cannot be verified here</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-the-selection-page">On the selection page<a class="anchor" href="#on-the-selection-page" aria-label="Link to this section">#</a></h2>
+<p>Point at a row of the selection, and a small diamond shows at its end. Click it, or press K on the row, and the code under that row stays the original's. The row turns blue, and the meter says how much of the selection is kept.</p>
+<p>Kept code is never edited, so it must not use code that the selection drops. Where it does, the page holds Submit back and says which file uses what.</p>
+<h2 id="keep-files-by-path-carry">Keep files by path: <code>carry=</code><a class="anchor" href="#keep-files-by-path-carry" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>carry=auto</code></td>
+<td>Device kernel code, such as CUDA, Metal and OpenCL sources, and nothing else</td>
+</tr>
+<tr>
+<td><code>carry=&lt;paths&gt;</code></td>
+<td>The files and folders you name, separated by commas</td>
+</tr>
+<tr>
+<td>Both</td>
+<td><code>carry=auto,pkg/tables</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="code" data-lang="text"><div class="bar"><span class="m">Conversation</span><button type="button" class="copy">copy</button></div><pre><code>/nanolize:nanolize path/to/repo carry=awq/kernels/csrc</code></pre></figure>
+<p>A path that matches nothing is refused, so a mistyped path is noticed at once. A kept file goes with its capability: where the selection leaves the capability out, its files are not in the result.</p>
+<p>Before Submit, <strong>Detailed progress</strong> lists what could be kept, with the exact text to type. Files that are pure data tables are kept without any option.</p>
+<h2 id="code-that-cannot-be-verified-here-untested">Code that cannot be verified here: <code>untested=</code><a class="anchor" href="#code-that-cannot-be-verified-here-untested" aria-label="Link to this section">#</a></h2>
+<p>Sometimes nothing on this machine can verify a capability: the hardware is missing, or no valid test exists and none could be designed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>The capability is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>untested=keep</code> (default)</td>
+<td>Kept as the original's code</td>
+</tr>
+<tr>
+<td><code>untested=rewrite</code></td>
+<td>Rewritten by an author, with no test behind it</td>
+</tr>
+<tr>
+<td><code>untested=drop</code></td>
+<td>Left out of the result</td>
+</tr>
+</tbody>
+</table></div>
+<p>A broken test environment is a different case: a module that does not import, or a package that could not be installed. Such a capability is always kept as the original's, with the advice to repair the environment and run again, unless you typed <code>untested=rewrite</code>.</p>
+<aside class="aside caution"><p class="aside-title">Caution</p><p><code>untested=drop</code> never removes a required capability, a path under <code>carry=</code>, or a capability that something you keep needs. But what is needed is read from declared dependencies, imports and checks. A capability that is reached only by a name built at run time, such as a backend picked by a string, is not seen as needed, and <code>drop</code> leaves it out. Keep it with <code>carry=&lt;path&gt;</code>.</p>
+</aside><h2 id="in-the-report">In the report<a class="anchor" href="#in-the-report" aria-label="Link to this section">#</a></h2>
+<p>The summary names first what was left out and what was kept as the original's. Neither is a gap, and dropped code is never counted as compression.</p>
+<p>Kept code is not tested. The one check is that the names it imports from rewritten code still exist.</p>
+</div><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../../guides/unattended/"><span class="m">Previous</span><b>Unattended runs</b></a><a class="next" href="../../guides/performance/"><span class="m">Next</span><b>Performance acceptance</b></a></nav>
+</article>
+<footer class="foot"><span><i class="nz">nanolize</i> is released under the Apache 2.0 license.</span><a href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">GitHub</a></footer></main>
+<aside class="toc" aria-label="On this page"><p class="m">On this page</p><a href="#on-the-selection-page">On the selection page</a><a href="#keep-files-by-path-carry">Keep files by path: carry=</a><a href="#code-that-cannot-be-verified-here-untested">Code that cannot be verified here: untested=</a><a href="#in-the-report">In the report</a></aside>
+</div>
+<dialog class="search" id="search" aria-label="Search the documentation"><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" inputmode="search" enterkeyhint="search" placeholder="Search the documentation" aria-label="Search" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="results"></div></dialog>
+</body>
+</html>

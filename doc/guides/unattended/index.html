@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Unattended runs · nanolize documentation</title>
+<meta name="description" content="Let a run go from start to end with nobody at the keyboard.">
+<link rel="icon" type="image/png" href="../../assets/icon.png">
+<script>try{var t=localStorage.getItem('nz-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <button type="button" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="mark" href="../../" aria-label="nanolize documentation"><canvas class="cv" data-mark aria-hidden="true"></canvas><span class="wm">nanolize</span><span class="tag">Docs</span></a>
+  <button type="button" class="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+  <nav class="top-links" aria-label="Elsewhere"><a class="txt" href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Project page</a><a class="icon-btn" href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></nav>
+  <button type="button" class="icon-btn theme-btn" aria-label="Switch between dark and light"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+</div></header>
+<div class="shell">
+<aside class="side" id="side"><nav aria-label="Pages"><h2 class="m">Start here</h2><a href="../../getting-started/installation/">Installation</a><a href="../../getting-started/quick-start/">Quick start</a><a href="../../getting-started/examples/">Examples</a><h2 class="m">How it works</h2><a href="../../concepts/overview/">How a run works</a><a href="../../concepts/scope/">Capabilities and scope</a><a href="../../concepts/verification/">Checks and verification</a><a href="../../concepts/delivery/">What a run delivers</a><h2 class="m">Guides</h2><a href="../../guides/run-page/">The run pages</a><a href="../../guides/unattended/" aria-current=page>Unattended runs</a><a href="../../guides/keeping-code/">Keeping original code</a><a href="../../guides/performance/">Performance acceptance</a><a href="../../guides/clusters/">Parallel runs and clusters</a><a href="../../guides/housekeeping/">Stop, resume and reset</a><h2 class="m">Reference</h2><a href="../../reference/options/">Options</a><a href="../../reference/cli/">Command line</a><a href="../../reference/files/">Files and branches</a><a href="../../reference/documents/">More documents</a><h2 class="m">Project</h2><a href="../../project/contributing/">Contributing</a><a href="../../project/faq/">FAQ</a><div class="ext"><a href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">GitHub</a></div></nav></aside>
+<main class="doc" id="main"><article>
+<p class="crumb m">Guides</p><h1>Unattended runs</h1><p class="lede">Let a run go from start to end with nobody at the keyboard.</p><div class="prose"><p>By default a run waits for you once, at <strong>Submit &amp; start</strong>. With <code>unattended=on</code> the agent submits the selection you named and works round errors by itself.</p>
+<div class="tabs"><div class="tablist" role="tablist"><button type="button" role="tab" aria-selected="true">Claude Code</button><button type="button" role="tab" aria-selected="false" tabindex=-1>Codex</button><button type="button" role="tab" aria-selected="false" tabindex=-1>Antigravity CLI</button><button type="button" role="tab" aria-selected="false" tabindex=-1>Pi</button></div><div class="tabpanel" role="tabpanel"><figure class="code" data-lang="text"><div class="bar"><span class="m">Conversation</span><button type="button" class="copy">copy</button></div><pre><code>/nanolize:nanolize path/to/repo scope=all unattended=on</code></pre></figure>
+</div><div class="tabpanel" role="tabpanel" hidden><figure class="code" data-lang="text"><div class="bar"><span class="m">Conversation</span><button type="button" class="copy">copy</button></div><pre><code>$nanolize path/to/repo scope=all unattended=on</code></pre></figure>
+</div><div class="tabpanel" role="tabpanel" hidden><figure class="code" data-lang="text"><div class="bar"><span class="m">Conversation</span><button type="button" class="copy">copy</button></div><pre><code>/nanolize path/to/repo scope=all unattended=on</code></pre></figure>
+</div><div class="tabpanel" role="tabpanel" hidden><figure class="code" data-lang="text"><div class="bar"><span class="m">Conversation</span><button type="button" class="copy">copy</button></div><pre><code>/skill:nanolize path/to/repo scope=all unattended=on</code></pre></figure>
+</div></div><h2 id="1-name-the-scope">1. Name the scope<a class="anchor" href="#1-name-the-scope" aria-label="Link to this section">#</a></h2>
+<p>Nobody will be there to tick boxes, so the scope comes from the invocation: <code>scope=core</code> (the default) or <code>scope=all</code>. <code>carry=</code> and <code>untested=</code> settle in advance what becomes of code that should stay, or that cannot be verified. See <a href="../../reference/options/">Options</a>.</p>
+<h2 id="2-allow-the-tools">2. Allow the tools<a class="anchor" href="#2-allow-the-tools" aria-label="Link to this section">#</a></h2>
+<p>Nobody answers a permission prompt either. Before the run, let the conversation call the <i class="nz">nanolize</i> tools, the shell and the file tools without asking.</p>
+<div class="tabs"><div class="tablist" role="tablist"><button type="button" role="tab" aria-selected="true">Claude Code</button><button type="button" role="tab" aria-selected="false" tabindex=-1>Codex</button><button type="button" role="tab" aria-selected="false" tabindex=-1>Antigravity CLI and Pi</button></div><div class="tabpanel" role="tabpanel"><p>Start the conversation in a permission mode that does not ask. To keep a mode that asks for everything else, allow the plugin's tools in <code>.claude/settings.json</code>, together with the shell and file tools that the discovery stage uses:</p>
+<figure class="code" data-lang="json"><div class="bar"><span class="m">JSON</span><button type="button" class="copy">copy</button></div><pre><code>{ &quot;permissions&quot;: { &quot;allow&quot;: [&quot;mcp__plugin_nanolize_nanolize__*&quot;] } }</code></pre></figure>
+</div><div class="tabpanel" role="tabpanel" hidden><p>Allow the tools of the <code>nanolize</code> server in Codex's settings for the approval of MCP tool calls. A call that Codex refuses never reaches <i class="nz">nanolize</i>.</p>
+</div><div class="tabpanel" role="tabpanel" hidden><p>Allow the tools of the <code>nanolize</code> server, the shell and the file tools the way the agent's own documentation describes, so that no call waits for an approval.</p>
+</div></div><h2 id="what-the-agent-does-differently">What the agent does differently<a class="anchor" href="#what-the-agent-does-differently" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>It submits the selection itself. The run page shows this as the host agent's step, not as yours.</li>
+<li>It works round errors, and records each one in <code>issues.md</code> in the run's working folder.</li>
+<li>It still commits nothing on your branch, merges nothing and uploads nothing.</li>
+</ul>
+<p>As in every run, the job itself does not wait for you: what its controller would ask goes on record, and the job goes on.</p>
+<h2 id="afterwards">Afterwards<a class="anchor" href="#afterwards" aria-label="Link to this section">#</a></h2>
+<p>Read the agent's final summary, <code>issues.md</code> and the report. Then <a href="../../guides/housekeeping/">stop what is left running</a>.</p>
+</div><nav class="pager" aria-label="Previous and next page"><a class="prev" href="../../guides/run-page/"><span class="m">Previous</span><b>The run pages</b></a><a class="next" href="../../guides/keeping-code/"><span class="m">Next</span><b>Keeping original code</b></a></nav>
+</article>
+<footer class="foot"><span><i class="nz">nanolize</i> is released under the Apache 2.0 license.</span><a href="https://nvlabs.github.io/nanolize/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">GitHub</a></footer></main>
+<aside class="toc" aria-label="On this page"><p class="m">On this page</p><a href="#1-name-the-scope">1. Name the scope</a><a href="#2-allow-the-tools">2. Allow the tools</a><a href="#what-the-agent-does-differently">What the agent does differently</a><a href="#afterwards">Afterwards</a></aside>
+</div>
+<dialog class="search" id="search" aria-label="Search the documentation"><div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" inputmode="search" enterkeyhint="search" placeholder="Search the documentation" aria-label="Search" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="results"></div></dialog>
+</body>
+</html>
