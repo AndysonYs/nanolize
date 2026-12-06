@@ -1,0 +1,213 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>llm-awq</p>
+      <h1 class="h2 grad">llm-awq quantizes to the same model.</h1>
+      <p class="sub"><i class="nz">nanolize</i> rewrote the Python of llm-awq with 50.1% fewer tokens and kept its CUDA extension as it is. The nano code passes every frozen check, runs as fast on a GPU, and in 15 runs over six models quantizes to the same weights as the original, bit for bit.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>llm-awq</h3><span class="m">4-bit quantization for language models, with TinyChat</span></div>
+          <p class="std"><span class="m">accepted on</span>Quantizes to the same model, and runs it as fast</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−50.1<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:49.90%"><i></i></span><b>49.9%</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Rewritten</span><b class="t">8 of 9 capabilities</b></li>
+            <li><span>Kept as the original</span><b class="t">the CUDA extension</b></li>
+            <li><span>Behavior check groups pass</span><b>35 / 35</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/llm-awq-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <p class="m key"><span><i class="ring"></i>original</span><span><i class="dot"></i>nano</span></p>
+          <div class="duo">
+          <div><p class="m">The same perplexity: an 8B model, 16-bit and 4-bit</p>
+          <div class="ppx" role="img" aria-label="Perplexity of DeepSeek-R1-Distill-Llama-8B on WikiText-2, quantized by the original code and by the nano code: 13.13 in 16 bits, 13.84 at 4 bits with AWQ, 14.43 at 4 bits rounded to nearest. The nano code's figure is the original's in each, to the last digit."><span class="pt" style="--x:14.6%"><i></i><b>13.13</b><span>16-bit</span></span><span class="pt" style="--x:52.0%"><i></i><b>13.84</b><span>AWQ</span></span><span class="pt" style="--x:83.1%"><i></i><b>14.43</b><span>rounded</span></span></div></div>
+          <div><p class="m">The same weights: 739 tensors, 0 differ</p>
+          <div class="dotm" role="img" aria-label="739 dots, one for each tensor of the 4-bit checkpoint, all green: every tensor is identical between the original code and the nano code."><i style="height:calc(9*var(--p))"></i><i style="width:calc(73*var(--p));height:var(--p)"></i></div>
+          <p class="m">The same in all 15 runs: 3 and 4 bits, groups of 32 to 128, six models</p></div>
+          </div>
+          <div class="chat" data-chat="[{&quot;tab&quot;: &quot;Describe&quot;, &quot;who&quot;: &quot;NVILA-8B at 4 bits, on an H100&quot;, &quot;q&quot;: &quot;Describe the image in one sentence.&quot;, &quot;a&quot;: &quot;The image shows a logo with the text \&quot;VILA\&quot; in green and red colors, with a red square and triangle on the right side.&quot;, &quot;img&quot;: &quot;vila-logo.webp&quot;, &quot;alt&quot;: &quot;The picture the question is about: the letters VILA, in green and red.&quot;, &quot;speed&quot;: [&quot;189 tokens/s&quot;, &quot;189 tokens/s&quot;]}, {&quot;tab&quot;: &quot;Video&quot;, &quot;who&quot;: &quot;NVILA-8B at 4 bits, on an H100&quot;, &quot;q&quot;: &quot;What is the person in the video doing? Answer in one sentence.&quot;, &quot;a&quot;: &quot;The person in the video is folding a piece of fabric.&quot;, &quot;img&quot;: &quot;nvila-video.webp&quot;, &quot;alt&quot;: &quot;A frame of the film the question is about: two hands fold a checked cloth on a table.&quot;, &quot;speed&quot;: [&quot;203 tokens/s&quot;, &quot;203 tokens/s&quot;]}, {&quot;tab&quot;: &quot;Read&quot;, &quot;who&quot;: &quot;NVILA-8B at 4 bits, on an H100&quot;, &quot;q&quot;: &quot;What does the text in the image say?&quot;, &quot;a&quot;: &quot;VILA&quot;, &quot;img&quot;: &quot;vila-logo.webp&quot;, &quot;alt&quot;: &quot;The picture the question is about: the letters VILA, in green and red.&quot;, &quot;speed&quot;: [&quot;189 tokens/s&quot;, &quot;189 tokens/s&quot;]}]" data-at="img/">
+            <div class="chat-top"><p class="m">TinyChat's answers, word for word the same</p><div class="seg" role="group" aria-label="Which question"><button type="button" aria-pressed="true">Describe</button><button type="button" aria-pressed="false">Video</button><button type="button" aria-pressed="false">Read</button></div></div>
+            <div class="chat-q"><img src="img/vila-logo.webp" width="360" height="150" loading="lazy" decoding="async" alt="The picture the question is about: the letters VILA, in green and red."><p><span class="m" data-who>NVILA-8B at 4 bits, on an H100</span><b data-q>Describe the image in one sentence.</b></p></div>
+            <div class="ab">
+              <div><span class="k">original<em data-s>189 tokens/s</em></span><p data-a>The image shows a logo with the text &quot;VILA&quot; in green and red colors, with a red square and triangle on the right side.</p></div>
+              <div class="n"><span class="k">nano<em data-s>189 tokens/s</em></span><p data-a>The image shows a logo with the text &quot;VILA&quot; in green and red colors, with a red square and triangle on the right side.</p></div>
+            </div>
+          </div>
+          <ul class="gate">
+            <li><span>Quantization runs identical to the original's</span><b>15 / 15</b></li>
+            <li><span>Speed and memory criteria within 20% of the original</span><b>12 / 12</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="quantization" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Same search, same weights, same perplexity.</h2>
+        <p class="lede">The repository's own four steps run with the original and with the nano code: search, evaluate, write the 4-bit weights, load them back on the CUDA kernels.</p>
+      </div>
+      <p class="legend m"><span class="t"><i></i>perplexity on WikiText-2, lower is better; the upper figure is the nano code's, the lower the original's</span></p>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">model</th><th scope="col">16-bit, as released</th><th scope="col">4-bit, rounded to nearest</th><th scope="col">4-bit, AWQ</th><th scope="col">4-bit AWQ, packed, on the kernels</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DeepSeek-R1-Distill-Llama-8B<span>Llama family, 8 billion parameters</span></th><td data-l="16-bit"><span class="v"><b>13.1283</b><i>13.1283</i></span></td><td data-l="4-bit, rounded"><span class="v"><b>14.4281</b><i>14.4281</i></span></td><td data-l="4-bit, AWQ"><span class="v"><b>13.8372</b><i>13.8372</i></span></td><td data-l="4-bit AWQ, packed"><span class="v"><b>13.8369</b><i>13.8369</i></span></td></tr>
+            <tr><th scope="row">OPT-1.3B<span>OPT family</span></th><td data-l="16-bit"><span class="v"><b>14.6239</b><i>14.6239</i></span></td><td data-l="4-bit, rounded"><span class="v"><b>15.2875</b><i>15.2875</i></span></td><td data-l="4-bit, AWQ"><span class="v"><b>14.9380</b><i>14.9380</i></span></td><td data-l="4-bit AWQ, packed"><span class="v"><b>14.9540</b><i>14.9540</i></span></td></tr>
+            <tr><th scope="row">Qwen2.5-1.5B-Instruct<span>Qwen2 family, in bfloat16</span></th><td data-l="16-bit"><span class="v"><b>9.6571</b><i>9.6571</i></span></td><td data-l="4-bit, rounded"><span class="v"><b>10.7682</b><i>10.7682</i></span></td><td data-l="4-bit, AWQ"><span class="v"><b>10.4971</b><i>10.4971</i></span></td><td data-l="4-bit AWQ, packed"><span class="v"><b>10.5049</b><i>10.5049</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Every pair is equal to the last digit the programs print. The original was run twice, and its second run prints the same figures again.</p>
+
+      <h3 class="sub-h">What the two write to disk</h3>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">model</th><th scope="col">search result, nano against original</th><th scope="col">4-bit checkpoint, nano against original</th><th scope="col">the two files</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DeepSeek-R1-Distill-Llama-8B</th><td data-l="search result"><span class="v"><b class="ok">256 / 256 tensors identical</b><i>50,003,968 values</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">739 / 739 tensors identical</b><i>2,904,821,760 values; 5,541 MiB</i></span></td><td data-l="files"><span class="v"><b class="ok">same bytes</b><i>SHA-256 16a5e0f4da</i></span></td></tr>
+            <tr><th scope="row">OPT-1.3B</th><td data-l="search result"><span class="v"><b class="ok">192 / 192 tensors identical</b><i>8,208,384 values</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">677 / 677 tensors identical</b><i>531,619,840 values; 818 MiB</i></span></td><td data-l="files"><span class="v"><b class="ok">same bytes</b><i>SHA-256 e745f350cf</i></span></td></tr>
+            <tr><th scope="row">Qwen2.5-1.5B-Instruct</th><td data-l="search result"><span class="v"><b class="ok">224 / 224 tensors identical</b><i>9,970,688 values</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">731 / 731 tensors identical</b><i>819,901,952 values; 1,119 MiB</i></span></td><td data-l="files"><span class="v"><b class="ok">same bytes</b><i>SHA-256 9dbacc3912</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">Other settings, other models</h3>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">setting or model</th><th scope="col">search result</th><th scope="col">4-bit checkpoint</th><th scope="col">perplexity</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3 bits, groups of 128<span>three text models</span></th><td data-l="search result"><span class="v"><b class="ok">identical</b><i>256 / 192 / 224 tensors</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b>not written</b><i>both refuse 3-bit weights</i></span></td><td data-l="perplexity"><span class="v"><b class="ok">the same</b><i>rounded and AWQ</i></span></td></tr>
+            <tr><th scope="row">4 bits, groups of 64<span>three text models</span></th><td data-l="search result"><span class="v"><b class="ok">identical</b><i>256 / 192 / 224 tensors</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">identical</b><i>739 / 677 / 731 tensors</i></span></td><td data-l="perplexity"><span class="v"><b class="ok">the same</b><i>rounded and AWQ</i></span></td></tr>
+            <tr><th scope="row">4 bits, groups of 32<span>three text models</span></th><td data-l="search result"><span class="v"><b class="ok">identical</b><i>256 / 192 / 224 tensors</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">identical</b><i>739 / 677 / 731 tensors</i></span></td><td data-l="perplexity"><span class="v"><b class="ok">the same</b><i>rounded and AWQ</i></span></td></tr>
+            <tr><th scope="row">VILA-1.5-3B<span>the language model of a vision-language model</span></th><td data-l="search result"><span class="v"><b class="ok">identical</b><i>288 tensors</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">identical</b><i>739 tensors</i></span></td><td data-l="perplexity"><span class="v"><b class="ok">the same</b><i>7.7278 with AWQ</i></span></td></tr>
+            <tr><th scope="row">NVILA-Lite-2B<span>with activation smoothing, from images and a video</span></th><td data-l="search result"><span class="v"><b class="ok">identical</b><i>224 tensors; smooth scales 162 / 162</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">identical</b><i>731 tensors</i></span></td><td data-l="perplexity"><span class="v"><b class="ok">the same</b><i>15.0266 with AWQ</i></span></td></tr>
+            <tr><th scope="row">NVILA-8B<span>with activation smoothing, from images and a video</span></th><td data-l="search result"><span class="v"><b class="ok">identical</b><i>224 tensors; smooth scales 162 / 162</i></span></td><td data-l="4-bit checkpoint"><span class="v"><b class="ok">identical</b><i>731 tensors</i></span></td><td data-l="perplexity"><span class="v"><b class="ok">the same</b><i>9.3580 with AWQ</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Each row is the original twice and the nano code once, as above. For NVILA-Lite-2B both also reproduce the published 4-bit weights exactly. Per channel, the search stops at the same assertion in both.</p>
+
+      <ul class="kv">
+        <li><span class="m">steps</span><span>The repository's four: <code>--run_awq</code>, <code>--load_awq</code>, <code>--dump_quant</code>, <code>--load_quant</code>, at 4 bits in groups of 128</span></li>
+        <li><span class="m">the two trees</span><span>The original at d6e797a and the nano repository as delivered, neither changed; no run imported from the other</span></li>
+        <li><span class="m">environment</span><span>The versions the repository pins; the CUDA extension, the same files in both, built once</span></li>
+        <li><span class="m">machine</span><span>NVIDIA H100; original, nano and original again, each on a GPU of its own</span></li>
+        <li><span class="m">data</span><span>Calibration on the Pile validation set, the default; perplexity on WikiText-2</span></li>
+        <li><span class="m">compared</span><span>Perplexities as printed; every tensor by name, shape, type and value; the files by SHA-256</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="tinychat" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">As fast, with the same answers.</h2>
+        <p class="lede">On an RTX 5090, the project's four benchmark commands ran three times each on the original and on the nano code. Every figure had to stay within 20% of the original's.</p>
+      </div>
+      <p class="legend m"><span class="t"><i></i>medians of three runs; the upper figure is the nano code's, the lower the original's</span></p>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">workload</th><th scope="col">time to first token</th><th scope="col">decoding speed</th><th scope="col">vision encoder</th><th scope="col">whole run</th><th scope="col">peak memory</th><th scope="col">criteria met</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Text<span>a context of 128 tokens</span></th><td data-l="time to first token"><span class="v"><b>11.71 ms</b><i>11.84 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>242.56 tok/s</b><i>242.25 tok/s</i></span></td><td></td><td></td><td data-l="peak memory"><span class="v"><b>6.684 GB</b><i>6.683 GB</i></span></td><td data-l="criteria met"><span class="v"><b class="ok">3 / 3</b></span></td></tr>
+            <tr><th scope="row">Text, cached<span>512 tokens cached, 16 more added</span></th><td data-l="time to first token"><span class="v"><b>7.11 ms</b><i>7.05 ms</i></span></td><td></td><td></td><td></td><td></td><td data-l="criteria met"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
+            <tr><th scope="row">NVILA, an image<span>vision and language</span></th><td data-l="time to first token"><span class="v"><b>18.675 ms</b><i>18.797 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>270.15 tok/s</b><i>270.22 tok/s</i></span></td><td data-l="vision encoder"><span class="v"><b>45.72 ms</b><i>46.33 ms</i></span></td><td data-l="whole run"><span class="v"><b>12.533 s</b><i>12.672 s</i></span></td><td></td><td data-l="criteria met"><span class="v"><b class="ok">4 / 4</b></span></td></tr>
+            <tr><th scope="row">NVILA, a video<span>vision and language</span></th><td data-l="time to first token"><span class="v"><b>15.200 ms</b><i>15.224 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>281.42 tok/s</b><i>309.19 tok/s</i></span></td><td data-l="vision encoder"><span class="v"><b>34.21 ms</b><i>34.50 ms</i></span></td><td data-l="whole run"><span class="v"><b>12.506 s</b><i>12.799 s</i></span></td><td></td><td data-l="criteria met"><span class="v"><b class="ok">4 / 4</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The largest change is in the video run, which decodes 9.0% slower, inside the tolerance. Served with real weights, Llama-2-7B peaks at 13.76 GB in 16 bits and 4.30 GB in 4 bits.</p>
+
+      <h3 class="sub-h">The same answers</h3>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">program</th><th scope="col">variants</th><th scope="col">nano answers as the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Text chat, an 8B model<span>two turns</span></th><td class="w" data-l="variants">Llama-2 and Llama-3 templates; sampling with a fixed seed; flash attention with chunked prefilling; 16 bits</td><td data-l="the same answers"><span class="v"><b class="ok">5 / 5</b></span></td></tr>
+            <tr><th scope="row">Text chat, Qwen2.5-1.5B<span>two turns</span></th><td class="w" data-l="variants">4 bits</td><td data-l="the same answers"><span class="v"><b class="ok">1 / 1</b></span></td></tr>
+            <tr><th scope="row">NVILA-Lite-2B<span>questions about an image and a video</span></th><td class="w" data-l="variants">Image and video with the language model at 4 bits; image with the vision tower at 8 bits as well</td><td data-l="the same answers"><span class="v"><b class="ok">3 / 3</b></span></td></tr>
+            <tr><th scope="row">NVILA-8B<span>questions about an image and a video</span></th><td class="w" data-l="variants">The same three</td><td data-l="the same answers"><span class="v"><b class="ok">3 / 3</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Greedy decoding on an H100, with real weights. Each variant ran twice with the original and twice with the nano code; all four give the same text.</p>
+
+      <h3 class="sub-h">Speed on an H100</h3>
+      <p class="legend m"><span class="t"><i></i>medians of four runs; the upper figure is the nano code's, the lower the original's</span></p>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">workload</th><th scope="col">time to first token</th><th scope="col">decoding speed</th><th scope="col">peak memory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Text, 4 bits<span>a context of 128 tokens, flash attention</span></th><td data-l="time to first token"><span class="v"><b>13.60 ms</b><i>13.57 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>245.9 tok/s</b><i>247.6 tok/s</i></span></td><td data-l="peak memory"><span class="v"><b>7.45 GB</b><i>7.45 GB</i></span></td></tr>
+            <tr><th scope="row">Text, 4 bits<span>a context of 2,048 tokens, flash attention</span></th><td data-l="time to first token"><span class="v"><b>103.62 ms</b><i>103.92 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>181.6 tok/s</b><i>183.9 tok/s</i></span></td><td data-l="peak memory"><span class="v"><b>7.45 GB</b><i>7.45 GB</i></span></td></tr>
+            <tr><th scope="row">Text, 16 bits<span>a context of 128 tokens</span></th><td data-l="time to first token"><span class="v"><b>13.30 ms</b><i>13.54 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>117.6 tok/s</b><i>117.9 tok/s</i></span></td><td data-l="peak memory"><span class="v"><b>17.70 GB</b><i>17.70 GB</i></span></td></tr>
+            <tr><th scope="row">NVILA-Lite-2B<span>a question about an image</span></th><td data-l="time to first token"><span class="v"><b>18.01 ms</b><i>18.05 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>234.1 tok/s</b><i>233.3 tok/s</i></span></td><td data-l="peak memory"><span class="v"><b>3.37 GB</b><i>3.37 GB</i></span></td></tr>
+            <tr><th scope="row">NVILA-8B<span>a question about an image</span></th><td data-l="time to first token"><span class="v"><b>122.27 ms</b><i>122.56 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>189.3 tok/s</b><i>188.8 tok/s</i></span></td><td data-l="peak memory"><span class="v"><b>8.58 GB</b><i>8.58 GB</i></span></td></tr>
+            <tr><th scope="row">NVILA-Lite-2B<span>the same, vision tower at 8 bits as well</span></th><td data-l="time to first token"><span class="v"><b>19.75 ms</b><i>18.07 ms</i></span></td><td data-l="decoding speed"><span class="v"><b>230.1 tok/s</b><i>230.8 tok/s</i></span></td><td data-l="peak memory"><span class="v"><b>4.74 GB</b><i>4.74 GB</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Everything is within 3% of the original except the last row: with the vision tower quantized as well, the nano code's first token takes 9% longer. Decoding speed and memory are equal there too.</p>
+
+      <h3 class="sub-h">Where the two differ</h3>
+      <ul class="notes">
+        <li><b>The original stops, the nano code answers</b>With the language model of NVILA left at 16 bits, the original's demo fails on a method it never defines, <code>forwardfp16</code>. The nano code defines it and answers.</li>
+        <li><b>One answer that moves under load</b>With NVILA's vision tower quantized as well, and a newer VILA installed, the nano code gave a different second sentence in 18 of 123 runs, all of them while many processes competed for the CPUs. The original never did, in 112 runs. With each process held to 10 threads, both gave the same answer in 88 of 88 runs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="checks" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Thirty-five check groups, nine capabilities.</h2>
+        <p class="lede">The run began with 9 check groups that pass on the original. The test designer added 15 test files and 5 scenario files, and all 35 groups were frozen before the nano code was compared.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">capability</th><th scope="col">in the nano repository</th><th scope="col">verdict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">awq<span>The search for the scales and clips</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">module-selection<span>Finding and replacing a layer inside a model by its name</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">weights<span>Quantizing the weights, simulated and packed into 4 bits</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">evaluate<span>The command line and the perplexity and task evaluation</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">repack<span>Converting 4-bit checkpoints to the layout the kernels read</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">inference<span>TinyChat's models and fused modules</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">local-chat<span>The demo and benchmark programs</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">serve<span>The controller, the model worker and the web interface</span></th><td data-l="in the nano repository">rewritten</td><td data-l="verdict"><span class="sens">checks pass</span></td></tr>
+            <tr><th scope="row">cuda<span>The CUDA extension: 4-bit matrix products, attention, normalization, rotary embedding, 8-bit operators</span></th><td data-l="in the nano repository">kept as the original, 41 files</td><td data-l="verdict"><span class="sens no">not rewritten</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The checks added for the CUDA extension still passed with it switched off, so they could not show a rewrite to be right. <i class="nz">nanolize</i> kept its 41 files byte for byte and compiles them again in the nano repository.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Half the Python, the same CUDA.</h2>
+        <p class="lede">Eight capabilities were written again. The ninth, the CUDA extension, is the original's.</p>
+      </div>
+      <ul class="kv">
+        <li><span class="m">open to rewriting</span><span>136,902 to 68,728 tokens of source and configuration <em>(−49.8%; the source alone −50.1%)</em></span></li>
+        <li><span class="m">whole repository</span><span>528,659 to 460,485 tokens <em>(−12.9%, documentation and configuration included)</em></span></li>
+        <li><span class="m">kept byte for byte</span><span>93 files: the CUDA extension <em>(41 files, 106,085 tokens)</em>, documentation, assets and configuration</span></li>
+        <li><span class="m">source lines</span><span>26,816 to 16,600 <em>(−38.1%; Python alone 16,857 to 6,890)</em></span></li>
+        <li><span class="m">frozen first</span><span>35 check groups: 9 of the repository, the others designed for this rewrite</span></li>
+        <li><span class="m">on a GPU</span><span>2 of 2 delivery checks: a question about an image is answered, and the peak memory is in bounds</span></li>
+        <li><span class="m">installation</span><span>3 of 3 checks: the package builds, installs and imports</span></li>
+        <li><span class="m">agent</span><span>GPT-6.2 Astra</span></li>
+        <li><span class="m">cost of the run</span><span>$67.15</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/mit-han-lab/llm-awq" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>mit-han-lab/llm-awq</a> at commit d6e797a. Speed is from the rewrite's own run on an RTX 5090; the quantization comparison was made afterwards on NVIDIA H100s. The nano code: <a class="ln" href="https://github.com/nanolize/llm-awq-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/llm-awq-nano</a>.</p>
+    </div>
+  </section>

@@ -1,0 +1,248 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>nanoid</p>
+      <h1 class="h2 grad">A rewritten nanoid draws the same IDs.</h1>
+      <p class="sub">nanoid is JavaScript code. <i class="nz">nanolize</i> kept the generators and rewrote them: the repository's source has 62.4% fewer tokens. The nano code passes all 6 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>nanoid</h3><span class="m">Unique string ID generator</span></div>
+          <p class="std"><span class="m">accepted on</span>Draws the same IDs from the same random bytes</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−62.4<small>%</small></b><span class="m">tokens of source code in the repository</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>4,678 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:37.62%"><i></i></span><b>1,760 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">4 files</b></li>
+            <li><span>Left out of this edition</span><b class="t">4 files</b></li>
+            <li><span>Written in</span><b class="t">JavaScript</b></li>
+            <li><span>Behavior checks pass</span><b>6 / 6</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/nanoid-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:12;--ol:6">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">Default IDs</button><button type="button" aria-pressed="false">Custom alphabet</button><button type="button" aria-pressed="false">Your own random source</button><button type="button" aria-pressed="false">URL-safe alphabet</button><button type="button" aria-pressed="false">Browser build</button><button type="button" aria-pressed="false">Sizes and refusals</button></div>
+            <div class="io-in"><span class="k">input<em>nanoid() four times, with crypto.getRandomValues (where the library takes its bytes) replaced by a seeded byte stream, the same for both</em></span><pre>import { nanoid } from &#x27;nanoid&#x27;
+
+          // a fixed byte stream in place of the system&#x27;s random source
+          let seed = 1
+          crypto.getRandomValues = bytes =&gt; {
+            for (let i = 0; i &lt; bytes.length; i++)
+              bytes[i] = (seed = (seed * 48271) % 2147483647) &amp; 255
+            return bytes
+          }
+
+          console.log(nanoid())
+          console.log(nanoid())
+          console.log(nanoid(10))
+          console.log(nanoid(36))</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>2mwKRs_k69sO8JF6FA22e
+          iyaqpvH0r3prWVayE6ibC
+          8_LQsLuoNo
+          x6hQer6Jn_U9pu1a7oDeW2KGsLOW_4aXZjN2</pre></div>
+              <div class="n"><span class="k">nano</span><pre>2mwKRs_k69sO8JF6FA22e
+          iyaqpvH0r3prWVayE6ibC
+          8_LQsLuoNo
+          x6hQer6Jn_U9pu1a7oDeW2KGsLOW_4aXZjN2</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"Default IDs","w":"nanoid() four times, with crypto.getRandomValues (where the library takes its bytes) replaced by a seeded byte stream, the same for both","i":"import { nanoid } from 'nanoid'\n\n// a fixed byte stream in place of the system's random source\nlet seed = 1\ncrypto.getRandomValues = bytes => {\n  for (let i = 0; i < bytes.length; i++)\n    bytes[i] = (seed = (seed * 48271) % 2147483647) & 255\n  return bytes\n}\n\nconsole.log(nanoid())\nconsole.log(nanoid())\nconsole.log(nanoid(10))\nconsole.log(nanoid(36))","o":"2mwKRs_k69sO8JF6FA22e\niyaqpvH0r3prWVayE6ibC\n8_LQsLuoNo\nx6hQer6Jn_U9pu1a7oDeW2KGsLOW_4aXZjN2"},{"t":"Custom alphabet","w":"customAlphabet() with 16 hex digits and with 10 digits (which must skip some bytes), on a seeded crypto.getRandomValues","i":"import { customAlphabet } from 'nanoid'\n\n// a fixed byte stream in place of the system's random source\nlet seed = 2\ncrypto.getRandomValues = bytes => {\n  for (let i = 0; i < bytes.length; i++)\n    bytes[i] = (seed = (seed * 48271) % 2147483647) & 255\n  return bytes\n}\n\nconst hex = customAlphabet('0123456789abcdef', 12)\nconst pin = customAlphabet('0123456789', 6)\nconsole.log(hex(), hex(), hex(24))\nconsole.log(pin(), pin(), pin(4))","o":"e4db36326f6f 7b3735ff829f 394976b86d0f9b72dc730f60\n391935 488303 4616"},{"t":"Your own random source","w":"customRandom() takes the byte source as an argument; it is given the bytes 0, 1, 2, ...","i":"import { customRandom, urlAlphabet } from 'nanoid'\n\n// the random source is an argument here: the bytes 0, 1, 2, ...\nlet n = 0\nconst counter = size => Uint8Array.from({ length: size }, () => n++)\n\nconst id = customRandom(urlAlphabet, 16, counter)\nconst digits = customRandom('0123456789', 8, counter)\nconsole.log(id(), id(8))\nconsole.log(digits(), digits(3))","o":"2BJjYzNZQw3y6X75 abxp01_L\n76543210 210"},{"t":"URL-safe alphabet","w":"urlAlphabet, the 64 symbols of a default ID: all different, all safe in a URL. A byte picks the symbol at its position, so customRandom(), given the bytes 0, 1, 2, ..., spells the alphabet backwards","i":"import { urlAlphabet, customRandom, nanoid } from 'nanoid'\n\n// the 64 symbols of a default ID: all different, all safe in a URL\nconsole.log(urlAlphabet)\nconsole.log(urlAlphabet.length, new Set(urlAlphabet).size,\n  encodeURIComponent(urlAlphabet) === urlAlphabet)\n\n// byte b picks symbol number b, and a batch of bytes is read from its\n// end: the bytes 0, 1, 2, ... spell the alphabet backwards\nlet n = 0\nconst counter = size => Uint8Array.from({ length: size }, () => n++)\nconst spell = customRandom(urlAlphabet, 64, counter)\nconsole.log(spell())\nconsole.log(spell(8), /^[\\w-]{21}$/.test(nanoid()))","o":"57X6y3wQZNzYjJB2L_10pxbackgroundhimselfUTF-8DEMOGRAPHICSVqvt4KW9\n64 64 true\n9WK4tvqVSCIHPARGOMED8-FTUflesmihdnuorgkcabxp01_L2BJjYzNZQw3y6X75\nQw3y6X75 true"},{"t":"Browser build","w":"The browser entry (index.browser.js), loaded by Node with --conditions=browser, on a seeded crypto.getRandomValues","i":"import { nanoid, customAlphabet } from 'nanoid'\n\n// a fixed byte stream in place of the browser's random source\nlet seed = 3\ncrypto.getRandomValues = bytes => {\n  for (let i = 0; i < bytes.length; i++)\n    bytes[i] = (seed = (seed * 48271) % 2147483647) & 255\n  return bytes\n}\n\nconsole.log(import.meta.resolve('nanoid').split('/').pop())\nconsole.log(nanoid(), nanoid(6))\nconsole.log(customAlphabet('01', 32)(), customAlphabet('aeiou', 12)())","o":"index.browser.js\nDOOcKz4FXBF9NjHFxq0fE MWEwBe\n10110000101011110111000111111110 aiiauieauaia"},{"t":"Sizes and refusals","w":"The alphabet, the lengths of IDs of several sizes (real random bytes), and the sizes the library refuses","i":"import { nanoid, customAlphabet, random, urlAlphabet } from 'nanoid'\n\nconst refused = f => {\n  try { f() } catch (e) { return `${e.name}: ${e.message}` }\n}\n\nconsole.log(urlAlphabet, urlAlphabet.length)\nconsole.log(nanoid().length, nanoid(64).length, nanoid('7').length)\nconsole.log(JSON.stringify(nanoid(0)), random(8).length)\nconsole.log(refused(() => nanoid(-1)))\nconsole.log(refused(() => customAlphabet('abc')(-1)))\nconsole.log(refused(() => random(-1)))","o":"57X6y3wQZNzYjJB2L_10pxbackgroundhimselfUTF-8DEMOGRAPHICSVqvt4KW9 64\n21 64 7\n\"\" 8\nRangeError: Wrong ID size\nRangeError: Wrong ID size\nRangeError: Wrong ID size"}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">0.95× to 1.03×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Default IDs</b><span>nanoid() four times, with crypto.getRandomValues (where the library takes its bytes) replaced by a seeded byte stream, the same for both</span></div>
+        <pre class="cs-in">import { nanoid } from &#x27;nanoid&#x27;
+
+// a fixed byte stream in place of the system&#x27;s random source
+let seed = 1
+crypto.getRandomValues = bytes =&gt; {
+  for (let i = 0; i &lt; bytes.length; i++)
+    bytes[i] = (seed = (seed * 48271) % 2147483647) &amp; 255
+  return bytes
+}
+
+console.log(nanoid())
+console.log(nanoid())
+console.log(nanoid(10))
+console.log(nanoid(36))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>2mwKRs_k69sO8JF6FA22e
+iyaqpvH0r3prWVayE6ibC
+8_LQsLuoNo
+x6hQer6Jn_U9pu1a7oDeW2KGsLOW_4aXZjN2</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Custom alphabet</b><span>customAlphabet() with 16 hex digits and with 10 digits (which must skip some bytes), on a seeded crypto.getRandomValues</span></div>
+        <pre class="cs-in">import { customAlphabet } from &#x27;nanoid&#x27;
+
+// a fixed byte stream in place of the system&#x27;s random source
+let seed = 2
+crypto.getRandomValues = bytes =&gt; {
+  for (let i = 0; i &lt; bytes.length; i++)
+    bytes[i] = (seed = (seed * 48271) % 2147483647) &amp; 255
+  return bytes
+}
+
+const hex = customAlphabet(&#x27;0123456789abcdef&#x27;, 12)
+const pin = customAlphabet(&#x27;0123456789&#x27;, 6)
+console.log(hex(), hex(), hex(24))
+console.log(pin(), pin(), pin(4))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>e4db36326f6f 7b3735ff829f 394976b86d0f9b72dc730f60
+391935 488303 4616</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Your own random source</b><span>customRandom() takes the byte source as an argument; it is given the bytes 0, 1, 2, ...</span></div>
+        <pre class="cs-in">import { customRandom, urlAlphabet } from &#x27;nanoid&#x27;
+
+// the random source is an argument here: the bytes 0, 1, 2, ...
+let n = 0
+const counter = size =&gt; Uint8Array.from({ length: size }, () =&gt; n++)
+
+const id = customRandom(urlAlphabet, 16, counter)
+const digits = customRandom(&#x27;0123456789&#x27;, 8, counter)
+console.log(id(), id(8))
+console.log(digits(), digits(3))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>2BJjYzNZQw3y6X75 abxp01_L
+76543210 210</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>URL-safe alphabet</b><span>urlAlphabet, the 64 symbols of a default ID: all different, all safe in a URL. A byte picks the symbol at its position, so customRandom(), given the bytes 0, 1, 2, ..., spells the alphabet backwards</span></div>
+        <pre class="cs-in">import { urlAlphabet, customRandom, nanoid } from &#x27;nanoid&#x27;
+
+// the 64 symbols of a default ID: all different, all safe in a URL
+console.log(urlAlphabet)
+console.log(urlAlphabet.length, new Set(urlAlphabet).size,
+  encodeURIComponent(urlAlphabet) === urlAlphabet)
+
+// byte b picks symbol number b, and a batch of bytes is read from its
+// end: the bytes 0, 1, 2, ... spell the alphabet backwards
+let n = 0
+const counter = size =&gt; Uint8Array.from({ length: size }, () =&gt; n++)
+const spell = customRandom(urlAlphabet, 64, counter)
+console.log(spell())
+console.log(spell(8), /^[\w-]{21}$/.test(nanoid()))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>57X6y3wQZNzYjJB2L_10pxbackgroundhimselfUTF-8DEMOGRAPHICSVqvt4KW9
+64 64 true
+9WK4tvqVSCIHPARGOMED8-FTUflesmihdnuorgkcabxp01_L2BJjYzNZQw3y6X75
+Qw3y6X75 true</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Browser build</b><span>The browser entry (index.browser.js), loaded by Node with --conditions=browser, on a seeded crypto.getRandomValues</span></div>
+        <pre class="cs-in">import { nanoid, customAlphabet } from &#x27;nanoid&#x27;
+
+// a fixed byte stream in place of the browser&#x27;s random source
+let seed = 3
+crypto.getRandomValues = bytes =&gt; {
+  for (let i = 0; i &lt; bytes.length; i++)
+    bytes[i] = (seed = (seed * 48271) % 2147483647) &amp; 255
+  return bytes
+}
+
+console.log(import.meta.resolve(&#x27;nanoid&#x27;).split(&#x27;/&#x27;).pop())
+console.log(nanoid(), nanoid(6))
+console.log(customAlphabet(&#x27;01&#x27;, 32)(), customAlphabet(&#x27;aeiou&#x27;, 12)())</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>index.browser.js
+DOOcKz4FXBF9NjHFxq0fE MWEwBe
+10110000101011110111000111111110 aiiauieauaia</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Sizes and refusals</b><span>The alphabet, the lengths of IDs of several sizes (real random bytes), and the sizes the library refuses</span></div>
+        <pre class="cs-in">import { nanoid, customAlphabet, random, urlAlphabet } from &#x27;nanoid&#x27;
+
+const refused = f =&gt; {
+  try { f() } catch (e) { return `${e.name}: ${e.message}` }
+}
+
+console.log(urlAlphabet, urlAlphabet.length)
+console.log(nanoid().length, nanoid(64).length, nanoid(&#x27;7&#x27;).length)
+console.log(JSON.stringify(nanoid(0)), random(8).length)
+console.log(refused(() =&gt; nanoid(-1)))
+console.log(refused(() =&gt; customAlphabet(&#x27;abc&#x27;)(-1)))
+console.log(refused(() =&gt; random(-1)))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>57X6y3wQZNzYjJB2L_10pxbackgroundhimselfUTF-8DEMOGRAPHICSVqvt4KW9 64
+21 64 7
+&quot;&quot; 8
+RangeError: Wrong ID size
+RangeError: Wrong ID size
+RangeError: Wrong ID size</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">As fast as the original.</h2>
+        <p class="lede">3 benchmarks of what nanoid is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">nanoid() on Node</th><td data-l="unit">ids/s</td><td data-l="original">29,298,895</td><td data-l="nano">27,840,799</td><td data-l="nano against the original">0.95× the speed</td></tr>
+            <tr><th scope="row">customAlphabet() with 17 symbols, on Node</th><td data-l="unit">ids/s</td><td data-l="original">3,757,935</td><td data-l="nano">3,860,718</td><td data-l="nano against the original">1.03× the speed</td></tr>
+            <tr><th scope="row">nanoid() of the browser build</th><td data-l="unit">ids/s</td><td data-l="original">509,680</td><td data-l="nano">513,968</td><td data-l="nano against the original">1.01× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Both trees are run as they are (plain JavaScript, no build) by the same Node on one compute node. A run is one process: 0.3 s of warm-up, then rounds of 1,000 IDs for 1 s, with the real random source; the loop is the one of the repository&#x27;s own benchmark. Runs alternate between original and nano; the median of 15. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the generators, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the generators</span></th><td data-l="files"><span class="v"><b>4</b><i>4</i></span></td><td data-l="tokens"><span class="v"><b>1,760</b><i>3,298</i></span></td><td data-l="lines"><span class="v"><b>213</b><i>375</i></span></td></tr>
+            <tr><th scope="row">Lint and format settings<span>not in the nano repository</span></th><td data-l="files">3</td><td data-l="tokens">211</td><td></td></tr>
+            <tr><th scope="row">Left out<span>not in this edition</span></th><td data-l="files">4</td><td data-l="tokens">1,169</td><td data-l="lines">142</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>1,760</b><i>4,678</i></span></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Source files only, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>JavaScript</span></li>
+        <li><span class="m">the repository</span><span>4,678 to 1,760 tokens <em>(−62.4%)</em></span></li>
+        <li><span class="m">written again</span><span>3,298 to 1,760 tokens <em>(−46.6%)</em></span></li>
+        <li><span class="m">frozen first</span><span>6 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>4 of 8 kept, every one of them checked</span></li>
+        <li><span class="m">installation</span><span>3 of 3 checks: the Node entry, the browser entry and the size limit</span></li>
+        <li><span class="m">cost of the run</span><span>$41.12</span></li>
+        <li><span class="m">measured here with</span><span>node 22.22.3, linux/x64</span></li>
+        <li><span class="m">its own tests, run here</span><span>88 passed on the original; 64 passed, 11 failed; 1 of the 4 files could not be loaded on the nano code</span></li>
+        <li><span class="m">note</span><span>This edition keeps the Node entry, the browser entry, the URL alphabet and the type definitions. Left out: <code>nanoid/non-secure</code>, the command-line program and the checked-in minified copy of the browser build. The 11 tests that fail on the nano code are the command line's, and the test file of <code>non-secure</code> cannot be loaded.</span></li>
+        <li><span class="m">note</span><span>Beyond the six inputs, 10,988 more IDs were drawn from one fixed byte stream, with 11 alphabets and 13 sizes, on the Node entry and on the browser entry: both give the same.</span></li>
+        <li><span class="m">note</span><span><code>nanoid()</code> on Node measured 5% slower in the nano code. The run had no performance criteria.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/ai/nanoid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>ai/nanoid</a> at commit ad8bc48d. The nano code: <a class="ln" href="https://github.com/nanolize/nanoid-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/nanoid-nano</a>.</p>
+    </div>
+  </section>

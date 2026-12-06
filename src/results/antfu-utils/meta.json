@@ -1,0 +1,15 @@
+{
+  "title": "@antfu/utils, nanolized · nanolize",
+  "description": "nanolize rewrote the modules it keeps of @antfu/utils (TypeScript): 47.6% fewer source tokens in the repository, files kept unchanged not counted. The nano code passes 18 of 18 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

@@ -1,0 +1,178 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>nerfstudio</p>
+      <h1 class="h2 grad">Nerfstudio trains to the same picture.</h1>
+      <p class="sub"><i class="nz">nanolize</i> rewrote 12 of the 14 capabilities of Nerfstudio with 48.5% fewer tokens and kept the other two as they are. The nano code passes every frozen check, installs cleanly, and trains the same scene to the original's image quality.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>nerfstudio</h3><span class="m">NeRF and Gaussian splatting framework</span></div>
+          <p class="std"><span class="m">accepted on</span>Training reaches the original's image quality</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−48.5<small>%</small></b><span class="m">tokens of source code</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>398,769 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.50%"><i></i></span><b>205,384 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Rewritten</span><b class="t">12 of 14 capabilities</b></li>
+            <li><span>Kept as the original</span><b class="t">2 capabilities</b></li>
+            <li><span>Behavior check groups pass</span><b>28 / 28</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/nerfstudio-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots">
+          <p class="m">A view neither saw in training, after 1,000 steps: drag the line</p>
+          <div class="swp" data-swp="img/" data-psnr="{&quot;splat&quot;: [&quot;26.92 dB&quot;, &quot;26.97 dB&quot;, &quot;Splatfacto&quot;], &quot;nerf&quot;: [&quot;19.24 dB&quot;, &quot;19.21 dB&quot;, &quot;vanilla NeRF&quot;]}" data-alt="{&quot;orig&quot;: &quot;The view rendered by the original Nerfstudio after 1,000 steps of %m.&quot;, &quot;nano&quot;: &quot;The same view rendered by the nano Nerfstudio after 1,000 steps of %m: it looks the same.&quot;, &quot;truth&quot;: &quot;The photograph of the Lego bulldozer that neither saw in training.&quot;, &quot;init&quot;: &quot;The same view before training: no bulldozer yet.&quot;}">
+            <div class="swp-view">
+              <img data-k="orig" src="img/splat-v3-orig.webp" width="400" height="400" loading="lazy" decoding="async" alt="The view rendered by the original Nerfstudio after 1,000 steps of Splatfacto.">
+              <img data-k="nano" src="img/splat-v3-nano.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the nano Nerfstudio after 1,000 steps of Splatfacto: it looks the same.">
+              <span class="swp-tag o">original</span><span class="swp-tag n">nano</span>
+              <i class="swp-bar" aria-hidden="true"></i>
+              <input type="range" min="0" max="100" step="0.5" value="50" aria-label="Where the original's render ends and the nano's begins, from left to right">
+            </div>
+            <div class="swp-side">
+              <figure><img data-k="truth" src="img/splat-v3-truth.webp" width="400" height="400" loading="lazy" decoding="async" alt="The photograph of the Lego bulldozer that neither saw in training."><figcaption>the photograph</figcaption></figure>
+              <figure><img data-k="init" src="img/splat-v3-init.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view before training: no bulldozer yet."><figcaption>before training</figcaption></figure>
+              <div class="seg" role="group" aria-label="Method"><button type="button" data-m="splat" aria-pressed="true">Splatfacto</button><button type="button" data-m="nerf" aria-pressed="false">Vanilla NeRF</button></div>
+              <div class="seg" role="group" aria-label="View"><button type="button" data-v="v3" aria-pressed="true">View 1</button><button type="button" data-v="v0" aria-pressed="false">View 2</button></div>
+              <p class="swp-num"><span>PSNR on the held-out views</span><span>original<b data-p="o">26.92 dB</b></span><span class="n">nano<b data-p="n">26.97 dB</b></span></p>
+            </div>
+          </div>
+          <ul class="gate">
+            <li><span>Largest gap to the original in held-out PSNR, three training runs</span><b>0.24 dB</b></li>
+            <li><span>Installation checks pass</span><b>2 / 2</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="training" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Same data, same steps, same picture.</h2>
+        <p class="lede">Both train on the same 100 views of the Lego scene and are scored on eight views held out of training. Each run uses that implementation's own code.</p>
+      </div>
+      <p class="legend m"><span><i></i>nano</span><span class="g"><i></i>original</span><span class="t"><i></i>full track = 30 dB</span></p>
+      <div class="scroll">
+        <table class="libs runs">
+          <thead><tr><th scope="col">run</th><th scope="col">PSNR on held-out views, higher is better</th><th scope="col">SSIM</th><th scope="col">training time</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Splatfacto<span>1,000 steps</span></th><td class="bars"><div class="pair"><div class="barline n"><span class="track" style="--w:89.89%"><i></i></span><b>26.97 dB</b></div><div class="barline g"><span class="track" style="--w:89.73%"><i></i></span><b>26.92 dB</b></div></div></td><td><div class="two"><span>0.9212</span><span class="g">0.9201</span></div></td><td><div class="two"><span>36.3 s</span><span class="g">38.3 s</span></div></td></tr>
+            <tr><th scope="row">Vanilla NeRF<span>1,000 steps</span></th><td class="bars"><div class="pair"><div class="barline n"><span class="track" style="--w:64.02%"><i></i></span><b>19.21 dB</b></div><div class="barline g"><span class="track" style="--w:64.14%"><i></i></span><b>19.24 dB</b></div></div></td><td><div class="two"><span>0.7282</span><span class="g">0.7272</span></div></td><td><div class="two"><span>29.4 s</span><span class="g">27.7 s</span></div></td></tr>
+            <tr><th scope="row">Vanilla NeRF<span>10,000 steps, continued from the run above</span></th><td class="bars"><div class="pair"><div class="barline n"><span class="track" style="--w:89.55%"><i></i></span><b>26.86 dB</b></div><div class="barline g"><span class="track" style="--w:88.73%"><i></i></span><b>26.62 dB</b></div></div></td><td><div class="two"><span>0.9162</span><span class="g">0.9160</span></div></td><td><div class="two"><span>+252.0 s</span><span class="g">+252.9 s</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Before training both score the same: 9.15 dB for Splatfacto, 7.38 dB for vanilla NeRF.</p>
+
+      <div class="views">
+        <div class="vset">
+          <p class="m">Splatfacto after 1,000 steps, two held-out views</p>
+          <div class="trio">
+            <figure><img src="img/splat-v3-truth.webp" width="400" height="400" loading="lazy" decoding="async" alt="A held-out photograph of the Lego bulldozer, seen from the side."><figcaption>ground truth</figcaption></figure>
+            <figure><img src="img/splat-v3-orig.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the original Nerfstudio: sharp, close to the photograph."><figcaption>original</figcaption></figure>
+            <figure><img src="img/splat-v3-nano.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the nano Nerfstudio: it looks the same as the original render."><figcaption class="n">nano</figcaption></figure>
+          </div>
+          <div class="trio">
+            <figure><img src="img/splat-v0-truth.webp" width="400" height="400" loading="lazy" decoding="async" alt="A held-out photograph of the Lego bulldozer, seen from above."><figcaption>ground truth</figcaption></figure>
+            <figure><img src="img/splat-v0-orig.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the original Nerfstudio."><figcaption>original</figcaption></figure>
+            <figure><img src="img/splat-v0-nano.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the nano Nerfstudio: it looks the same as the original render."><figcaption class="n">nano</figcaption></figure>
+          </div>
+        </div>
+        <div class="vset">
+          <p class="m">Vanilla NeRF after 1,000 steps, the same two views</p>
+          <div class="trio">
+            <figure><img src="img/nerf-v3-truth.webp" width="400" height="400" loading="lazy" decoding="async" alt="The held-out photograph of the Lego bulldozer, seen from the side."><figcaption>ground truth</figcaption></figure>
+            <figure><img src="img/nerf-v3-orig.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the original Nerfstudio: a blurred yellow shape after so few steps."><figcaption>original</figcaption></figure>
+            <figure><img src="img/nerf-v3-nano.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the nano Nerfstudio: blurred in the same way."><figcaption class="n">nano</figcaption></figure>
+          </div>
+          <div class="trio">
+            <figure><img src="img/nerf-v0-truth.webp" width="400" height="400" loading="lazy" decoding="async" alt="The held-out photograph of the Lego bulldozer, seen from above."><figcaption>ground truth</figcaption></figure>
+            <figure><img src="img/nerf-v0-orig.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the original Nerfstudio: blurred after so few steps."><figcaption>original</figcaption></figure>
+            <figure><img src="img/nerf-v0-nano.webp" width="400" height="400" loading="lazy" decoding="async" alt="The same view rendered by the nano Nerfstudio: blurred in the same way."><figcaption class="n">nano</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <figure class="fig">
+        <div class="pan"><img src="img/loss-curves.webp" width="1920" height="720" loading="lazy" decoding="async" alt="Two charts of training loss against optimization step, one for vanilla NeRF and one for Splatfacto, each with a curve for the original and a curve for the nano code. In both charts the two curves lie on top of each other from the first step to the thousandth."></div>
+        <figcaption class="m">Training loss over the first 1,000 steps. The nano code's curve lies on the original's.</figcaption>
+      </figure>
+
+      <ul class="kv">
+        <li><span class="m">data</span><span>The Lego scene of NeRF Synthetic at 200 by 200: 100 training views, 8 views held out</span></li>
+        <li><span class="m">machine</span><span>One NVIDIA H100; one environment for both, seed 42</span></li>
+        <li><span class="m">what runs</span><span>Each implementation's own trainer, model, loss, optimizer and renderer, unchanged</span></li>
+        <li><span class="m">scores</span><span>PSNR and SSIM, averaged over the eight held-out views</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="checks" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Twenty-eight check groups, frozen first.</h2>
+        <p class="lede">A check group runs on the original, then on the nano code, and has to give the same result. 14 groups are Nerfstudio's own tests. The test designer wrote the other 14 where the repository's tests left a capability unchecked.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">check groups</th><th scope="col">what they run</th><th scope="col">on the original</th><th scope="col">on the nano code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nerfstudio&#39;s own tests<span>14 groups</span></th><td class="w" data-l="what they run">The tests of the repository, a group for each capability</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Designed for this rewrite<span>14 groups</span></th><td class="w" data-l="what they run">Contracts and scenarios in 13 files, for the generative, models, training and viewer capabilities</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All groups</th><td></td><td data-l="original">28 / 28</td><td data-l="nano"><span class="v"><b class="ok">28 / 28</b></span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Installed from nothing, the nano repository passes 2 of 2 installation checks: the package builds, installs and imports.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">From 53,984 lines to 27,867.</h2>
+        <p class="lede">Twelve capabilities were written again. The authors could read the original source, never a test.</p>
+      </div>
+      <p class="legend m"><span><i></i>nano</span><span class="t"><i></i>full track = the original, bar = tokens left</span></p>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">capability</th><th scope="col">tokens left</th><th scope="col">tokens, nano over original</th><th scope="col">lines, nano over original</th><th scope="col">change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">foundation<span>Tensor, geometry and utility operations</span></th><td class="mtc"><span class="mt" style="--w:46.32%"><i></i></span></td><td data-l="tokens"><span class="v"><b>13,939</b><i>30,093</i></span></td><td data-l="lines"><span class="v"><b>1,304</b><i>3,504</i></span></td><td data-l="change"><span class="v"><b class="ok">−53.7%</b></span></td></tr>
+            <tr><th scope="row">cameras<span>Camera models and ray generation</span></th><td class="mtc"><span class="mt" style="--w:38.14%"><i></i></span></td><td data-l="tokens"><span class="v"><b>11,958</b><i>31,350</i></span></td><td data-l="lines"><span class="v"><b>844</b><i>2,762</i></span></td><td data-l="change"><span class="v"><b class="ok">−61.9%</b></span></td></tr>
+            <tr><th scope="row">data<span>Load and sample training datasets</span></th><td class="mtc"><span class="mt" style="--w:50.68%"><i></i></span></td><td data-l="tokens"><span class="v"><b>41,910</b><i>82,693</i></span></td><td data-l="lines"><span class="v"><b>3,323</b><i>8,542</i></span></td><td data-l="change"><span class="v"><b class="ok">−49.3%</b></span></td></tr>
+            <tr><th scope="row">fields<span>Neural fields and feature encodings</span></th><td class="mtc"><span class="mt" style="--w:55.27%"><i></i></span></td><td data-l="tokens"><span class="v"><b>16,748</b><i>30,300</i></span></td><td data-l="lines"><span class="v"><b>1,284</b><i>3,388</i></span></td><td data-l="change"><span class="v"><b class="ok">−44.7%</b></span></td></tr>
+            <tr><th scope="row">rendering<span>Ray sampling, rendering and losses</span></th><td class="mtc"><span class="mt" style="--w:47.15%"><i></i></span></td><td data-l="tokens"><span class="v"><b>11,770</b><i>24,965</i></span></td><td data-l="lines"><span class="v"><b>877</b><i>2,706</i></span></td><td data-l="change"><span class="v"><b class="ok">−52.9%</b></span></td></tr>
+            <tr><th scope="row">models<span>NeRF, surface and Gaussian scene models</span></th><td class="mtc"><span class="mt" style="--w:55.96%"><i></i></span></td><td data-l="tokens"><span class="v"><b>22,354</b><i>39,947</i></span></td><td data-l="lines"><span class="v"><b>1,661</b><i>4,331</i></span></td><td data-l="change"><span class="v"><b class="ok">−44.0%</b></span></td></tr>
+            <tr><th scope="row">training<span>Configure, train and evaluate scene models</span></th><td class="mtc"><span class="mt" style="--w:58.43%"><i></i></span></td><td data-l="tokens"><span class="v"><b>19,077</b><i>32,651</i></span></td><td data-l="lines"><span class="v"><b>1,461</b><i>3,623</i></span></td><td data-l="change"><span class="v"><b class="ok">−41.6%</b></span></td></tr>
+            <tr><th scope="row">plugins<span>Register external methods and parsers</span></th><td class="mtc"><span class="mt" style="--w:34.80%"><i></i></span></td><td data-l="tokens"><span class="v"><b>624</b><i>1,793</i></span></td><td data-l="lines"><span class="v"><b>72</b><i>223</i></span></td><td data-l="change"><span class="v"><b class="ok">−65.2%</b></span></td></tr>
+            <tr><th scope="row">processing<span>Convert captures into datasets</span></th><td class="mtc"><span class="mt" style="--w:49.65%"><i></i></span></td><td data-l="tokens"><span class="v"><b>26,990</b><i>54,364</i></span></td><td data-l="lines"><span class="v"><b>2,126</b><i>5,542</i></span></td><td data-l="change"><span class="v"><b class="ok">−50.4%</b></span></td></tr>
+            <tr><th scope="row">export<span>Export geometry, textures and rendered videos</span></th><td class="mtc"><span class="mt" style="--w:54.49%"><i></i></span></td><td data-l="tokens"><span class="v"><b>17,015</b><i>31,228</i></span></td><td data-l="lines"><span class="v"><b>1,285</b><i>3,193</i></span></td><td data-l="change"><span class="v"><b class="ok">−45.5%</b></span></td></tr>
+            <tr><th scope="row">viewer<span>Interactively inspect and render scenes</span></th><td class="mtc"><span class="mt" style="--w:62.31%"><i></i></span></td><td data-l="tokens"><span class="v"><b>20,743</b><i>33,288</i></span></td><td data-l="lines"><span class="v"><b>1,902</b><i>3,884</i></span></td><td data-l="change"><span class="v"><b class="ok">−37.7%</b></span></td></tr>
+            <tr><th scope="row">generative<span>Text-guided scene generation</span></th><td class="mtc"><span class="mt" style="--w:58.95%"><i></i></span></td><td data-l="tokens"><span class="v"><b>3,594</b><i>6,097</i></span></td><td data-l="lines"><span class="v"><b>279</b><i>712</i></span></td><td data-l="change"><span class="v"><b class="ok">−41.1%</b></span></td></tr>
+            <tr><th scope="row">legacy viewer<span>Legacy browser scene viewer</span></th><td class="mtc"></td><td class="w" data-l="tokens">kept as the original</td><td data-l="lines">9,370</td><td></td></tr>
+            <tr><th scope="row">tools<span>Documentation and application integrations</span></th><td class="mtc"></td><td class="w" data-l="tokens">kept as the original</td><td data-l="lines">2,204</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The legacy viewer and the tools were not rewritten: they could not be checked where the run ran. They are in the nano repository byte for byte.</p>
+
+      <ul class="kv">
+        <li><span class="m">rewritten</span><span>12 of 14 capabilities; 205 Python files into 189</span></li>
+        <li><span class="m">kept as the original</span><span>The legacy viewer and the tools; 95 files with the documentation and resources</span></li>
+        <li><span class="m">source tokens</span><span>398,769 to 205,384 <em>(−48.5%)</em></span></li>
+        <li><span class="m">source lines</span><span>53,984 to 27,867 <em>(−48.4%)</em></span></li>
+        <li><span class="m">frozen first</span><span>28 check groups, 14 of them designed for this rewrite</span></li>
+        <li><span class="m">installation</span><span>2 of 2 checks: the package builds, installs and imports</span></li>
+        <li><span class="m">agent</span><span>GPT-6.2 Astra, high effort</span></li>
+        <li><span class="m">cost of the run</span><span>$68.69</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/nerfstudio-project/nerfstudio" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nerfstudio-project/nerfstudio</a> at commit 50e0e3c. The Lego scene is from the <a class="ln" href="https://huggingface.co/datasets/nerfbaselines/nerfbaselines-data/blob/main/blender/lego.zip" target="_blank" rel="noopener">NerfBaselines mirror</a> of the NeRF Synthetic dataset. The nano code: <a class="ln" href="https://github.com/nanolize/nerfstudio-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/nerfstudio-nano</a>.</p>
+    </div>
+  </section>

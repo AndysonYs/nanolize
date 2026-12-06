@@ -1,0 +1,135 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>DeepInfer</p>
+      <h1 class="h2 grad">DeepInfer serves the full model, no slower.</h1>
+      <p class="sub"><i class="nz">nanolize</i> rewrote 18 of DeepInfer's 25 capabilities and kept the 7 it could not check on the machine at hand. The code it rewrote has 19.8% fewer tokens. The nano code passes all 47 frozen check groups that pass on the original, and decodes the full model on twelve GPUs no slower.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>DeepInfer</h3><span class="m">Large-scale inference engine for DeepSeek models</span></div>
+          <p class="std"><span class="m">accepted on</span>Serves the full model on 12 GPUs, no slower than the original</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−19.8<small>%</small></b><span class="m">tokens of the code open to rewriting</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:80.20%"><i></i></span><b>80.2%</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Rewritten</span><b class="t">18 of 25 capabilities</b></li>
+            <li><span>Kept as the original</span><b class="t">7 capabilities, 131 files</b></li>
+            <li><span>Behavior check groups pass <small>(3 more fail on both)</small></span><b>47 / 47</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/deepinfer-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <p class="m">The full model, DeepSeek-V4.1-Flash, on 3 nodes of 4 GB200 each</p>
+          <div class="gpus" role="img" aria-label="Twelve GPUs in three groups of four, a group for each node."><span><i></i><i></i><i></i><i></i><em>node 1</em></span><span><i></i><i></i><i></i><i></i><em>node 2</em></span><span><i></i><i></i><i></i><i></i><em>node 3</em></span></div>
+          <p class="m">Decoding steps a second, two runs of each: the mean at the right</p>
+          <div class="rp" style="--lo:80.4;--hi:80.8" role="img" aria-label="Decoding steps per second. The original's two runs: 80.674 and 80.591, mean 80.63. The nano code's two runs: 80.567 and 80.711, mean 80.64.">
+            <div class="o"><span class="k">original</span><span class="ax"><i style="--v:80.674"></i><i style="--v:80.591"></i></span><b>80.63</b></div>
+            <div class="n"><span class="k">nano</span><span class="ax"><i style="--v:80.567"></i><i style="--v:80.711"></i></span><b>80.64</b></div>
+            <div class="tk"><span></span><span><em>80.4</em><em>80.5</em><em>80.6</em><em>80.7</em><em>80.8</em></span><span></span></div>
+          </div>
+          <ul class="gate">
+            <li><span>Decoding speed against the original, mean of two runs</span><b>+0.01%</b></li>
+            <li><span>Kept files that are byte for byte the original's</span><b>131 / 131</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="hardware" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The full model on twelve GPUs.</h2>
+        <p class="lede">DeepSeek-V4.1-Flash runs on three nodes of four GPUs, with the original and with the nano code, two independent runs of each.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">version</th><th scope="col">run 1</th><th scope="col">run 2</th><th scope="col">mean</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">nano</th><td data-l="run 1"><span class="v"><b>80.567</b></span></td><td data-l="run 2"><span class="v"><b>80.711</b></span></td><td data-l="mean"><span class="v"><b class="ok">80.639</b></span></td></tr>
+            <tr><th scope="row">original</th><td data-l="run 1"><span class="v"><b>80.674</b></span></td><td data-l="run 2"><span class="v"><b>80.591</b></span></td><td data-l="mean"><span class="v"><b>80.633</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Decoding steps a second. On the mean the nano code decodes 0.01% faster and prefills 1.5% slower. The two runs of each are 0.1% to 0.2% apart, so read this as no slower, not as faster.</p>
+
+      <ul class="kv">
+        <li><span class="m">model</span><span>DeepSeek-V4.1-Flash, all 48 weight shards</span></li>
+        <li><span class="m">machines</span><span>3 nodes, 4 NVIDIA GB200 each</span></li>
+        <li><span class="m">parallelism</span><span>EP 12, DP 6, CP 2</span></li>
+        <li><span class="m">load</span><span>8 decoding requests; a context of 2,048 tokens, 1,536 of them cached</span></li>
+        <li><span class="m">measure</span><span>Decoding steps a second over the same window of 54 steps</span></li>
+        <li><span class="m">build</span><span>Each version's native extension is compiled from its own sources</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="checks" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Fifty check groups, frozen first.</h2>
+        <p class="lede">The groups were frozen on the original, where 47 of 50 pass. The nano code passes those 47. Seven capabilities could not be checked on the machine at hand, and <i class="nz">nanolize</i> kept their original code.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">check groups</th><th scope="col">on the original</th><th scope="col">on the nano code</th><th scope="col">groups</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The same on both</th><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td><td data-l="groups">47</td></tr>
+            <tr><th scope="row">Failing before and after</th><td data-l="original"><span class="bad">fail</span></td><td data-l="nano"><span class="bad">fail</span></td><td data-l="groups">3</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All groups</th><td data-l="original">47 / 50</td><td data-l="nano"><span class="v"><b class="ok">47 / 50</b></span></td><td data-l="groups">50</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Run again in an environment with every dependency installed, the three groups that fail on the original pass on both: 7, 22 and 2 tests.</p>
+
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">capabilities</th><th scope="col">in the nano repository</th><th scope="col">which</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">18 of 25<span>checks pass</span></th><td data-l="in the nano repository">rewritten</td><td class="w" data-l="which">all the others</td></tr>
+            <tr><th scope="row">7 of 25<span>no check here could tell them from their absence</span></th><td data-l="in the nano repository">kept as the original</td><td class="w" data-l="which">structured, speculative, replay, cache, eplb, build, ascend</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The original repository's own tests were replayed on the nano code as well: none that passes on the original fails on it.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Rewritten where it could be checked.</h2>
+        <p class="lede">131 files are byte for byte the original's. Everything else is 19.8% smaller, and the whole repository 9.8%.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the code open to rewriting</th><th scope="col">tokens fewer than the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>deepinfer/model_executor/</code></th><td data-l="tokens fewer"><span class="v"><b class="ok">−19,342</b></span></td></tr>
+            <tr><th scope="row"><code>csrc/engine/</code></th><td data-l="tokens fewer"><span class="v"><b class="ok">−14,240</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/hugging_face/</code></th><td data-l="tokens fewer"><span class="v"><b class="ok">−3,449</b></span></td></tr>
+            <tr><th scope="row"><code>examples/yoco/</code></th><td data-l="tokens fewer"><span class="v"><b class="ok">−3,279</b></span></td></tr>
+            <tr><th scope="row"><code>deepinfer/ve/</code></th><td data-l="tokens fewer"><span class="v"><b class="ok">−3,146</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The five parts that shrank most.</p>
+
+      <ul class="kv">
+        <li><span class="m">open to rewriting</span><span>19.8% fewer tokens</span></li>
+        <li><span class="m">whole repository</span><span>661,760 to 597,210 tokens <em>(−9.8%)</em></span></li>
+        <li><span class="m">kept byte for byte</span><span>131 files <em>(60 of them the TileLang operators for Ascend and CUDA, 158,322 tokens)</em></span></li>
+        <li><span class="m">source lines</span><span>58,844 to 52,385 <em>(−11.0%)</em></span></li>
+        <li><span class="m">agent</span><span>Claude Fable 5.2, xhigh effort</span></li>
+        <li><span class="m">frozen first</span><span>50 check groups; 47 test files were designed or recovered for this rewrite</span></li>
+        <li><span class="m">cost of the run</span><span>$304.59</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>deepseek-ai/DeepInfer</a> at commit a679bb8. The nano code: <a class="ln" href="https://github.com/nanolize/deepinfer-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/deepinfer-nano</a>.</p>
+    </div>
+  </section>

@@ -1,0 +1,350 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>accelerate</p>
+      <h1 class="h2 grad">A rewritten accelerate trains to the same losses.</h1>
+      <p class="sub">accelerate is Python code. <i class="nz">nanolize</i> rewrote it with 42.5% fewer tokens and kept every capability. The nano code passes all 153 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>accelerate</h3><span class="m">PyTorch training on any device setup</span></div>
+          <p class="std"><span class="m">accepted on</span>Trains to the same losses, to the last digit</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−42.5<small>%</small></b><span class="m">tokens of source code written again</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>382,004 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:57.47%"><i></i></span><b>219,543 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">56 files into 51</b></li>
+            <li><span>Kept as the original</span><b class="t">27 files</b></li>
+            <li><span>Tests the run designed</span><b class="t">147 files</b></li>
+            <li><span>Written in</span><b class="t">Python</b></li>
+            <li><span>Behavior checks pass</span><b>153 / 153</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/accelerate-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:16;--ol:12">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">Train on one GPU</button><button type="button" aria-pressed="false">Mixed precision</button><button type="button" aria-pressed="false">Two GPUs</button><button type="button" aria-pressed="false">Split a big model</button><button type="button" aria-pressed="false">Save and resume</button><button type="button" aria-pressed="false">Refused inputs</button></div>
+            <div class="io-in"><span class="k">input<em>A linear model learns 1,920 synthetic rows; Accelerator puts model, optimizer and batches on the GPU</em></span><pre>import torch
+          from accelerate import Accelerator
+
+          torch.manual_seed(0)
+          x = torch.randn(1920, 8); y = x.sum(1, keepdim=True)
+          data = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)
+          model = torch.nn.Linear(8, 1)
+          opt = torch.optim.AdamW(model.parameters(), lr=0.05)
+          accelerator = Accelerator()
+          model, opt, data = accelerator.prepare(model, opt, data)
+          for step, (xb, yb) in enumerate(data):
+              loss = (model(xb) - yb).pow(2).mean()
+              accelerator.backward(loss); opt.step(); opt.zero_grad()
+              if step % 5 == 0:
+                  print(f&quot;step {step:2d}  {loss.device}  loss {loss.item()}&quot;)</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>step  0  cuda:0  loss 7.8953938484191895
+          step  5  cuda:0  loss 5.95732307434082
+          step 10  cuda:0  loss 3.7768709659576416
+          step 15  cuda:0  loss 1.7586714029312134
+          step 20  cuda:0  loss 1.07981276512146
+          step 25  cuda:0  loss 0.27136367559432983
+          step 30  cuda:0  loss 0.0680992603302002
+          step 35  cuda:0  loss 0.09577058255672455
+          step 40  cuda:0  loss 0.06081822142004967
+          step 45  cuda:0  loss 0.037433870136737823
+          step 50  cuda:0  loss 0.03347990661859512
+          step 55  cuda:0  loss 0.012621991336345673</pre></div>
+              <div class="n"><span class="k">nano</span><pre>step  0  cuda:0  loss 7.8953938484191895
+          step  5  cuda:0  loss 5.95732307434082
+          step 10  cuda:0  loss 3.7768709659576416
+          step 15  cuda:0  loss 1.7586714029312134
+          step 20  cuda:0  loss 1.07981276512146
+          step 25  cuda:0  loss 0.27136367559432983
+          step 30  cuda:0  loss 0.0680992603302002
+          step 35  cuda:0  loss 0.09577058255672455
+          step 40  cuda:0  loss 0.06081822142004967
+          step 45  cuda:0  loss 0.037433870136737823
+          step 50  cuda:0  loss 0.03347990661859512
+          step 55  cuda:0  loss 0.012621991336345673</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"Train on one GPU","w":"A linear model learns 1,920 synthetic rows; Accelerator puts model, optimizer and batches on the GPU","i":"import torch\nfrom accelerate import Accelerator\n\ntorch.manual_seed(0)\nx = torch.randn(1920, 8); y = x.sum(1, keepdim=True)\ndata = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)\nmodel = torch.nn.Linear(8, 1)\nopt = torch.optim.AdamW(model.parameters(), lr=0.05)\naccelerator = Accelerator()\nmodel, opt, data = accelerator.prepare(model, opt, data)\nfor step, (xb, yb) in enumerate(data):\n    loss = (model(xb) - yb).pow(2).mean()\n    accelerator.backward(loss); opt.step(); opt.zero_grad()\n    if step % 5 == 0:\n        print(f\"step {step:2d}  {loss.device}  loss {loss.item()}\")","o":"step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002\nstep 35  cuda:0  loss 0.09577058255672455\nstep 40  cuda:0  loss 0.06081822142004967\nstep 45  cuda:0  loss 0.037433870136737823\nstep 50  cuda:0  loss 0.03347990661859512\nstep 55  cuda:0  loss 0.012621991336345673","f":["step  0  cuda:0  loss 7.8953938484191895","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002\nstep 35  cuda:0  loss 0.09577058255672455","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002\nstep 35  cuda:0  loss 0.09577058255672455\nstep 40  cuda:0  loss 0.06081822142004967","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002\nstep 35  cuda:0  loss 0.09577058255672455\nstep 40  cuda:0  loss 0.06081822142004967\nstep 45  cuda:0  loss 0.037433870136737823","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002\nstep 35  cuda:0  loss 0.09577058255672455\nstep 40  cuda:0  loss 0.06081822142004967\nstep 45  cuda:0  loss 0.037433870136737823\nstep 50  cuda:0  loss 0.03347990661859512","step  0  cuda:0  loss 7.8953938484191895\nstep  5  cuda:0  loss 5.95732307434082\nstep 10  cuda:0  loss 3.7768709659576416\nstep 15  cuda:0  loss 1.7586714029312134\nstep 20  cuda:0  loss 1.07981276512146\nstep 25  cuda:0  loss 0.27136367559432983\nstep 30  cuda:0  loss 0.0680992603302002\nstep 35  cuda:0  loss 0.09577058255672455\nstep 40  cuda:0  loss 0.06081822142004967\nstep 45  cuda:0  loss 0.037433870136737823\nstep 50  cuda:0  loss 0.03347990661859512\nstep 55  cuda:0  loss 0.012621991336345673"],"ms":350},{"t":"Mixed precision","w":"The same loop in fp16 mixed precision, gradients accumulated over 4 batches for each optimizer step","i":"import torch\nfrom accelerate import Accelerator\n\ntorch.manual_seed(0)\nx = torch.randn(1920, 8); y = x.sum(1, keepdim=True)\ndata = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)\nmodel = torch.nn.Linear(8, 1)\nopt = torch.optim.AdamW(model.parameters(), lr=0.05)\naccelerator = Accelerator(mixed_precision=\"fp16\",\n                          gradient_accumulation_steps=4)\nmodel, opt, data = accelerator.prepare(model, opt, data)\nupdates = 0\nfor step, (xb, yb) in enumerate(data):\n    with accelerator.accumulate(model):\n        loss = (model(xb).float() - yb).pow(2).mean()\n        accelerator.backward(loss); opt.step(); opt.zero_grad()\n    updates += accelerator.sync_gradients\n    if step % 5 == 4:\n        print(f\"step {step:2d}  loss {loss.item()}  updates {updates}\")","o":"step  4  loss 9.623525619506836  updates 1\nstep  9  loss 7.194709300994873  updates 2\nstep 14  loss 6.722470283508301  updates 3\nstep 19  loss 6.391111373901367  updates 5\nstep 24  loss 5.737590789794922  updates 6\nstep 29  loss 4.957829475402832  updates 7\nstep 34  loss 4.8716721534729  updates 8\nstep 39  loss 4.595644950866699  updates 10\nstep 44  loss 2.3442342281341553  updates 11\nstep 49  loss 3.788447618484497  updates 12\nstep 54  loss 1.644627332687378  updates 13\nstep 59  loss 1.9773609638214111  updates 15"},{"t":"Two GPUs","w":"accelerate launch --num_processes 2: two GPUs train together; gather_for_metrics then collects 70 test rows","i":"import torch\nfrom accelerate import Accelerator\n\ntorch.manual_seed(0)\nx = torch.randn(710, 8); rows = list(zip(x, x.sum(1, keepdim=True)))\ntrain = torch.utils.data.DataLoader(rows[:640], 16, shuffle=True)\ntest = torch.utils.data.DataLoader(rows[640:], 16)        # 70 rows\nmodel = torch.nn.Linear(8, 1)\nopt = torch.optim.AdamW(model.parameters(), lr=0.05)\naccelerator = Accelerator()\nmodel, opt, train, test = accelerator.prepare(model, opt, train, test)\nfor step, (xb, yb) in enumerate(train):         # 20 steps on each GPU\n    loss = (model(xb) - yb).pow(2).mean()\n    accelerator.backward(loss); opt.step(); opt.zero_grad()\n    if step % 4 == 3:\n        accelerator.print(f\"step {step:2d}  loss {loss.item()}\")\nfor xb, yb in test:\n    pred, true = accelerator.gather_for_metrics((model(xb), yb))\n    error = (pred - true).abs().sum().item()\n    accelerator.print(f\"gathered {len(true)} rows  error {error}\")","o":"step  3  loss 3.3162572383880615\nstep  7  loss 4.517239093780518\nstep 11  loss 3.3894102573394775\nstep 15  loss 0.8801403045654297\nstep 19  loss 0.6769273281097412\ngathered 32 rows  error 14.496440887451172\ngathered 32 rows  error 12.574211120605469\ngathered 6 rows  error 2.3241209983825684"},{"t":"Split a big model","w":"infer_auto_device_map splits six 4.2 MB blocks over GPU, CPU and disk under memory limits; dispatch_model runs them","i":"import hashlib, os, torch\nfrom accelerate import dispatch_model, infer_auto_device_map\n\ntorch.manual_seed(0)\nmodel = torch.nn.Sequential()\nfor name in (\"embed\", \"block1\", \"block2\", \"block3\", \"block4\", \"head\"):\n    model.add_module(name, torch.nn.Linear(1024, 1024))  # 4.2 MB each\nlimits = {0: \"13MB\", \"cpu\": \"9MB\"}                       # the rest: disk\ndevice_map = infer_auto_device_map(model, max_memory=limits)\nprint(dict(device_map))\nmodel = dispatch_model(model, device_map, offload_dir=\"offload\")\nprint(\"on disk:\", sorted(os.listdir(\"offload\")))\nwith torch.no_grad():\n    out = model(torch.ones(2, 1024))\ndigest = hashlib.sha256(out.cpu().numpy().tobytes()).hexdigest()\nprint(\"output\", tuple(out.shape), \"sha256\", digest[:32])","o":"{'embed': 0, 'block1': 0, 'block2': 'cpu', 'block3': 'disk', 'block4': 'disk', 'head': 'disk'}\non disk: ['block3.bias.dat', 'block3.weight.dat', 'block4.bias.dat', 'block4.weight.dat', 'head.bias.dat', 'head.weight.dat', 'index.json']\noutput (2, 1024) sha256 f7e524bc22109296ffd021627e57b418"},{"t":"Save and resume","w":"save_state, one epoch of training, load_state, the same epoch again: the losses repeat","i":"import torch\nfrom accelerate import Accelerator\n\ntorch.manual_seed(0)\nx = torch.randn(640, 8); y = x.sum(1, keepdim=True)\ndata = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)\nmodel = torch.nn.Linear(8, 1)\nopt = torch.optim.AdamW(model.parameters(), lr=0.05)\naccelerator = Accelerator()\nmodel, opt, data = accelerator.prepare(model, opt, data)\naccelerator.save_state(\"checkpoint\")\nfor attempt in (\"first\", \"again\"):\n    for step, (xb, yb) in enumerate(data):\n        loss = (model(xb) - yb).pow(2).mean()\n        accelerator.backward(loss); opt.step(); opt.zero_grad()\n        if step % 5 == 4:\n            print(f\"{attempt}  step {step:2d}  loss {loss.item()}\")\n    accelerator.load_state(\"checkpoint\")      # back to the saved state","o":"first  step  4  loss 8.634312629699707\nfirst  step  9  loss 3.8940281867980957\nfirst  step 14  loss 2.1404125690460205\nfirst  step 19  loss 1.102839469909668\nagain  step  4  loss 8.634312629699707\nagain  step  9  loss 3.8940281867980957\nagain  step 14  loss 2.1404125690460205\nagain  step 19  loss 1.102839469909668"},{"t":"Refused inputs","w":"Three mistakes a user can make, and the message each one gets","i":"import torch\nfrom accelerate import Accelerator, dispatch_model\n\ndef attempt(call):\n    try:\n        call()\n        print(\"accepted\")\n    except Exception as error:\n        print(f\"{type(error).__name__}: {error}\")\n\nattempt(lambda: Accelerator(mixed_precision=\"float16\"))\nattempt(lambda: Accelerator().load_state(\"no-such-folder\"))\nmodel = torch.nn.Sequential(torch.nn.Linear(4, 4), torch.nn.Linear(4, 4))\nattempt(lambda: dispatch_model(model, {\"0\": \"cpu\", \"1\": \"disk\"}))","o":"ValueError: Unknown mixed_precision mode: float16. Choose between ['no', 'fp8', 'fp16', 'bf16']\nValueError: Tried to find no-such-folder but folder does not exist\nValueError: We need an `offload_dir` to dispatch this model according to this `device_map`, the following submodules need to be offloaded: 1."}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">0.98× to 1.03×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Train on one GPU</b><span>A linear model learns 1,920 synthetic rows; Accelerator puts model, optimizer and batches on the GPU</span></div>
+        <pre class="cs-in">import torch
+from accelerate import Accelerator
+
+torch.manual_seed(0)
+x = torch.randn(1920, 8); y = x.sum(1, keepdim=True)
+data = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)
+model = torch.nn.Linear(8, 1)
+opt = torch.optim.AdamW(model.parameters(), lr=0.05)
+accelerator = Accelerator()
+model, opt, data = accelerator.prepare(model, opt, data)
+for step, (xb, yb) in enumerate(data):
+    loss = (model(xb) - yb).pow(2).mean()
+    accelerator.backward(loss); opt.step(); opt.zero_grad()
+    if step % 5 == 0:
+        print(f&quot;step {step:2d}  {loss.device}  loss {loss.item()}&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>step  0  cuda:0  loss 7.8953938484191895
+step  5  cuda:0  loss 5.95732307434082
+step 10  cuda:0  loss 3.7768709659576416
+step 15  cuda:0  loss 1.7586714029312134
+step 20  cuda:0  loss 1.07981276512146
+step 25  cuda:0  loss 0.27136367559432983
+step 30  cuda:0  loss 0.0680992603302002
+step 35  cuda:0  loss 0.09577058255672455
+step 40  cuda:0  loss 0.06081822142004967
+step 45  cuda:0  loss 0.037433870136737823
+step 50  cuda:0  loss 0.03347990661859512
+step 55  cuda:0  loss 0.012621991336345673</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Mixed precision</b><span>The same loop in fp16 mixed precision, gradients accumulated over 4 batches for each optimizer step</span></div>
+        <pre class="cs-in">import torch
+from accelerate import Accelerator
+
+torch.manual_seed(0)
+x = torch.randn(1920, 8); y = x.sum(1, keepdim=True)
+data = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)
+model = torch.nn.Linear(8, 1)
+opt = torch.optim.AdamW(model.parameters(), lr=0.05)
+accelerator = Accelerator(mixed_precision=&quot;fp16&quot;,
+                          gradient_accumulation_steps=4)
+model, opt, data = accelerator.prepare(model, opt, data)
+updates = 0
+for step, (xb, yb) in enumerate(data):
+    with accelerator.accumulate(model):
+        loss = (model(xb).float() - yb).pow(2).mean()
+        accelerator.backward(loss); opt.step(); opt.zero_grad()
+    updates += accelerator.sync_gradients
+    if step % 5 == 4:
+        print(f&quot;step {step:2d}  loss {loss.item()}  updates {updates}&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>step  4  loss 9.623525619506836  updates 1
+step  9  loss 7.194709300994873  updates 2
+step 14  loss 6.722470283508301  updates 3
+step 19  loss 6.391111373901367  updates 5
+step 24  loss 5.737590789794922  updates 6
+step 29  loss 4.957829475402832  updates 7
+step 34  loss 4.8716721534729  updates 8
+step 39  loss 4.595644950866699  updates 10
+step 44  loss 2.3442342281341553  updates 11
+step 49  loss 3.788447618484497  updates 12
+step 54  loss 1.644627332687378  updates 13
+step 59  loss 1.9773609638214111  updates 15</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Two GPUs</b><span>accelerate launch --num_processes 2: two GPUs train together; gather_for_metrics then collects 70 test rows</span></div>
+        <pre class="cs-in">import torch
+from accelerate import Accelerator
+
+torch.manual_seed(0)
+x = torch.randn(710, 8); rows = list(zip(x, x.sum(1, keepdim=True)))
+train = torch.utils.data.DataLoader(rows[:640], 16, shuffle=True)
+test = torch.utils.data.DataLoader(rows[640:], 16)        # 70 rows
+model = torch.nn.Linear(8, 1)
+opt = torch.optim.AdamW(model.parameters(), lr=0.05)
+accelerator = Accelerator()
+model, opt, train, test = accelerator.prepare(model, opt, train, test)
+for step, (xb, yb) in enumerate(train):         # 20 steps on each GPU
+    loss = (model(xb) - yb).pow(2).mean()
+    accelerator.backward(loss); opt.step(); opt.zero_grad()
+    if step % 4 == 3:
+        accelerator.print(f&quot;step {step:2d}  loss {loss.item()}&quot;)
+for xb, yb in test:
+    pred, true = accelerator.gather_for_metrics((model(xb), yb))
+    error = (pred - true).abs().sum().item()
+    accelerator.print(f&quot;gathered {len(true)} rows  error {error}&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>step  3  loss 3.3162572383880615
+step  7  loss 4.517239093780518
+step 11  loss 3.3894102573394775
+step 15  loss 0.8801403045654297
+step 19  loss 0.6769273281097412
+gathered 32 rows  error 14.496440887451172
+gathered 32 rows  error 12.574211120605469
+gathered 6 rows  error 2.3241209983825684</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Split a big model</b><span>infer_auto_device_map splits six 4.2 MB blocks over GPU, CPU and disk under memory limits; dispatch_model runs them</span></div>
+        <pre class="cs-in">import hashlib, os, torch
+from accelerate import dispatch_model, infer_auto_device_map
+
+torch.manual_seed(0)
+model = torch.nn.Sequential()
+for name in (&quot;embed&quot;, &quot;block1&quot;, &quot;block2&quot;, &quot;block3&quot;, &quot;block4&quot;, &quot;head&quot;):
+    model.add_module(name, torch.nn.Linear(1024, 1024))  # 4.2 MB each
+limits = {0: &quot;13MB&quot;, &quot;cpu&quot;: &quot;9MB&quot;}                       # the rest: disk
+device_map = infer_auto_device_map(model, max_memory=limits)
+print(dict(device_map))
+model = dispatch_model(model, device_map, offload_dir=&quot;offload&quot;)
+print(&quot;on disk:&quot;, sorted(os.listdir(&quot;offload&quot;)))
+with torch.no_grad():
+    out = model(torch.ones(2, 1024))
+digest = hashlib.sha256(out.cpu().numpy().tobytes()).hexdigest()
+print(&quot;output&quot;, tuple(out.shape), &quot;sha256&quot;, digest[:32])</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{&#x27;embed&#x27;: 0, &#x27;block1&#x27;: 0, &#x27;block2&#x27;: &#x27;cpu&#x27;, &#x27;block3&#x27;: &#x27;disk&#x27;, &#x27;block4&#x27;: &#x27;disk&#x27;, &#x27;head&#x27;: &#x27;disk&#x27;}
+on disk: [&#x27;block3.bias.dat&#x27;, &#x27;block3.weight.dat&#x27;, &#x27;block4.bias.dat&#x27;, &#x27;block4.weight.dat&#x27;, &#x27;head.bias.dat&#x27;, &#x27;head.weight.dat&#x27;, &#x27;index.json&#x27;]
+output (2, 1024) sha256 f7e524bc22109296ffd021627e57b418</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Save and resume</b><span>save_state, one epoch of training, load_state, the same epoch again: the losses repeat</span></div>
+        <pre class="cs-in">import torch
+from accelerate import Accelerator
+
+torch.manual_seed(0)
+x = torch.randn(640, 8); y = x.sum(1, keepdim=True)
+data = torch.utils.data.DataLoader(list(zip(x, y)), 32, shuffle=True)
+model = torch.nn.Linear(8, 1)
+opt = torch.optim.AdamW(model.parameters(), lr=0.05)
+accelerator = Accelerator()
+model, opt, data = accelerator.prepare(model, opt, data)
+accelerator.save_state(&quot;checkpoint&quot;)
+for attempt in (&quot;first&quot;, &quot;again&quot;):
+    for step, (xb, yb) in enumerate(data):
+        loss = (model(xb) - yb).pow(2).mean()
+        accelerator.backward(loss); opt.step(); opt.zero_grad()
+        if step % 5 == 4:
+            print(f&quot;{attempt}  step {step:2d}  loss {loss.item()}&quot;)
+    accelerator.load_state(&quot;checkpoint&quot;)      # back to the saved state</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>first  step  4  loss 8.634312629699707
+first  step  9  loss 3.8940281867980957
+first  step 14  loss 2.1404125690460205
+first  step 19  loss 1.102839469909668
+again  step  4  loss 8.634312629699707
+again  step  9  loss 3.8940281867980957
+again  step 14  loss 2.1404125690460205
+again  step 19  loss 1.102839469909668</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Refused inputs</b><span>Three mistakes a user can make, and the message each one gets</span></div>
+        <pre class="cs-in">import torch
+from accelerate import Accelerator, dispatch_model
+
+def attempt(call):
+    try:
+        call()
+        print(&quot;accepted&quot;)
+    except Exception as error:
+        print(f&quot;{type(error).__name__}: {error}&quot;)
+
+attempt(lambda: Accelerator(mixed_precision=&quot;float16&quot;))
+attempt(lambda: Accelerator().load_state(&quot;no-such-folder&quot;))
+model = torch.nn.Sequential(torch.nn.Linear(4, 4), torch.nn.Linear(4, 4))
+attempt(lambda: dispatch_model(model, {&quot;0&quot;: &quot;cpu&quot;, &quot;1&quot;: &quot;disk&quot;}))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>ValueError: Unknown mixed_precision mode: float16. Choose between [&#x27;no&#x27;, &#x27;fp8&#x27;, &#x27;fp16&#x27;, &#x27;bf16&#x27;]
+ValueError: Tried to find no-such-folder but folder does not exist
+ValueError: We need an `offload_dir` to dispatch this model according to this `device_map`, the following submodules need to be offloaded: 1.</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="training" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same losses, to the last digit.</h2>
+        <p class="lede">4 of the cases train a small model and print its loss as it goes: 37 values from each side.</p>
+      </div>
+      <div class="lcs">
+        <figure class="lc">
+          <svg viewBox="0 0 420 232" role="img" aria-label="The training loss of the case &quot;One GPU&quot; at each of 12 steps, for the original and for the nano code: the two curves are one."><line class="grid" x1="46" x2="410" y1="156.6" y2="156.6"/><text x="38" y="160.1" text-anchor="end">2</text><line class="grid" x1="46" x2="410" y1="106.9" y2="106.9"/><text x="38" y="110.4" text-anchor="end">4</text><line class="grid" x1="46" x2="410" y1="57.1" y2="57.1"/><text x="38" y="60.6" text-anchor="end">6</text><text x="46.0" y="225" text-anchor="start">step 0</text><text x="244.5" y="225" text-anchor="middle">30</text><text x="410.0" y="225" text-anchor="end">55</text><polyline class="o" points="46.0,10.0 79.1,58.2 112.2,112.4 145.3,162.6 178.4,179.5 211.5,199.6 244.5,204.6 277.6,203.9 310.7,204.8 343.8,205.4 376.9,205.5 410.0,206.0"/><polyline class="n" points="46.0,10.0 79.1,58.2 112.2,112.4 145.3,162.6 178.4,179.5 211.5,199.6 244.5,204.6 277.6,203.9 310.7,204.8 343.8,205.4 376.9,205.5 410.0,206.0"/><circle cx="46.0" cy="10.0" r="2"/><circle cx="79.1" cy="58.2" r="2"/><circle cx="112.2" cy="112.4" r="2"/><circle cx="145.3" cy="162.6" r="2"/><circle cx="178.4" cy="179.5" r="2"/><circle cx="211.5" cy="199.6" r="2"/><circle cx="244.5" cy="204.6" r="2"/><circle cx="277.6" cy="203.9" r="2"/><circle cx="310.7" cy="204.8" r="2"/><circle cx="343.8" cy="205.4" r="2"/><circle cx="376.9" cy="205.5" r="2"/><circle cx="410.0" cy="206.0" r="2"/></svg>
+          <figcaption class="m"><b>One GPU</b><span>12 of 12 values identical</span></figcaption>
+        </figure>
+        <figure class="lc">
+          <svg viewBox="0 0 420 232" role="img" aria-label="The training loss of the case &quot;fp16, accumulation&quot; at each of 12 steps, for the original and for the nano code: the two curves are one."><line class="grid" x1="46" x2="410" y1="197.3" y2="197.3"/><text x="38" y="200.8" text-anchor="end">2</text><line class="grid" x1="46" x2="410" y1="148.1" y2="148.1"/><text x="38" y="151.6" text-anchor="end">4</text><line class="grid" x1="46" x2="410" y1="99.0" y2="99.0"/><text x="38" y="102.5" text-anchor="end">6</text><line class="grid" x1="46" x2="410" y1="49.9" y2="49.9"/><text x="38" y="53.4" text-anchor="end">8</text><text x="46.0" y="225" text-anchor="start">step 4</text><text x="244.5" y="225" text-anchor="middle">34</text><text x="410.0" y="225" text-anchor="end">59</text><polyline class="o" points="46.0,10.0 79.1,69.7 112.2,81.3 145.3,89.4 178.4,105.5 211.5,124.6 244.5,126.7 277.6,133.5 310.7,188.8 343.8,153.3 376.9,206.0 410.0,197.8"/><polyline class="n" points="46.0,10.0 79.1,69.7 112.2,81.3 145.3,89.4 178.4,105.5 211.5,124.6 244.5,126.7 277.6,133.5 310.7,188.8 343.8,153.3 376.9,206.0 410.0,197.8"/><circle cx="46.0" cy="10.0" r="2"/><circle cx="79.1" cy="69.7" r="2"/><circle cx="112.2" cy="81.3" r="2"/><circle cx="145.3" cy="89.4" r="2"/><circle cx="178.4" cy="105.5" r="2"/><circle cx="211.5" cy="124.6" r="2"/><circle cx="244.5" cy="126.7" r="2"/><circle cx="277.6" cy="133.5" r="2"/><circle cx="310.7" cy="188.8" r="2"/><circle cx="343.8" cy="153.3" r="2"/><circle cx="376.9" cy="206.0" r="2"/><circle cx="410.0" cy="197.8" r="2"/></svg>
+          <figcaption class="m"><b>fp16, accumulation</b><span>12 of 12 values identical</span></figcaption>
+        </figure>
+        <figure class="lc">
+          <svg viewBox="0 0 420 232" role="img" aria-label="The training loss of the case &quot;Two GPUs&quot; at each of 5 steps, for the original and for the nano code: the two curves are one."><line class="grid" x1="46" x2="410" y1="189.5" y2="189.5"/><text x="38" y="193.0" text-anchor="end">1</text><line class="grid" x1="46" x2="410" y1="138.5" y2="138.5"/><text x="38" y="142.0" text-anchor="end">2</text><line class="grid" x1="46" x2="410" y1="87.4" y2="87.4"/><text x="38" y="90.9" text-anchor="end">3</text><line class="grid" x1="46" x2="410" y1="36.4" y2="36.4"/><text x="38" y="39.9" text-anchor="end">4</text><text x="46.0" y="225" text-anchor="start">step 3</text><text x="228.0" y="225" text-anchor="middle">11</text><text x="410.0" y="225" text-anchor="end">19</text><polyline class="o" points="46.0,71.3 137.0,10.0 228.0,67.6 319.0,195.6 410.0,206.0"/><polyline class="n" points="46.0,71.3 137.0,10.0 228.0,67.6 319.0,195.6 410.0,206.0"/><circle cx="46.0" cy="71.3" r="2"/><circle cx="137.0" cy="10.0" r="2"/><circle cx="228.0" cy="67.6" r="2"/><circle cx="319.0" cy="195.6" r="2"/><circle cx="410.0" cy="206.0" r="2"/></svg>
+          <figcaption class="m"><b>Two GPUs</b><span>5 of 5 values identical</span></figcaption>
+        </figure>
+        <figure class="lc">
+          <svg viewBox="0 0 420 232" role="img" aria-label="The training loss of the case &quot;Save and resume&quot; at each of 8 steps, for the original and for the nano code: the two curves are one."><line class="grid" x1="46" x2="410" y1="182.7" y2="182.7"/><text x="38" y="186.2" text-anchor="end">2</text><line class="grid" x1="46" x2="410" y1="130.6" y2="130.6"/><text x="38" y="134.1" text-anchor="end">4</text><line class="grid" x1="46" x2="410" y1="78.6" y2="78.6"/><text x="38" y="82.1" text-anchor="end">6</text><line class="grid" x1="46" x2="410" y1="26.5" y2="26.5"/><text x="38" y="30.0" text-anchor="end">8</text><text x="46.0" y="225" text-anchor="start">step 4</text><text x="254.0" y="225" text-anchor="middle">24</text><text x="410.0" y="225" text-anchor="end">39</text><polyline class="o" points="46.0,10.0 98.0,133.4 150.0,179.0 202.0,206.0 254.0,10.0 306.0,133.4 358.0,179.0 410.0,206.0"/><polyline class="n" points="46.0,10.0 98.0,133.4 150.0,179.0 202.0,206.0 254.0,10.0 306.0,133.4 358.0,179.0 410.0,206.0"/><circle cx="46.0" cy="10.0" r="2"/><circle cx="98.0" cy="133.4" r="2"/><circle cx="150.0" cy="179.0" r="2"/><circle cx="202.0" cy="206.0" r="2"/><circle cx="254.0" cy="10.0" r="2"/><circle cx="306.0" cy="133.4" r="2"/><circle cx="358.0" cy="179.0" r="2"/><circle cx="410.0" cy="206.0" r="2"/></svg>
+          <figcaption class="m"><b>Save and resume</b><span>8 of 8 values identical</span></figcaption>
+        </figure>
+      </div>
+      <p class="after">The broad grey line is the original, the thin green one the nano code. Each value is the loss as the script printed it, in full precision; the two were compared as text.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">As fast as the original.</h2>
+        <p class="lede">6 benchmarks of what accelerate is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Training steps with Accelerator on one GPU</th><td data-l="unit">steps/s</td><td data-l="original">1,207</td><td data-l="nano">1,202</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">load_checkpoint_and_dispatch, a 300 MB checkpoint</th><td data-l="unit">ms</td><td data-l="original">75.0</td><td data-l="nano">76.2</td><td data-l="nano against the original">0.98× the speed</td></tr>
+            <tr><th scope="row">infer_auto_device_map, 48 transformer layers</th><td data-l="unit">ms</td><td data-l="original">4.03</td><td data-l="nano">3.91</td><td data-l="nano against the original">1.03× the speed</td></tr>
+            <tr><th scope="row">import accelerate in a new process</th><td data-l="unit">ms</td><td data-l="original">1,834</td><td data-l="nano">1,821</td><td data-l="nano against the original">1.01× the speed</td></tr>
+            <tr><th scope="row">Generate 10 tokens, 3 of 6 blocks offloaded to CPU</th><td data-l="unit">ms</td><td data-l="original">57.7</td><td data-l="nano">58.1</td><td data-l="nano against the original">0.99× the speed</td></tr>
+            <tr><th scope="row">Generate 10 tokens, 3 of 6 blocks offloaded to disk</th><td data-l="unit">ms</td><td data-l="original">93.6</td><td data-l="nano">94.6</td><td data-l="nano against the original">0.99× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Both trees run in one Python environment, each put on the path by PYTHONPATH, on one NVIDIA H100 80GB HBM3 of one compute node; a run is a new process; runs alternate (original, nano, …); the median of 9 runs. The first four keep the fastest of 3 repetitions in a run; the last two take the median of 5 calls after one that is not timed. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the library, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the library</span></th><td data-l="files"><span class="v"><b>51</b><i>56</i></span></td><td data-l="tokens"><span class="v"><b>162,865</b><i>268,503</i></span></td><td data-l="lines"><span class="v"><b>18,010</b><i>29,272</i></span></td></tr>
+            <tr><th scope="row">Examples, benchmarks and scripts<span>written again</span></th><td></td><td data-l="tokens"><span class="v"><b>56,678</b><i>113,501</i></span></td><td></td></tr>
+            <tr><th scope="row">Kept as the original<span>the same bytes in both; not counted</span></th><td data-l="files">27</td><td data-l="tokens">54,523</td><td data-l="lines">6,388</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>219,543</b><i>382,004</i></span></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Source files, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>Python</span></li>
+        <li><span class="m">source</span><span>382,004 to 219,543 tokens <em>(−42.5%)</em></span></li>
+        <li><span class="m">written again</span><span>268,503 to 162,865 tokens <em>(−39.3%)</em></span></li>
+        <li><span class="m">frozen first</span><span>153 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>All 49 of the repository are kept; none was dropped</span></li>
+        <li><span class="m">installation</span><span>7 of 7 checks: the package builds, installs, imports and has its command line</span></li>
+        <li><span class="m">cost of the run</span><span>$274.04</span></li>
+        <li><span class="m">tests the run designed</span><span>147 files, beside the code</span></li>
+        <li><span class="m">measured here with</span><span>CPython 3.12.9, torch 2.14.1+cu126 (CUDA 12.6), linux/x86_64</span></li>
+        <li><span class="m">its own tests, run here</span><span>477 passed, 7 failed, 172 skipped, on both</span></li>
+        <li><span class="m">note</span><span>This edition keeps every capability of the library, and nothing was left out. 27 files of the library are the original's bytes, among them the test utilities, the bitsandbytes integration and the two fp8 integrations.</span></li>
+        <li><span class="m">note</span><span>The run checked on CPU: tests that need a GPU were not part of its acceptance, and its four performance claims, which all need a GPU, were not measured. The six inputs and the benchmarks here ran on GPUs.</span></li>
+        <li><span class="m">note</span><span>Of its own tests, the 7 that fail on both are those of the MLflow tracker, whose file store the installed mlflow refuses. No test fails on one of the two alone.</span></li>
+        <li><span class="m">note</span><span>The configuration menu is one module in the nano code, where the original has a package of five. 12 names that the original defines at the top of a module are in no module of the nano package: ten helpers of that menu, <code>is_torch_xpu_tensor</code> and <code>np_core</code>.</span></li>
+        <li><span class="m">note</span><span>The run was delivered with gaps: 90 test functions of the original were not verified.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/huggingface/accelerate" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>huggingface/accelerate</a> at commit bcc1fe6c. The nano code: <a class="ln" href="https://github.com/nanolize/accelerate-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/accelerate-nano</a>.</p>
+    </div>
+  </section>

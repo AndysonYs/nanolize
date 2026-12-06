@@ -1,0 +1,19 @@
+{
+  "title": "nanoid, nanolized · nanolize",
+  "description": "nanolize rewrote the generators of nanoid (JavaScript): 62.4% fewer source tokens in the repository. The nano code passes 6 of 6 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

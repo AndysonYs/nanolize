@@ -1,0 +1,23 @@
+{
+  "title": "detectron2, nanolized · nanolize",
+  "description": "nanolize rewrote the Python code of detectron2 with 36.0% fewer tokens, every capability kept. The nano code passes 222 of 222 frozen behavior checks, and pretrained models find the same objects with it as with the original.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "detections",
+      "Detections"
+    ],
+    [
+      "training",
+      "Training"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

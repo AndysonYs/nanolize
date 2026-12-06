@@ -1,0 +1,157 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>React</p>
+      <h1 class="h2 grad">A rewritten React runtime passes React's own tests.</h1>
+      <p class="sub">Asked for a selected scope of React, <i class="nz">nanolize</i> took the six packages of its runtime: react, react-dom, react-dom-bindings, react-reconciler, scheduler and shared. It rewrote them and kept the server and the other renderers as they were: the kept files not counted, the repository's source has 85.6% fewer tokens. The nano code passes all 52 frozen check groups and builds with React's own build. Every test of its packages was run afterwards on both: with three left-out parts put back, 6,815 of 6,826 cases give the original's result, and the other 11 test an entry of the scheduler that the nano code does not have.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>React</h3><span class="m">The library for web and native user interfaces</span></div>
+          <p class="std"><span class="m">accepted on</span>React's own tests and React's own build</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−85.6<small>%</small></b><span class="m">tokens of source code, excluding files kept unchanged</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>2,592,196 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:14.38%"><i></i></span><b>372,833 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Rewritten</span><b class="t">6 runtime packages, 254 files</b></li>
+            <li><span>Kept as the original</span><b class="t">what they run on, 656 files</b></li>
+            <li><span>Behavior check groups pass</span><b>52 / 52</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/react-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="rxl" data-rx="img/">
+            <p class="m">One small app on each React, built from its own tree: act in either</p>
+            <div class="ab">
+              <div><span class="k">original React</span><div class="rxl-app"></div></div>
+              <div class="n"><span class="k">nano React<em>rewritten</em></span><div class="rxl-app"></div></div>
+            </div>
+            <p class="eq m"><i></i><span>the two documents are identical</span></p>
+          </div>
+          <div class="was">
+          <p class="m">Rewritten: the six packages of the runtime</p>
+          <div class="lay" role="img" aria-label="Two layers. On top the six packages of React's runtime, react, react-dom, react-dom-bindings, react-reconciler, scheduler and shared: 254 files, rewritten. Under them the server, Flight, the other renderers and the build: 656 files, the original's.">
+            <div class="n"><b>react · react-dom · react-reconciler · scheduler</b><span>and two more</span><em>254 files, rewritten</em></div>
+            <div><b>the server · Flight · the other renderers</b><em>656 files, the original's</em></div>
+          </div>
+          <p class="m">Every test of its packages, afterwards: cases with the original's result</p>
+          <div class="pk" role="img" aria-label="A bar for each group of tests, as long as it has cases; the green part is the cases that give the original's result on the nano code. react-dom, 3,948 of 4,101; react-reconciler, 1,120 of 1,129; react, 398 of 398; scheduler, 53 of 64; Flight, 549 of 549; the rest, 496 of 585. The grey part is 262 cases in 12 test files that load something the nano repository does not have.">
+            <div><span class="k">react-dom</span><span class="bar" style="--w:100.00%;--s:96.27%"><i></i></span><b>3,948<em> / 4,101</em></b></div>
+            <div><span class="k">react-reconciler</span><span class="bar" style="--w:27.53%;--s:99.20%"><i></i></span><b>1,120<em> / 1,129</em></b></div>
+            <div><span class="k">react</span><span class="bar" style="--w:9.70%;--s:100.00%"><i></i></span><b>398<em> / 398</em></b></div>
+            <div><span class="k">scheduler</span><span class="bar" style="--w:1.56%;--s:82.81%"><i></i></span><b>53<em> / 64</em></b></div>
+            <div><span class="k">Flight</span><span class="bar" style="--w:13.39%;--s:100.00%"><i></i></span><b>549<em> / 549</em></b></div>
+            <div><span class="k">the rest</span><span class="bar" style="--w:14.26%;--s:84.79%"><i></i></span><b>496<em> / 585</em></b></div>
+          </div>
+          <p class="m note">grey: 262 cases in 12 test files that load something the nano repository does not have</p>
+          </div>
+          <ul class="gate">
+            <li><span>Its packages' tests give the original's result <small>(3 left-out parts put back)</small></span><b>6,815 / 6,826</b></li>
+            <li><span>Install steps pass, React's own build among them</span><b>6 / 6</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="tests" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">All 319 test files, not only the frozen ones.</h2>
+        <p class="lede">Afterwards the original and the nano code ran every test file of the packages in the nano repository with React's own test command, and each case was compared.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">tests of</th><th scope="col">test files</th><th scope="col">cases</th><th scope="col">with the original's result, as delivered</th><th scope="col">with three parts put back</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">react-dom<span>the DOM renderer</span></th><td data-l="test files">141</td><td data-l="cases">4,101</td><td data-l="as delivered"><span class="v"><b>3,948 / 4,101</b></span></td><td data-l="put back"><span class="v"><b class="ok">4,101 / 4,101</b></span></td></tr>
+            <tr><th scope="row">react-reconciler<span>the engine</span></th><td data-l="test files">78</td><td data-l="cases">1,129</td><td data-l="as delivered"><span class="v"><b>1,120 / 1,129</b></span></td><td data-l="put back"><span class="v"><b class="ok">1,129 / 1,129</b></span></td></tr>
+            <tr><th scope="row">react<span>the public API and the JSX runtime</span></th><td data-l="test files">28</td><td data-l="cases">398</td><td data-l="as delivered"><span class="v"><b class="ok">398 / 398</b></span></td><td data-l="put back"><span class="v"><b class="ok">398 / 398</b></span></td></tr>
+            <tr><th scope="row">scheduler<span>the priority queue of work</span></th><td data-l="test files">6</td><td data-l="cases">64</td><td data-l="as delivered"><span class="v"><b>53 / 64</b></span></td><td data-l="put back"><span class="v"><b>53 / 64</b></span></td></tr>
+            <tr><th scope="row">Flight<span>server components: the client, the server and three integrations</span></th><td data-l="test files">29</td><td data-l="cases">549</td><td data-l="as delivered"><span class="v"><b class="ok">549 / 549</b></span></td><td data-l="put back"><span class="v"><b class="ok">549 / 549</b></span></td></tr>
+            <tr><th scope="row">the rest<span>shared, the test renderer, the native renderer, Fast Refresh, the repository's scripts and 4 more</span></th><td data-l="test files">37</td><td data-l="cases">585</td><td data-l="as delivered"><span class="v"><b>496 / 585</b></span></td><td data-l="put back"><span class="v"><b class="ok">585 / 585</b></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All tests</th><td data-l="test files">319</td><td data-l="cases">6,826</td><td data-l="as delivered"><span class="v"><b>6,564 / 6,826</b></span></td><td data-l="put back"><span class="v"><b>6,815 / 6,826</b></span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Twelve test files load something the nano repository does not have: 262 cases. Six load a package that was left out, <code>dom-event-testing-library</code> or <code>react-cache</code>, and five are the tests of the repository's own ESLint rules, whose source was left out. With those three parts put back, byte for byte the original's, every case of these eleven files gives the original's result. The twelfth tests <code>scheduler/unstable_post_task</code>, an entry the rewritten scheduler does not have: its 11 cases fail. Of the other 6,815 cases, 6,790 pass on both, 2 fail on both on this machine, 23 are skipped on both.</p>
+
+      <ul class="kv">
+        <li><span class="m">command</span><span>React's own, <code>yarn test</code>: from source, development, the experimental channel</span></li>
+        <li><span class="m">production as well</span><span><code>yarn test --prod</code>, 6,810 cases: 6,548 with the original's result as delivered, 6,799 with the three parts put back</span></li>
+        <li><span class="m">the original twice</span><span>The same result for every case</span></li>
+        <li><span class="m">through the react package</span><span>290 of the 319 test files import <code>react</code> themselves</span></li>
+        <li><span class="m">not run</span><span>8 test files of the 5 packages that were left out</span></li>
+        <li><span class="m">the small app above</span><span>One app bundled on each tree's own build of react, react-dom and scheduler: after each of 27 actions the two documents are the same</span></li>
+        <li><span class="m">environment</span><span>Node 24.22.1, yarn 1.22.22, each version with the dependencies of its lockfile</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="checks" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Fifty-two check groups, frozen first.</h2>
+        <p class="lede">Every group was frozen on the original before any nano code was written. The nano code passes all 52.</p>
+      </div>
+      <h3 class="sub-h">Installed from nothing</h3>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">step</th><th scope="col">what it does</th><th scope="col">on the nano code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Install the dependencies</th><td class="w" data-l="what">yarn 1.22.22, the lockfile frozen, no install scripts</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Build the react package</th><td class="w" data-l="what">React's own Rollup build, development and production</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Load the development build</th><td class="w" data-l="what">The entry, the JSX runtimes and the compiler runtime; the exported names are held against the original's</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Load the production build</th><td class="w" data-l="what">The same, built for production</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Load the server build, production</th><td class="w" data-l="what">The entry and the JSX runtimes under the <code>react-server</code> condition</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Load the server build, development</th><td class="w" data-l="what">The same, built for development</td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All steps</th><td></td><td data-l="nano"><span class="v"><b class="ok">6 / 6</b></span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">The package is installed and built in a new, empty directory, and each build is loaded in another. Every entry that is loaded exports the original's names, 102 in the development build. The original passes the same six steps.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Six packages rewritten, the rest of the runtime kept.</h2>
+        <p class="lede">Asked for a selected scope, <i class="nz">nanolize</i> took the six packages of React's runtime. It kept what their tests and build load, and left the rest of the repository out.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of React</th><th scope="col">in the nano repository</th><th scope="col">files</th><th scope="col">source lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">react-reconciler<span>the engine: the work loop, hooks, the commit phases, lanes, Suspense, hydration</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">86</td><td data-l="source lines"><span class="v"><b>32,171</b><i>50,077</i></span></td></tr>
+            <tr><th scope="row">react-dom-bindings<span>the DOM host, its components and the event system</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">74</td><td data-l="source lines"><span class="v"><b>12,207</b><i>22,164</i></span></td></tr>
+            <tr><th scope="row">react<span>the public API and the JSX runtime</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files"><span class="v"><b>32</b><i>31</i></span></td><td data-l="source lines"><span class="v"><b>2,073</b><i>4,044</i></span></td></tr>
+            <tr><th scope="row">shared<span>feature flags, element types, shared internals</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">36</td><td data-l="source lines"><span class="v"><b>1,738</b><i>3,176</i></span></td></tr>
+            <tr><th scope="row">react-dom<span>the client and root entry points</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files">19</td><td data-l="source lines"><span class="v"><b>896</b><i>1,509</i></span></td></tr>
+            <tr><th scope="row">scheduler<span>the priority queue of work</span></th><td data-l="in the nano repository"><span class="v"><b class="ok">rewritten</b></span></td><td data-l="files"><span class="v"><b>9</b><i>8</i></span></td><td data-l="source lines"><span class="v"><b>928</b><i>1,649</i></span></td></tr>
+            <tr><th scope="row">What they run on<span>the server, Flight, the other renderers and the build</span></th><td data-l="in the nano repository">kept as the original</td><td data-l="files">656</td><td data-l="source lines">90,739</td></tr>
+            <tr><th scope="row">The rest<span>DevTools, the compiler, the ESLint plugin and small packages</span></th><td data-l="in the nano repository">left out</td><td data-l="files">999</td><td data-l="source lines">277,339</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">The original</th><td></td><td data-l="files">1,909</td><td data-l="source lines">450,697</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Source files without tests. Where two figures stand in a cell, the nano code's is over the original's. The kept parts are what the six packages' tests and build load; they were not rewritten.</p>
+
+      <ul class="kv">
+        <li><span class="m">the six packages</span><span>615,162 to 372,833 tokens <em>(−39.4%)</em>, 82,619 to 50,013 lines; 254 files, and 2 new ones</span></li>
+        <li><span class="m">without the kept files</span><span>2,592,196 to 372,833 tokens of source <em>(−85.6%)</em>; most of that is what was left out</span></li>
+        <li><span class="m">frozen first</span><span>52 check groups</span></li>
+        <li><span class="m">cost of the run</span><span>$464.25</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/facebook/react" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>facebook/react</a> at commit edae846a. The nano code: <a class="ln" href="https://github.com/nanolize/react-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/react-nano</a>.</p>
+    </div>
+  </section>

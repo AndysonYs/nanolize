@@ -1,0 +1,19 @@
+{
+  "title": "uuid, nanolized · nanolize",
+  "description": "nanolize rewrote the package of uuid (Go) with 62.0% fewer source tokens. The nano code passes 53 of 53 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "llm-awq, nanolized · nanolize",
+  "description": "nanolize rewrote the Python of llm-awq with 50.1% fewer tokens and kept its CUDA extension. The nano code passes 35 of 35 frozen behavior check groups, keeps the original's speed on a GPU, and quantizes to the same 4-bit weights, bit for bit.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "quantization",
+      "Quantization"
+    ],
+    [
+      "tinychat",
+      "TinyChat"
+    ],
+    [
+      "checks",
+      "Checks"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

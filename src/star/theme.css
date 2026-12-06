@@ -1,0 +1,87 @@
+/* ---------- star version: the dark page; the lit green sits on NVIDIA green (#76B900) ---------- */
+:root{--g:118,185,0;--green:#76B900;--green-f:#76B900;--green-2:#B9E769;--lime:#C4F06E}
+/* The sky fills the whole first screen behind everything. The words are on top, centred; the scene is below them,
+   as wide as the page. The headline, the readout under the scene and the three numbers share one measure.
+   The sizes the height of the scene is worked out from are named here once: the measure, the space above the
+   label, the headline's and the sub's type, the space above the three numbers and their type.
+   The type is the type design's (design/type.css): the sub is a lede (body type on a phone, a step up from 760px,
+   each with its own line height) and the three numbers are its big figures (--display-1). The headline is its
+   headline (the serif at optical size 24 and weight 430, line height 1.06) in everything but its size on a wide
+   screen: there it is one line, at the size that fitted the headline it had until design 22 to the measure (that
+   one was 13.9 times its type wide, so 4.1rem made it 912px of the 920), which is smaller than --display-4 would
+   have it. The headline of design 23 is shorter and keeps that size. */
+/* The sky is the whole first screen and a little more. The hero begins under the top bar (--bar: the bar's 60px
+   and its hairline; hero.js measures the bar and sets --bar to what it finds, so 61px is only the value until
+   the script has run; while the page is at its top the bar is clear, .top, set by hero.js, and the sky is seen
+   through it; scrolled, it is the glass it was) and its words keep their place;
+   the canvas runs on past the hero's end, --run into the space above the next section, and fades out over
+   that and the 80px before it. It lies behind everything (z-index -1), so it is never in front of a word.
+   That holds only while nothing between the hero and the page's root paints a background or makes a stacking
+   context of its own, and while what follows the hero paints no background in its first --run: either would
+   cover the sky. */
+.hero{--measure:clamp(760px,64vw,920px);--pad:clamp(28px,4vh,40px);--h1:clamp(2.7rem,4.5vw,4.1rem);--sub:var(--text-6);--lead:var(--leading-body);--gap:clamp(28px,2.8vw,40px);--num:var(--display-1);--bar:61px;--run:clamp(96px,11vw,150px);
+  position:relative;text-align:center;margin-top:calc(-1*var(--bar));padding-block:calc(var(--pad) + var(--bar)) clamp(44px,5vw,72px)}
+@media (min-width:760px){.hero{--sub:var(--text-7);--lead:var(--leading-lede)}}
+.nav{transition:background-color .25s,border-color .25s}
+.nav.top{background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+#deep{opacity:0}
+#deep,#sky{position:absolute;z-index:-1;left:0;top:0;width:100%;height:calc(100% + var(--run));pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--run) - 80px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - var(--run) - 80px),transparent)}
+.hero>.wrap{position:relative;z-index:1}
+.hero .sub{max-width:38em;text-wrap:balance;font-size:var(--sub);line-height:var(--lead)}
+.stage{position:relative;height:clamp(396px,104vw,490px);margin-top:14px}
+.stage .cmp{position:absolute;left:0;right:0;bottom:0}
+/* On a wide screen the headline is one line, about as wide as the measure, and the scene takes what is left of
+   the first screen: the screen less the nav (61), the words (the label 11, the headline 1.06 of its type, the sub
+   two lines of its line height, the buttons 46, and the spaces between: 26, 14, 24, 6) and 26 below the readout, which ends
+   the first screen. (Until design 20 three numbers stood under the scene, and on a tall screen they were in the
+   first screen too.) */
+@media (min-width:1000px){
+  .hero h1{font-size:var(--h1)}
+  .hero h1 span{display:inline}
+  .hero .sub{margin-top:14px}
+  .cta{margin-top:24px}
+  .stage{height:clamp(336px,calc(100svh - 214px - var(--pad) - 1.06*var(--h1) - 2*var(--lead)*var(--sub)),600px);margin-top:6px}
+}
+@media (min-width:1000px) and (min-height:1000px){.stage{height:clamp(440px,calc(100svh - 214px - var(--pad) - 1.06*var(--h1) - 2*var(--lead)*var(--sub)),760px)}}   /* design 21: the three numbers that stood under the scene are gone, and a tall screen's scene takes their room */
+/* Other windows (design 7). A low one (under 800px high: a laptop's 1280 x 720): the label above the headline
+   is not shown and there is less space above the words, so the scene is some 46px taller (177 is the 214 above
+   less the label's 11 and the 26 under it); the label keeps its place in the flow at no height, because hero.js
+   measures where the words begin from it. A tall one: the scene grows on past 640px, to 750 in a window 1300
+   high and 760 at most (the rule above); the measure and the headline stay as they are. */
+@media (min-width:1000px) and (max-height:799px){
+  .hero{--pad:clamp(14px,2.8vh,22px)}
+  .hero .chip{visibility:hidden;height:0}
+  .hero h1{margin-top:0}
+  .stage{height:clamp(336px,calc(100svh - 177px - var(--pad) - 1.06*var(--h1) - 2*var(--lead)*var(--sub)),600px)}
+}
+/* ---- design 5, the repositories (one block; nothing else in this file was changed for them) ----
+   The readout names the repository of the loop before the phase, as the project writes it: no capitals, and in
+   the ink of the figures, not the green of the phase (a little less widely spaced than the phase's capitals; on
+   the narrowest phones not spaced at all, to leave the phase its room). A loop about a library counts in tokens,
+   and its original is the whole of them: the full bar says so, and since design 7 the row does not also write
+   "100% tokens" (hero.js leaves that figure and its unit empty; the cells stay, so the checks stand where they
+   stand in a loop about lines). The cells themselves are .cmp .row's in base.html and the same in every loop
+   (the unit's is wide enough for "tokens"), so the two bars are as long whatever the repository. */
+.cmp .ph .rp{color:var(--ink)}
+@media (min-width:360px){.cmp .ph .rp{letter-spacing:.04em}}
+/* ---- the wall of repositories that opens every loop (branch shaoteng; hero.js, THE WALL) ----
+   Rows of GitHub repositories under the buttons, written as GitHub writes a repository (owner / name) behind the GitHub mark in the
+   accent green, as in the ticker. It is the page's own text over the canvas (crisp at any pixel ratio), under the words (z-index 0
+   against the words' 1) and never in the pointer's way; its sides fade out as the ticker's do. hero.js moves the rows, the clicked
+   repository (.rw-fly), the pointer (.rw-cur) and the click's ring, and hides the whole of it while the scene plays; it is there
+   again for the loop's last seconds (design 12: the nanolized repository goes back into its chip; .rw-g is its folder's name on
+   the way, in the nano tree's palest green, and the i in it the ending, -nano/, that the name loses as it becomes the chip's). */
+.repowall{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none;visibility:hidden;text-align:left;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.repowall .rw-row{position:absolute;left:0;top:0;display:flex;white-space:nowrap;line-height:1;will-change:transform,opacity}
+.repowall .rw-chip{display:inline-flex;align-items:center;gap:.5em;margin-right:2.2em;padding:.55em .85em;border-radius:999px;font-family:var(--sans);font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.repowall .rw-chip svg{width:1.05em;height:1.05em;flex:none;fill:var(--green)}
+.repowall .rw-o{color:var(--ink-2);font-weight:400}
+.repowall .rw-s{color:var(--ink-3);font-weight:400;margin-inline:-.2em}
+.repowall .rw-n{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.24em}
+.repowall .rw-cur{position:absolute;left:0;top:0;width:15px;height:22px;overflow:visible;opacity:0;transform-origin:1px 1px;fill:#fff;stroke:#050607;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));will-change:transform,opacity}
+.repowall .rw-ring{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0;box-shadow:inset 0 0 0 1.5px rgba(var(--hi),.7);will-change:transform,opacity}
+.repowall .rw-fly .rw-chip{position:relative}
+.repowall .rw-m{position:absolute;top:50%;transform:translateY(-50%);opacity:0;font-family:var(--mono);font-weight:600;line-height:1;letter-spacing:0;color:rgb(232,237,248)}
+.repowall .rw-m.rw-g{color:rgb(202,240,167)}
+.repowall .rw-m i{font-style:normal}

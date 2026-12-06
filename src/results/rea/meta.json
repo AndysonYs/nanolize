@@ -1,0 +1,19 @@
+{
+  "title": "rea, nanolized · nanolize",
+  "description": "On a selected scope of rea, nanolize rewrote 72 modules of its domain and kernel layers: 99.2% fewer source tokens, the kept files not counted. The nano code passes 8 of 8 frozen behavior check groups, and its functions that read ELF, PE and DOS MZ headers answer 26 released executables as the original's do.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "executables",
+      "Executables"
+    ],
+    [
+      "checks",
+      "Checks"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

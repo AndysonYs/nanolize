@@ -1,0 +1,247 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>python-dotenv</p>
+      <h1 class="h2 grad">A rewritten python-dotenv reads the same values.</h1>
+      <p class="sub">python-dotenv is Python code. <i class="nz">nanolize</i> rewrote it with 48.2% fewer tokens and kept every capability. The nano code passes all 10 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>python-dotenv</h3><span class="m">Reads key-value pairs from a .env file</span></div>
+          <p class="std"><span class="m">accepted on</span>Reads the same values from the same file</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−48.2<small>%</small></b><span class="m">tokens of source and configuration</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>10,933 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:51.84%"><i></i></span><b>5,668 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">7 files</b></li>
+            <li><span>Kept as the original</span><b class="t">1 file</b></li>
+            <li><span>Written in</span><b class="t">Python</b></li>
+            <li><span>Behavior checks pass</span><b>10 / 10</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/python-dotenv-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:10;--ol:12">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">Plain pairs</button><button type="button" aria-pressed="false">Quotes and escapes</button><button type="button" aria-pressed="false">Variable expansion</button><button type="button" aria-pressed="false">Multi-line value</button><button type="button" aria-pressed="false">Lines it cannot parse</button><button type="button" aria-pressed="false">Edit a .env file</button></div>
+            <div class="io-in"><span class="k">input<em>dotenv_values on a .env text with comments, export, spaces around &quot;=&quot; and a key without a value</em></span><pre># database
+          DB_HOST=db.internal
+          DB_PORT = 5432
+          export API_URL=https://example.com/v1?x=1&amp;y=2   # inline comment
+          GREETING=hello world # not part of the value
+            PADDED   =   spaces around
+          EMPTY=
+          NO_VALUE</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>{
+           &quot;DB_HOST&quot;: &quot;db.internal&quot;,
+           &quot;DB_PORT&quot;: &quot;5432&quot;,
+           &quot;API_URL&quot;: &quot;https://example.com/v1?x=1&amp;y=2&quot;,
+           &quot;GREETING&quot;: &quot;hello world&quot;,
+           &quot;PADDED&quot;: &quot;spaces around&quot;,
+           &quot;EMPTY&quot;: &quot;&quot;,
+           &quot;NO_VALUE&quot;: null
+          }</pre></div>
+              <div class="n"><span class="k">nano</span><pre>{
+           &quot;DB_HOST&quot;: &quot;db.internal&quot;,
+           &quot;DB_PORT&quot;: &quot;5432&quot;,
+           &quot;API_URL&quot;: &quot;https://example.com/v1?x=1&amp;y=2&quot;,
+           &quot;GREETING&quot;: &quot;hello world&quot;,
+           &quot;PADDED&quot;: &quot;spaces around&quot;,
+           &quot;EMPTY&quot;: &quot;&quot;,
+           &quot;NO_VALUE&quot;: null
+          }</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"Plain pairs","w":"dotenv_values on a .env text with comments, export, spaces around \"=\" and a key without a value","i":"# database\nDB_HOST=db.internal\nDB_PORT = 5432\nexport API_URL=https://example.com/v1?x=1&y=2   # inline comment\nGREETING=hello world # not part of the value\n  PADDED   =   spaces around\nEMPTY=\nNO_VALUE","o":"{\n \"DB_HOST\": \"db.internal\",\n \"DB_PORT\": \"5432\",\n \"API_URL\": \"https://example.com/v1?x=1&y=2\",\n \"GREETING\": \"hello world\",\n \"PADDED\": \"spaces around\",\n \"EMPTY\": \"\",\n \"NO_VALUE\": null\n}"},{"t":"Quotes and escapes","w":"Single and double quotes: which escapes each decodes, and \"#\" inside quotes","i":"SINGLE='it\\'s raw: \\n stays, # stays'\nDOUBLE=\"one\\ntwo\\t(tab) \\\"quoted\\\"\"\nHASH=\"# not a comment\"   # but this is\nACCENT=\"caf\\u00e9\"\n'quoted key'=allowed\nMIXED=un\"quoted\" start","o":"{\n \"SINGLE\": \"it's raw: \\\\n stays, # stays\",\n \"DOUBLE\": \"one\\ntwo\\t(tab) \\\"quoted\\\"\",\n \"HASH\": \"# not a comment\",\n \"ACCENT\": \"caf\\\\u00e9\",\n \"quoted key\": \"allowed\",\n \"MIXED\": \"un\\\"quoted\\\" start\"\n}"},{"t":"Variable expansion","w":"${NAME} and ${NAME:-default}, with the environment fixed to USER=ada and HOME=/users/ada","i":"BASE=/srv/app\nLOGS=${BASE}/logs\nOWNER=${USER}\nCACHE=${CACHE_DIR:-/var/cache/app}\nURL=http://${HOST:-db.internal}:${PORT:-8000}/\nUNSET=[${NOPE}]\nSINGLE='${BASE} in single quotes'\nEARLY=${LATE}\nLATE=defined below\nHOME=${HOME}/project","o":"{\n \"BASE\": \"/srv/app\",\n \"LOGS\": \"/srv/app/logs\",\n \"OWNER\": \"ada\",\n \"CACHE\": \"/var/cache/app\",\n \"URL\": \"http://db.internal:8000/\",\n \"UNSET\": \"[]\",\n \"SINGLE\": \"/srv/app in single quotes\",\n \"EARLY\": \"\",\n \"LATE\": \"defined below\",\n \"HOME\": \"/users/ada/project\"\n}"},{"t":"Multi-line value","w":"A quoted value that runs over several lines, and the lines after it","i":"CERT=\"-----BEGIN CERTIFICATE-----\nMIIBszCCAVmgAwIBAgIUQ2xhdWRl\n-----END CERTIFICATE-----\"\nMOTD='Welcome.\n  Be kind.'\nAFTER=still parsed","o":"{\n \"CERT\": \"-----BEGIN CERTIFICATE-----\\nMIIBszCCAVmgAwIBAgIUQ2xhdWRl\\n-----END CERTIFICATE-----\",\n \"MOTD\": \"Welcome.\\n  Be kind.\",\n \"AFTER\": \"still parsed\"\n}"},{"t":"Lines it cannot parse","w":"Three lines that are not valid among good ones: what is warned about and what is still returned","i":"GOOD=1\nthis is not a pair\nQUOTE=\"never closed\nALSO_GOOD=2\n=no key\nLAST=3","o":"WARNING:dotenv.main:python-dotenv could not parse statement starting at line 2\nWARNING:dotenv.main:python-dotenv could not parse statement starting at line 3\nWARNING:dotenv.main:python-dotenv could not parse statement starting at line 5\n{\n \"GOOD\": \"1\",\n \"ALSO_GOOD\": \"2\",\n \"LAST\": \"3\"\n}"},{"t":"Edit a .env file","w":"set_key and unset_key on a file: what each call returns or warns, and the file afterwards","i":"open(\".env\", \"w\").write('PORT=8080\\nexport NAME=\"old name\"\\nDEBUG=1\\n')\nprint(set_key(\".env\", \"NAME\", \"new name\"))\nprint(set_key(\".env\", \"TOKEN\", \"it's 50% off\", quote_mode=\"auto\"))\nprint(set_key(\".env\", \"PORT\", \"9090\", quote_mode=\"never\", export=True))\nprint(unset_key(\".env\", \"DEBUG\"))\nprint(unset_key(\".env\", \"MISSING\"))\nprint(open(\".env\").read(), end=\"\")","o":"(True, 'NAME', 'new name')\n(True, 'TOKEN', \"it's 50% off\")\n(True, 'PORT', '9090')\n(True, 'DEBUG')\nWARNING:dotenv.main:Key MISSING not removed from .env - key doesn't exist.\n(None, 'MISSING')\nexport PORT=9090\nNAME='new name'\nTOKEN='it\\'s 50% off'"}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">2.20× to 3.97×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Plain pairs</b><span>dotenv_values on a .env text with comments, export, spaces around &quot;=&quot; and a key without a value</span></div>
+        <pre class="cs-in"># database
+DB_HOST=db.internal
+DB_PORT = 5432
+export API_URL=https://example.com/v1?x=1&amp;y=2   # inline comment
+GREETING=hello world # not part of the value
+  PADDED   =   spaces around
+EMPTY=
+NO_VALUE</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{
+ &quot;DB_HOST&quot;: &quot;db.internal&quot;,
+ &quot;DB_PORT&quot;: &quot;5432&quot;,
+ &quot;API_URL&quot;: &quot;https://example.com/v1?x=1&amp;y=2&quot;,
+ &quot;GREETING&quot;: &quot;hello world&quot;,
+ &quot;PADDED&quot;: &quot;spaces around&quot;,
+ &quot;EMPTY&quot;: &quot;&quot;,
+ &quot;NO_VALUE&quot;: null
+}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Quotes and escapes</b><span>Single and double quotes: which escapes each decodes, and &quot;#&quot; inside quotes</span></div>
+        <pre class="cs-in">SINGLE=&#x27;it\&#x27;s raw: \n stays, # stays&#x27;
+DOUBLE=&quot;one\ntwo\t(tab) \&quot;quoted\&quot;&quot;
+HASH=&quot;# not a comment&quot;   # but this is
+ACCENT=&quot;caf\u00e9&quot;
+&#x27;quoted key&#x27;=allowed
+MIXED=un&quot;quoted&quot; start</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{
+ &quot;SINGLE&quot;: &quot;it&#x27;s raw: \\n stays, # stays&quot;,
+ &quot;DOUBLE&quot;: &quot;one\ntwo\t(tab) \&quot;quoted\&quot;&quot;,
+ &quot;HASH&quot;: &quot;# not a comment&quot;,
+ &quot;ACCENT&quot;: &quot;caf\\u00e9&quot;,
+ &quot;quoted key&quot;: &quot;allowed&quot;,
+ &quot;MIXED&quot;: &quot;un\&quot;quoted\&quot; start&quot;
+}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Variable expansion</b><span>${NAME} and ${NAME:-default}, with the environment fixed to USER=ada and HOME=/users/ada</span></div>
+        <pre class="cs-in">BASE=/srv/app
+LOGS=${BASE}/logs
+OWNER=${USER}
+CACHE=${CACHE_DIR:-/var/cache/app}
+URL=http://${HOST:-db.internal}:${PORT:-8000}/
+UNSET=[${NOPE}]
+SINGLE=&#x27;${BASE} in single quotes&#x27;
+EARLY=${LATE}
+LATE=defined below
+HOME=${HOME}/project</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{
+ &quot;BASE&quot;: &quot;/srv/app&quot;,
+ &quot;LOGS&quot;: &quot;/srv/app/logs&quot;,
+ &quot;OWNER&quot;: &quot;ada&quot;,
+ &quot;CACHE&quot;: &quot;/var/cache/app&quot;,
+ &quot;URL&quot;: &quot;http://db.internal:8000/&quot;,
+ &quot;UNSET&quot;: &quot;[]&quot;,
+ &quot;SINGLE&quot;: &quot;/srv/app in single quotes&quot;,
+ &quot;EARLY&quot;: &quot;&quot;,
+ &quot;LATE&quot;: &quot;defined below&quot;,
+ &quot;HOME&quot;: &quot;/users/ada/project&quot;
+}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Multi-line value</b><span>A quoted value that runs over several lines, and the lines after it</span></div>
+        <pre class="cs-in">CERT=&quot;-----BEGIN CERTIFICATE-----
+MIIBszCCAVmgAwIBAgIUQ2xhdWRl
+-----END CERTIFICATE-----&quot;
+MOTD=&#x27;Welcome.
+  Be kind.&#x27;
+AFTER=still parsed</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{
+ &quot;CERT&quot;: &quot;-----BEGIN CERTIFICATE-----\nMIIBszCCAVmgAwIBAgIUQ2xhdWRl\n-----END CERTIFICATE-----&quot;,
+ &quot;MOTD&quot;: &quot;Welcome.\n  Be kind.&quot;,
+ &quot;AFTER&quot;: &quot;still parsed&quot;
+}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Lines it cannot parse</b><span>Three lines that are not valid among good ones: what is warned about and what is still returned</span></div>
+        <pre class="cs-in">GOOD=1
+this is not a pair
+QUOTE=&quot;never closed
+ALSO_GOOD=2
+=no key
+LAST=3</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>WARNING:dotenv.main:python-dotenv could not parse statement starting at line 2
+WARNING:dotenv.main:python-dotenv could not parse statement starting at line 3
+WARNING:dotenv.main:python-dotenv could not parse statement starting at line 5
+{
+ &quot;GOOD&quot;: &quot;1&quot;,
+ &quot;ALSO_GOOD&quot;: &quot;2&quot;,
+ &quot;LAST&quot;: &quot;3&quot;
+}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Edit a .env file</b><span>set_key and unset_key on a file: what each call returns or warns, and the file afterwards</span></div>
+        <pre class="cs-in">open(&quot;.env&quot;, &quot;w&quot;).write(&#x27;PORT=8080\nexport NAME=&quot;old name&quot;\nDEBUG=1\n&#x27;)
+print(set_key(&quot;.env&quot;, &quot;NAME&quot;, &quot;new name&quot;))
+print(set_key(&quot;.env&quot;, &quot;TOKEN&quot;, &quot;it&#x27;s 50% off&quot;, quote_mode=&quot;auto&quot;))
+print(set_key(&quot;.env&quot;, &quot;PORT&quot;, &quot;9090&quot;, quote_mode=&quot;never&quot;, export=True))
+print(unset_key(&quot;.env&quot;, &quot;DEBUG&quot;))
+print(unset_key(&quot;.env&quot;, &quot;MISSING&quot;))
+print(open(&quot;.env&quot;).read(), end=&quot;&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>(True, &#x27;NAME&#x27;, &#x27;new name&#x27;)
+(True, &#x27;TOKEN&#x27;, &quot;it&#x27;s 50% off&quot;)
+(True, &#x27;PORT&#x27;, &#x27;9090&#x27;)
+(True, &#x27;DEBUG&#x27;)
+WARNING:dotenv.main:Key MISSING not removed from .env - key doesn&#x27;t exist.
+(None, &#x27;MISSING&#x27;)
+export PORT=9090
+NAME=&#x27;new name&#x27;
+TOKEN=&#x27;it\&#x27;s 50% off&#x27;</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">As fast as the original.</h2>
+        <p class="lede">3 benchmarks of what python-dotenv is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read a 200-line .env file (no expansion)</th><td data-l="unit">µs per file</td><td data-l="original">1,875</td><td data-l="nano">704</td><td data-l="nano against the original">2.66× the speed</td></tr>
+            <tr><th scope="row">Read 200 lines that use ${NAME} expansion, 50 variables in the environment</th><td data-l="unit">µs per file</td><td data-l="original">7,146</td><td data-l="nano">1,802</td><td data-l="nano against the original">3.97× the speed</td></tr>
+            <tr><th scope="row">set_key on a 50-line .env file</th><td data-l="unit">µs per call</td><td data-l="original">560</td><td data-l="nano">255</td><td data-l="nano against the original">2.20× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Each tree installed into its own virtual environment of the same interpreter, with nothing else of the project; runs alternate (original, nano, …) on one compute node; a run is one process and keeps the fastest of 5 repetitions; the median of 9 runs. The file set_key rewrites is in memory. The timed calls returned the same on both trees. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the package, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the package</span></th><td data-l="files"><span class="v"><b>7</b><i>7</i></span></td><td data-l="tokens"><span class="v"><b>5,064</b><i>8,204</i></span></td><td data-l="lines"><span class="v"><b>693</b><i>1,180</i></span></td></tr>
+            <tr><th scope="row">Configuration<span>cut down; the CI and lint settings are not in the nano repository</span></th><td></td><td data-l="tokens"><span class="v"><b>593</b><i>2,718</i></span></td><td></td></tr>
+            <tr><th scope="row">Kept as the original<span>the same bytes in both</span></th><td data-l="files">1</td><td data-l="tokens">11</td><td data-l="lines">1</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>5,668</b><i>10,933</i></span></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Source and configuration files, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>Python</span></li>
+        <li><span class="m">source and configuration</span><span>10,933 to 5,668 tokens <em>(−48.2%)</em></span></li>
+        <li><span class="m">written again</span><span>8,204 to 5,064 tokens <em>(−38.3%)</em></span></li>
+        <li><span class="m">frozen first</span><span>10 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>All 7 of the repository are kept, the command line among them</span></li>
+        <li><span class="m">installation</span><span>4 of 4 checks: the package builds, installs, imports and has its command line</span></li>
+        <li><span class="m">cost of the run</span><span>$21.61</span></li>
+        <li><span class="m">measured here with</span><span>CPython 3.12.9, linux/x86_64</span></li>
+        <li><span class="m">its own tests, run here</span><span>291 passed, 1 skipped, on both</span></li>
+        <li><span class="m">note</span><span>Of the 8 source files of the package, 7 were written again in place and one, the version, is as it was. Every test file of the repository gives the same counts on both, those of the command line among them.</span></li>
+        <li><span class="m">note</span><span>The run had no performance criteria: the speeds were measured afterwards, and the nano code reads a file two to four times as fast.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/theskumar/python-dotenv" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>theskumar/python-dotenv</a> at commit 4fbc6ff0. The nano code: <a class="ln" href="https://github.com/nanolize/python-dotenv-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/python-dotenv-nano</a>.</p>
+    </div>
+  </section>

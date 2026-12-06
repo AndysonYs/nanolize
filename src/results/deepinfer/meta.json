@@ -1,0 +1,19 @@
+{
+  "title": "DeepInfer, nanolized · nanolize",
+  "description": "nanolize rewrote 18 of DeepInfer's 25 capabilities with 19.8% fewer tokens and kept the rest byte for byte. The nano code passes 47 of 47 frozen behavior check groups and decodes the full model on twelve GPUs no slower than the original.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "hardware",
+      "Hardware"
+    ],
+    [
+      "checks",
+      "Checks"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

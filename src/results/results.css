@@ -1,0 +1,213 @@
+/* ---------- result pages (src/results/): what the homepage's rules do not already give ----------
+   A result page reads like one long section of the homepage: centred heads over one frame each, hairlines instead
+   of boxes, the serif for the claim and the big figures, the mono for labels and readouts. Green is the nano code
+   and a passed check; grey is the original; red is a check group that failed on the way (the repairs). */
+html{scroll-padding-top:76px}
+.rsec{padding-block:clamp(56px,8vw,112px) 0}
+.rsec .h2{font-size:var(--display-2)}
+.rsec:last-of-type{padding-bottom:clamp(72px,10vw,140px)}
+.gates b,.kv b.fig{font-family:var(--serif);font-weight:var(--serif-display-weight);font-variation-settings:"opsz" var(--serif-display-opsz);letter-spacing:var(--tracking-display)}
+main a.ln{text-decoration:underline;text-decoration-color:rgba(var(--hi),.3);text-underline-offset:4px}
+main a.ln:hover{text-decoration-color:rgb(var(--hi))}
+main code{font-family:var(--mono);font-size:.88em;letter-spacing:var(--tracking-small);color:var(--ink)}
+
+/* the opening: the way back, the claim, a lede, the four main figures */
+.rhead{text-align:center;padding-block:clamp(44px,6vw,84px) 0}
+.rhead .chip a{text-decoration:underline;text-decoration-color:rgba(var(--hi),.3);text-underline-offset:4px}
+.rhead .chip a:hover{color:var(--ink)}
+.rhead .chip span{color:var(--ink-3)}
+.rhead h1{margin-top:26px}
+.rhead .sub{max-width:41em;margin:20px auto 0;color:var(--ink-sub);text-wrap:balance}
+@media (min-width:760px){.rhead .sub{font-size:var(--text-7);line-height:var(--leading-lede)}}
+.rhead .case{margin-top:clamp(36px,5vw,60px)}      /* the repository's frame, as on the homepage, opens its page */
+
+/* the standard: three gates in one frame */
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px;margin:clamp(36px,5vw,60px) auto 0;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.gates li{padding:clamp(20px,2.6vw,30px);color:var(--ink-2)}
+.gates li+li{border-left:1px solid var(--line)}
+.gates .m{display:flex;align-items:center;gap:9px}
+.gates .m::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--green-f)}
+.gates b{display:block;margin:16px 0 12px;font-size:var(--display-1);line-height:var(--leading-flat);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gates b small{font-size:.5em;letter-spacing:0;margin-left:.12em;color:var(--ink-2)}
+@media (max-width:759px){.gates{grid-template-columns:minmax(0,1fr)}.gates li+li{border-left:0;border-top:1px solid var(--line)}}
+
+/* tables: the homepage's table of libraries (.libs in a .scroll), with other columns.
+   .runs: a training run, the two implementations' image quality as two bars on one scale, then the similarity and
+   the time, the nano's line over the original's. .caps: a capability, what is left of its code as one bar, then
+   its checks, its cases and whether a check was seen to notice the capability switched off.
+   On a phone the homepage lays a row out on a grid of its own and writes the head's words into the lines; those
+   words are said again here for these columns. */
+.legend .o i{background:var(--mute)}
+.runs .barline b{white-space:nowrap}
+.runs .barline{grid-template-columns:minmax(0,1fr) 5.4em}
+@media (min-width:760px){.caps tbody th{width:27%}.caps .bars{width:30%}.caps td:nth-child(4) i{display:none}}   /* "cases" is the column's head there */
+.caps td:nth-child(4) i{font-style:normal}
+.caps .barline.up .track i{background:var(--ink-3)}
+.caps .barline.up b{color:var(--ink-2)}
+.caps .two{white-space:nowrap}
+.sens{display:inline-flex;align-items:center;gap:8px}
+.sens::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--green-f)}
+.sens.no{color:var(--ink-3)}
+.sens.no::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+@media (max-width:759px){
+  .runs td:nth-child(3) span::after{content:"SSIM"}
+  .caps tr{grid-template-columns:auto auto minmax(0,1fr) auto}
+  .caps td:nth-child(3) span::after{content:"check groups"}
+  .caps td:nth-child(5) span{grid-area:5/1/6/-1;margin-top:5px;column-gap:.6em}   /* a line of its own under the checks: the three would not share one */
+  .caps td:nth-child(5) span::before{width:6px;height:6px}
+}
+@media (max-width:399px){.caps td:nth-child(3) span::after{content:"groups"}}
+
+/* A plain table: a row for each thing, and in a cell the nano's figure over the original's (.v). On a phone a row is
+   a block and each cell a line of it: the column's name at the left (data-l), its figure at the right. .mt is a bar
+   of what is left, in a cell of its own (.mtc). */
+.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rt th,.rt td{text-align:left;padding:14px 22px 14px 0;border-top:1px solid var(--line-2);vertical-align:middle}
+.rt th:last-child,.rt td:last-child{padding-right:0}
+.rt thead th{border-top:0;padding-bottom:8px;vertical-align:bottom;font-family:var(--mono);font-size:var(--text-2);font-weight:var(--w-regular);line-height:var(--leading-label);letter-spacing:var(--tracking-small);color:var(--ink-3)}
+.rt tbody th,.rt tfoot th{font-weight:var(--w-medium);line-height:var(--leading-snug)}
+.rt tbody th span{display:block;font-weight:var(--w-regular);font-size:var(--text-4);color:var(--ink-3)}
+.rt td{font-family:var(--mono);font-weight:var(--w-medium);font-size:var(--text-3);line-height:1.35;letter-spacing:var(--tracking-small);color:var(--ink)}
+.rt .v{display:grid;gap:3px;white-space:nowrap}
+.rt .v b{font-weight:inherit}
+.rt .v i{font-style:normal;color:var(--ink-3)}
+.rt .ok{color:var(--green)}
+.rt tfoot th,.rt tfoot td{border-top:1px solid rgba(var(--hi),.22)}
+.rt tfoot th{font-weight:var(--w-semibold)}
+.rt .mtc{width:28%}
+.mt{display:block;height:5px;border-radius:99px;background:rgba(var(--hi),.07)}
+.mt i{display:block;height:100%;width:var(--w);border-radius:99px;background:var(--green-f)}
+.sub-h+.scroll,.sub-h+.legend{margin-top:clamp(20px,2.6vw,30px)}
+.rsec .head+.scroll,.rsec .head+.notes,.rsec .head+.kv{margin-top:clamp(36px,5vw,60px)}
+.after+.scroll{margin-top:clamp(24px,3vw,38px)}
+.rt td.w{font-family:var(--sans);font-weight:var(--w-regular);font-size:var(--text-5);line-height:var(--leading-snug);letter-spacing:0;color:var(--ink-2)}   /* a cell of words */
+.rt .bad{color:var(--red)}
+@media (max-width:759px){
+  .rt,.rt tbody,.rt tfoot{display:block}
+  .rt thead{display:none}
+  .rt tr{display:block;padding:17px 0 15px;border-top:1px solid var(--line-2)}
+  .rt tbody tr:first-child{border-top:0}
+  .rt tfoot tr{border-top-color:rgba(var(--hi),.22)}
+  .rt th,.rt td{display:block;padding:0;border:0}
+  .rt td{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-top:10px}
+  .rt td:empty{display:none}
+  .rt td::before{content:attr(data-l);flex:none;max-width:48%;font-weight:var(--w-regular);font-size:var(--text-2);color:var(--ink-3)}
+  .rt td .v{justify-items:end;white-space:normal;text-align:right}
+  .rt td.mtc{display:block;width:auto;margin-top:12px}
+  .rt td.mtc::before{content:none}
+}
+
+/* held-out views: for each method two views, each the ground truth, the original's render and the nano's */
+.views{display:grid;gap:clamp(24px,3vw,38px);max-width:1080px;margin:clamp(30px,4vw,52px) auto 0}
+.vset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(18px,2.6vw,32px)}
+.vset>.m{grid-column:1/-1}
+.trio figcaption{justify-content:center}
+@media (max-width:759px){.vset{grid-template-columns:minmax(0,1fr);row-gap:14px}}
+
+/* a figure from the experiment, as it was drawn (dark on white), shown light on dark */
+.fig{max-width:1080px;margin:clamp(24px,3vw,38px) auto 0;border:1px solid var(--line);border-radius:24px;background:#000;padding:clamp(8px,1.4vw,18px) clamp(8px,1.4vw,18px) 0;overflow:hidden}
+.fig .pan{overflow-x:auto}
+.fig img{display:block;width:100%;min-width:680px;height:auto;filter:invert(1) hue-rotate(180deg)}   /* on a phone the chart keeps a readable size and is moved sideways */
+.fig figcaption{padding:12px clamp(8px,1.4vw,12px) 16px;text-align:center}
+figure{margin:0}
+
+/* notes: short entries in two columns, a hairline under each */
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);max-width:1080px;margin:clamp(30px,4vw,52px) auto 0;border-top:1px solid var(--line)}
+.notes li{padding:20px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.notes b{display:block;font-weight:var(--w-medium);font-size:var(--text-7);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);color:var(--ink);margin-bottom:5px}
+@media (max-width:759px){.notes{grid-template-columns:minmax(0,1fr)}}
+.sub-h{max-width:1080px;margin:clamp(40px,5.5vw,72px) auto 0;font-weight:var(--w-medium);font-size:var(--text-9);line-height:1.2;letter-spacing:-.025em;text-align:center}
+.sub-h+.lede{margin-top:10px;font-size:var(--text-6);line-height:var(--leading-body);text-align:center}
+.sub-h+.notes,.sub-h+.kv,.sub-h+.tries{margin-top:clamp(20px,2.6vw,30px)}
+
+/* every check group, folded away until asked for */
+.all{max-width:1080px;margin:22px auto 0;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.all summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,2.4vw,26px);cursor:pointer;list-style:none;font-weight:var(--w-medium)}
+.all summary::-webkit-details-marker{display:none}
+.all summary::after{content:"show";font-family:var(--mono);font-weight:var(--w-regular);font-size:var(--text-2);letter-spacing:var(--tracking-small);color:var(--ink-3)}
+.all[open] summary::after{content:"hide"}
+.all[open] summary{border-bottom:1px solid var(--line-2)}
+.all ol{padding:4px clamp(16px,2.4vw,26px) 10px}
+.all li{display:grid;grid-template-columns:minmax(0,1fr) 12em 9.5em 3.4em;align-items:baseline;column-gap:16px;padding:9px 0;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:var(--text-3);line-height:1.35;letter-spacing:var(--tracking-small);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.all li:first-child{border-top:0}
+.all li code{font-size:inherit;overflow-wrap:anywhere}
+.all li span+span{text-align:right}
+.all li b{font-weight:var(--w-medium);color:var(--green);text-align:right}
+@media (max-width:759px){.all li{grid-template-columns:minmax(0,1fr) auto auto;row-gap:2px}.all li code{grid-area:1/1/2/3}.all li b{grid-area:1/3}.all li span{grid-area:2/1}.all li span+span{grid-area:2/2/3/4}}
+
+/* the run: one bar divided as the run's time was, and under it what each part was */
+.phases{max-width:1080px;margin:clamp(36px,5vw,60px) auto 0}
+.phases .bar{display:flex;gap:3px;height:8px}
+.phases .bar i{flex:var(--min) 0 0;min-width:4px;border-radius:99px;background:var(--mute)}
+.phases .bar i.w{background:var(--green-f)}
+.phases .bar i.v{background:var(--green-2)}
+.phases .bar.draft{margin-top:4px}      /* a second job that ran beside the first: its bar under the main one, at its own minutes */
+.phases .bar b{flex:var(--min) 0 0}
+.phases ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px}
+@media (min-width:900px){.phases ol.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.phases li{padding:20px clamp(10px,1.6vw,20px) 0 0;color:var(--ink-2);font-size:var(--text-5)}
+.phases li+li{padding-left:clamp(10px,1.6vw,20px);border-left:1px solid var(--line)}
+.phases li b{display:flex;align-items:center;gap:8px;font-weight:var(--w-medium);font-size:var(--text-7);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);color:var(--ink)}
+.phases li b::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.phases li.w b::before{background:var(--green-f)}
+.phases li.v b::before{background:var(--green-2)}
+.phases li .m{display:block;margin:2px 0 8px}
+@media (max-width:899px){.phases ol{grid-template-columns:minmax(0,1fr)}.phases li,.phases li+li{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+/* the repairs: a row of 59 marks for each candidate that was compared; green passed, red still differed from the
+   original, and a ring was not run in that screen */
+.tries{display:grid;max-width:1080px;margin:clamp(30px,4vw,52px) auto 0;border-top:1px solid var(--line)}
+.tries li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 7em;align-items:center;gap:10px clamp(16px,3vw,40px);padding-block:18px;border-bottom:1px solid var(--line)}
+.tries .who{display:grid;gap:2px;font-weight:var(--w-medium)}
+.tries .who .m{font-weight:var(--w-regular)}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--green-f)}
+.dots i.x{background:var(--red)}
+.dots i.u{background:none;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.tries .badge{min-width:0}
+.tries .badge.pass{color:var(--green)}
+@media (max-width:1119px){.tries li{grid-template-columns:minmax(0,1fr) auto}.tries .dots{grid-column:1/-1;grid-row:2;gap:5px}.dots i{width:8px;height:8px}}
+
+/* facts: a label and a value, two to a row */
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);max-width:1080px;margin:clamp(30px,4vw,52px) auto 0;border-top:1px solid var(--line)}
+.kv li{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);align-items:baseline;gap:4px 20px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.kv li span.m{padding-top:2px}
+.kv li em{font-style:normal;color:var(--ink-3)}
+@media (max-width:759px){.kv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:419px){.kv li{grid-template-columns:minmax(0,1fr)}}
+.prose{max-width:44em;margin:clamp(22px,3vw,34px) auto 0;color:var(--ink-2)}
+.prose+.prose{margin-top:14px}
+.src{max-width:1080px;margin:clamp(40px,6vw,72px) auto 0;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-3);font-size:var(--text-5);text-align:center}
+.src a svg{width:1em;height:1em;margin-right:6px;vertical-align:-.14em;fill:var(--green)}
+
+/* design 26: an input and what the original and the nano code answered (the repositories of d_lang.py) */
+.cs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:920px;margin-inline:auto;padding:22px 0;text-align:left}
+.cs+.cs{border-top:1px solid var(--line-2)}
+.cs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.cs-h b{font-weight:var(--w-medium);font-size:var(--text-7);letter-spacing:var(--tracking-tight)}
+.cs-h span{font-size:var(--text-5);color:var(--ink-2)}
+.cs pre{margin:0;overflow:auto;max-height:26em;font-family:var(--mono);font-size:var(--text-3);line-height:1.55;white-space:pre;tab-size:4;color:var(--ink)}
+.cs-in{padding:12px 14px;border-radius:12px;background:rgba(var(--hi),.035);color:var(--ink-2)}
+.cs-out{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px;border-radius:12px;background:rgba(var(--g),.06);box-shadow:inset 0 0 0 1px var(--green-f)}
+.cs-out .k{font-family:var(--mono);font-size:var(--text-1);line-height:1.2;letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--green)}
+.cs-out.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.cs-out.two>div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.cs-out.two .k{color:var(--ink-3)}
+@media (max-width:640px){.cs-out.two{grid-template-columns:minmax(0,1fr)}}
+
+/* a chart of two series over the same steps (the repositories that train: detectron2, accelerate): the original's
+   values as a broad grey line, the nano code's as a thin green one with a dot at each value, on top of it */
+.lcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:1080px;margin:clamp(30px,4vw,52px) auto 0}
+.lcs.one{grid-template-columns:minmax(0,1fr);max-width:720px}
+.lc{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(14px,1.8vw,20px)}
+.lc svg{display:block;width:100%;height:auto;overflow:visible}
+.lc .grid{stroke:var(--line-2);stroke-width:1}
+.lc text{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.lc .o{fill:none;stroke:var(--mute);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.lc .n{fill:none;stroke:var(--green);stroke-width:1.5;stroke-linejoin:round}
+.lc circle{fill:var(--green)}
+.lc figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:12px}
+.lc figcaption b{font-weight:var(--w-medium);color:var(--ink-2)}
+.lc figcaption span{color:var(--green)}
+.lcs+.legend,.legend+.lcs{margin-top:clamp(16px,2vw,24px)}
+@media (max-width:759px){.lcs{grid-template-columns:minmax(0,1fr)}}

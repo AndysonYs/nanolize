@@ -1,0 +1,256 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>uuid</p>
+      <h1 class="h2 grad">A rewritten uuid returns the same UUIDs.</h1>
+      <p class="sub">uuid is Go code. <i class="nz">nanolize</i> rewrote the package with 62.0% fewer tokens. The nano code passes all 53 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>uuid</h3><span class="m">UUID generation and parsing for Go</span></div>
+          <p class="std"><span class="m">accepted on</span>Returns the same UUIDs and the same errors</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−62.0<small>%</small></b><span class="m">tokens of source code</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>11,600 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:37.97%"><i></i></span><b>4,404 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">16 files into 6</b></li>
+            <li><span>Tests the run designed</span><b class="t">40 files</b></li>
+            <li><span>Written in</span><b class="t">Go</b></li>
+            <li><span>Behavior checks pass</span><b>53 / 53</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/uuid-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:12;--ol:11">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">Name-based UUIDs</button><button type="button" aria-pressed="false">Parse every form</button><button type="button" aria-pressed="false">Refused input</button><button type="button" aria-pressed="false">Random, fixed source</button><button type="button" aria-pressed="false">Versions 1, 6, 7</button><button type="button" aria-pressed="false">Text, binary, JSON, SQL</button></div>
+            <div class="io-in"><span class="k">input<em>Versions 3 and 5 of well-known namespaces and names, and one made with SHA-256</em></span><pre>dns, name := uuid.NameSpaceDNS, []byte(&quot;example.com&quot;)
+          say := func(u uuid.UUID) { fmt.Println(u, u.Version()) }
+          say(uuid.NewSHA1(dns, name))
+          say(uuid.NewMD5(dns, name))
+          say(uuid.NewSHA1(uuid.NameSpaceURL, []byte(&quot;https://go.dev/&quot;)))
+          say(uuid.NewMD5(uuid.NameSpaceOID, []byte(&quot;1.3.6.1.4.1&quot;)))
+          say(uuid.NewSHA1(uuid.NameSpaceX500, []byte(&quot;CN=Gopher,O=Go&quot;)))
+          say(uuid.NewHash(sha256.New(), dns, name, 8))</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>cfbff0d1-9375-5685-968c-48ce8b15ae17 VERSION_5
+          9073926b-929f-31c2-abc9-fad77ae3e8eb VERSION_3
+          b54908de-c67c-5bf1-bc76-61c1f45de65b VERSION_5
+          ef89b4fd-cc82-39f4-8098-b58dd72a496c VERSION_3
+          940b1742-4c5a-5eab-8350-402f6683af4b VERSION_5
+          0afe21b6-d5ef-819e-8ac3-9e7ad18d6f73 VERSION_8</pre></div>
+              <div class="n"><span class="k">nano</span><pre>cfbff0d1-9375-5685-968c-48ce8b15ae17 VERSION_5
+          9073926b-929f-31c2-abc9-fad77ae3e8eb VERSION_3
+          b54908de-c67c-5bf1-bc76-61c1f45de65b VERSION_5
+          ef89b4fd-cc82-39f4-8098-b58dd72a496c VERSION_3
+          940b1742-4c5a-5eab-8350-402f6683af4b VERSION_5
+          0afe21b6-d5ef-819e-8ac3-9e7ad18d6f73 VERSION_8</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"Name-based UUIDs","w":"Versions 3 and 5 of well-known namespaces and names, and one made with SHA-256","i":"dns, name := uuid.NameSpaceDNS, []byte(\"example.com\")\nsay := func(u uuid.UUID) { fmt.Println(u, u.Version()) }\nsay(uuid.NewSHA1(dns, name))\nsay(uuid.NewMD5(dns, name))\nsay(uuid.NewSHA1(uuid.NameSpaceURL, []byte(\"https://go.dev/\")))\nsay(uuid.NewMD5(uuid.NameSpaceOID, []byte(\"1.3.6.1.4.1\")))\nsay(uuid.NewSHA1(uuid.NameSpaceX500, []byte(\"CN=Gopher,O=Go\")))\nsay(uuid.NewHash(sha256.New(), dns, name, 8))","o":"cfbff0d1-9375-5685-968c-48ce8b15ae17 VERSION_5\n9073926b-929f-31c2-abc9-fad77ae3e8eb VERSION_3\nb54908de-c67c-5bf1-bc76-61c1f45de65b VERSION_5\nef89b4fd-cc82-39f4-8098-b58dd72a496c VERSION_3\n940b1742-4c5a-5eab-8350-402f6683af4b VERSION_5\n0afe21b6-d5ef-819e-8ac3-9e7ad18d6f73 VERSION_8"},{"t":"Parse every form","w":"One UUID written six ways: plain, URN, in braces, without hyphens, in upper case","i":"for _, s := range []string{\n    \"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\n    \"urn:uuid:f47ac10b-58cc-4372-a567-0e02b2c3d479\",\n    \"{f47ac10b-58cc-4372-a567-0e02b2c3d479}\",\n    \"f47ac10b58cc4372a5670e02b2c3d479\",\n    \"F47AC10B-58CC-4372-A567-0E02B2C3D479\",\n    \"URN:UUID:F47AC10B-58CC-4372-A567-0E02B2C3D479\",\n} {\n    u, err := uuid.Parse(s)\n    fmt.Println(u, u.Version(), u.Variant(), err)\n}","o":"f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 <nil>\nf47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 <nil>\nf47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 <nil>\nf47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 <nil>\nf47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 <nil>\nf47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 <nil>"},{"t":"Refused input","w":"Five strings that are not UUIDs, given to Parse and to Validate, and one to MustParse: the error texts","i":"for _, s := range []string{\n    \"f47ac10b-58cc-4372-a567-0e02b2c3d47\",           // one short\n    \"f47ac10b-58cc-4372-a567-0e02b2c3d47g\",          // g is not hex\n    \"f47ac10b-58cc-4372-a567+0e02b2c3d479\",          // + for a hyphen\n    \"url:uuid:f47ac10b-58cc-4372-a567-0e02b2c3d479\", // not urn:\n    \"[f47ac10b-58cc-4372-a567-0e02b2c3d479]\",        // not braces\n} {\n    _, err := uuid.Parse(s)\n    fmt.Printf(\"Parse: %v | Validate: %v\\n\", err, uuid.Validate(s))\n}\ndefer func() { fmt.Println(\"panic:\", recover()) }()\nuuid.MustParse(\"not-a-uuid\")","o":"Parse: invalid UUID length: 35 | Validate: invalid UUID length: 35\nParse: invalid UUID format | Validate: invalid UUID format\nParse: invalid UUID format | Validate: invalid UUID format\nParse: invalid urn prefix: \"url:uuid:\" | Validate: invalid urn prefix: \"url:uuid:\"\nParse: <nil> | Validate: invalid bracketed UUID format\npanic: uuid: Parse(not-a-uuid): invalid UUID length: 10"},{"t":"Random, fixed source","w":"Version 4 from a random source fixed with SetRand, from a source that runs dry, and through the pool","i":"uuid.SetRand(bytes.NewReader(seq)) // seq is the bytes 00 01 02 … ff\nfmt.Println(uuid.New(), uuid.NewString())\nu, err := uuid.NewRandom()\nfmt.Println(u, u.Version(), u.Variant(), err)\nu, err = uuid.NewRandomFromReader(strings.NewReader(\"exactly 16 bytes\"))\nfmt.Println(u, err)\nuuid.SetRand(strings.NewReader(\"too short\")) // a source that runs dry\nu, err = uuid.NewRandom()\nfmt.Println(u, err)\nuuid.EnableRandPool() // from now on 256 bytes are drawn at a time\nuuid.SetRand(bytes.NewReader(seq))\nfmt.Println(uuid.New(), uuid.New())","o":"00010203-0405-4607-8809-0a0b0c0d0e0f 10111213-1415-4617-9819-1a1b1c1d1e1f\n20212223-2425-4627-a829-2a2b2c2d2e2f VERSION_4 RFC4122 <nil>\n65786163-746c-4920-b136-206279746573 <nil>\n00000000-0000-0000-0000-000000000000 unexpected EOF\n00010203-0405-4607-8809-0a0b0c0d0e0f 10111213-1415-4617-9819-1a1b1c1d1e1f"},{"t":"Versions 1, 6, 7","w":"Version 6 of a given instant, with node and clock sequence fixed; versions 1 and 7 read the clock, so their time is only checked to be the present (\"now\")","i":"uuid.SetNodeID([]byte{0x9f, 0x6b, 0xde, 0xce, 0xd8, 0x46})\nuuid.SetClockSequence(0x33c8)\nuuid.SetRand(bytes.NewReader(seq)) // seq is the bytes 00 01 02 … ff\nat := time.Date(2022, 2, 22, 19, 22, 22, 0, time.UTC)\na, _ := uuid.NewV6WithTime(&at) // the version 6 example of RFC 9562\nb, _ := uuid.NewV6WithTime(&at) // same instant: next clock sequence\nv1, _ := uuid.NewUUID()         // versions 1 and 7 read the clock, so\nv7, _ := uuid.NewV7()           // only their fixed parts are printed\n// fields: version, variant, time, clock sequence, node\nfmt.Printf(\"%v\\n  %s\\n%v\\n  %s\\n\", a, fields(a), b, fields(b))\nfmt.Printf(\"…%s\\n  %s\\n\", v1.String()[18:], fields(v1))\nfmt.Printf(\"…%s\\n  %s\\n\", v7.String()[18:], fields(v7))","o":"1ec9414c-232a-6b00-b3c8-9f6bdeced846\n  VERSION_6 RFC4122 time=2022-02-22T19:22:22Z clock=13256 node=9f6bdeced846\n1ec9414c-232a-6b00-b3c9-9f6bdeced846\n  VERSION_6 RFC4122 time=2022-02-22T19:22:22Z clock=13257 node=9f6bdeced846\n…-b3c9-9f6bdeced846\n  VERSION_1 RFC4122 time=now clock=13257 node=9f6bdeced846\n…-8809-0a0b0c0d0e0f\n  VERSION_7 RFC4122 time=now clock=2057 node=0a0b0c0d0e0f"},{"t":"Text, binary, JSON, SQL","w":"One UUID as text, as 16 bytes and as a database value; a JSON document read and written back, with a null; what Scan takes and what it refuses","i":"u := uuid.MustParse(\"f47ac10b-58cc-4372-a567-0e02b2c3d479\")\ntext, _ := u.MarshalText()\nbin, _ := u.MarshalBinary()\nval, _ := u.Value() // what database/sql stores\nfmt.Printf(\"%s\\n%x\\n%v\\n\", text, bin, val)\nvar r row // struct{ ID UUID; Owner, Editor NullUUID }\ndoc := `{\"ID\": \"` + u.URN() + `\", \"Owner\": \"{` + u.String() + `}\"}`\nerr := json.Unmarshal([]byte(doc), &r)\njs, _ := json.MarshalIndent(r, \"\", \" \")\nfmt.Printf(\"%v\\n%s\\n\", err, js)\nfmt.Println(r.Editor.Scan(bin), r.Editor.Scan(\"x\"), r.Editor.Scan(42))\nfmt.Println(r.Editor)","o":"f47ac10b-58cc-4372-a567-0e02b2c3d479\nf47ac10b58cc4372a5670e02b2c3d479\nf47ac10b-58cc-4372-a567-0e02b2c3d479\n<nil>\n{\n \"ID\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\n \"Owner\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\n \"Editor\": null\n}\n<nil> Scan: invalid UUID length: 1 Scan: unable to scan type int into UUID\n{f47ac10b-58cc-4372-a567-0e02b2c3d479 false}"}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">0.64× to 1.00×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Name-based UUIDs</b><span>Versions 3 and 5 of well-known namespaces and names, and one made with SHA-256</span></div>
+        <pre class="cs-in">dns, name := uuid.NameSpaceDNS, []byte(&quot;example.com&quot;)
+say := func(u uuid.UUID) { fmt.Println(u, u.Version()) }
+say(uuid.NewSHA1(dns, name))
+say(uuid.NewMD5(dns, name))
+say(uuid.NewSHA1(uuid.NameSpaceURL, []byte(&quot;https://go.dev/&quot;)))
+say(uuid.NewMD5(uuid.NameSpaceOID, []byte(&quot;1.3.6.1.4.1&quot;)))
+say(uuid.NewSHA1(uuid.NameSpaceX500, []byte(&quot;CN=Gopher,O=Go&quot;)))
+say(uuid.NewHash(sha256.New(), dns, name, 8))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>cfbff0d1-9375-5685-968c-48ce8b15ae17 VERSION_5
+9073926b-929f-31c2-abc9-fad77ae3e8eb VERSION_3
+b54908de-c67c-5bf1-bc76-61c1f45de65b VERSION_5
+ef89b4fd-cc82-39f4-8098-b58dd72a496c VERSION_3
+940b1742-4c5a-5eab-8350-402f6683af4b VERSION_5
+0afe21b6-d5ef-819e-8ac3-9e7ad18d6f73 VERSION_8</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Parse every form</b><span>One UUID written six ways: plain, URN, in braces, without hyphens, in upper case</span></div>
+        <pre class="cs-in">for _, s := range []string{
+    &quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+    &quot;urn:uuid:f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+    &quot;{f47ac10b-58cc-4372-a567-0e02b2c3d479}&quot;,
+    &quot;f47ac10b58cc4372a5670e02b2c3d479&quot;,
+    &quot;F47AC10B-58CC-4372-A567-0E02B2C3D479&quot;,
+    &quot;URN:UUID:F47AC10B-58CC-4372-A567-0E02B2C3D479&quot;,
+} {
+    u, err := uuid.Parse(s)
+    fmt.Println(u, u.Version(), u.Variant(), err)
+}</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 &lt;nil&gt;
+f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 &lt;nil&gt;
+f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 &lt;nil&gt;
+f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 &lt;nil&gt;
+f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 &lt;nil&gt;
+f47ac10b-58cc-4372-a567-0e02b2c3d479 VERSION_4 RFC4122 &lt;nil&gt;</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Refused input</b><span>Five strings that are not UUIDs, given to Parse and to Validate, and one to MustParse: the error texts</span></div>
+        <pre class="cs-in">for _, s := range []string{
+    &quot;f47ac10b-58cc-4372-a567-0e02b2c3d47&quot;,           // one short
+    &quot;f47ac10b-58cc-4372-a567-0e02b2c3d47g&quot;,          // g is not hex
+    &quot;f47ac10b-58cc-4372-a567+0e02b2c3d479&quot;,          // + for a hyphen
+    &quot;url:uuid:f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;, // not urn:
+    &quot;[f47ac10b-58cc-4372-a567-0e02b2c3d479]&quot;,        // not braces
+} {
+    _, err := uuid.Parse(s)
+    fmt.Printf(&quot;Parse: %v | Validate: %v\n&quot;, err, uuid.Validate(s))
+}
+defer func() { fmt.Println(&quot;panic:&quot;, recover()) }()
+uuid.MustParse(&quot;not-a-uuid&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>Parse: invalid UUID length: 35 | Validate: invalid UUID length: 35
+Parse: invalid UUID format | Validate: invalid UUID format
+Parse: invalid UUID format | Validate: invalid UUID format
+Parse: invalid urn prefix: &quot;url:uuid:&quot; | Validate: invalid urn prefix: &quot;url:uuid:&quot;
+Parse: &lt;nil&gt; | Validate: invalid bracketed UUID format
+panic: uuid: Parse(not-a-uuid): invalid UUID length: 10</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Random, fixed source</b><span>Version 4 from a random source fixed with SetRand, from a source that runs dry, and through the pool</span></div>
+        <pre class="cs-in">uuid.SetRand(bytes.NewReader(seq)) // seq is the bytes 00 01 02 … ff
+fmt.Println(uuid.New(), uuid.NewString())
+u, err := uuid.NewRandom()
+fmt.Println(u, u.Version(), u.Variant(), err)
+u, err = uuid.NewRandomFromReader(strings.NewReader(&quot;exactly 16 bytes&quot;))
+fmt.Println(u, err)
+uuid.SetRand(strings.NewReader(&quot;too short&quot;)) // a source that runs dry
+u, err = uuid.NewRandom()
+fmt.Println(u, err)
+uuid.EnableRandPool() // from now on 256 bytes are drawn at a time
+uuid.SetRand(bytes.NewReader(seq))
+fmt.Println(uuid.New(), uuid.New())</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>00010203-0405-4607-8809-0a0b0c0d0e0f 10111213-1415-4617-9819-1a1b1c1d1e1f
+20212223-2425-4627-a829-2a2b2c2d2e2f VERSION_4 RFC4122 &lt;nil&gt;
+65786163-746c-4920-b136-206279746573 &lt;nil&gt;
+00000000-0000-0000-0000-000000000000 unexpected EOF
+00010203-0405-4607-8809-0a0b0c0d0e0f 10111213-1415-4617-9819-1a1b1c1d1e1f</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Versions 1, 6, 7</b><span>Version 6 of a given instant, with node and clock sequence fixed; versions 1 and 7 read the clock, so their time is only checked to be the present (&quot;now&quot;)</span></div>
+        <pre class="cs-in">uuid.SetNodeID([]byte{0x9f, 0x6b, 0xde, 0xce, 0xd8, 0x46})
+uuid.SetClockSequence(0x33c8)
+uuid.SetRand(bytes.NewReader(seq)) // seq is the bytes 00 01 02 … ff
+at := time.Date(2022, 2, 22, 19, 22, 22, 0, time.UTC)
+a, _ := uuid.NewV6WithTime(&amp;at) // the version 6 example of RFC 9562
+b, _ := uuid.NewV6WithTime(&amp;at) // same instant: next clock sequence
+v1, _ := uuid.NewUUID()         // versions 1 and 7 read the clock, so
+v7, _ := uuid.NewV7()           // only their fixed parts are printed
+// fields: version, variant, time, clock sequence, node
+fmt.Printf(&quot;%v\n  %s\n%v\n  %s\n&quot;, a, fields(a), b, fields(b))
+fmt.Printf(&quot;…%s\n  %s\n&quot;, v1.String()[18:], fields(v1))
+fmt.Printf(&quot;…%s\n  %s\n&quot;, v7.String()[18:], fields(v7))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>1ec9414c-232a-6b00-b3c8-9f6bdeced846
+  VERSION_6 RFC4122 time=2022-02-22T19:22:22Z clock=13256 node=9f6bdeced846
+1ec9414c-232a-6b00-b3c9-9f6bdeced846
+  VERSION_6 RFC4122 time=2022-02-22T19:22:22Z clock=13257 node=9f6bdeced846
+…-b3c9-9f6bdeced846
+  VERSION_1 RFC4122 time=now clock=13257 node=9f6bdeced846
+…-8809-0a0b0c0d0e0f
+  VERSION_7 RFC4122 time=now clock=2057 node=0a0b0c0d0e0f</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Text, binary, JSON, SQL</b><span>One UUID as text, as 16 bytes and as a database value; a JSON document read and written back, with a null; what Scan takes and what it refuses</span></div>
+        <pre class="cs-in">u := uuid.MustParse(&quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;)
+text, _ := u.MarshalText()
+bin, _ := u.MarshalBinary()
+val, _ := u.Value() // what database/sql stores
+fmt.Printf(&quot;%s\n%x\n%v\n&quot;, text, bin, val)
+var r row // struct{ ID UUID; Owner, Editor NullUUID }
+doc := `{&quot;ID&quot;: &quot;` + u.URN() + `&quot;, &quot;Owner&quot;: &quot;{` + u.String() + `}&quot;}`
+err := json.Unmarshal([]byte(doc), &amp;r)
+js, _ := json.MarshalIndent(r, &quot;&quot;, &quot; &quot;)
+fmt.Printf(&quot;%v\n%s\n&quot;, err, js)
+fmt.Println(r.Editor.Scan(bin), r.Editor.Scan(&quot;x&quot;), r.Editor.Scan(42))
+fmt.Println(r.Editor)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>f47ac10b-58cc-4372-a567-0e02b2c3d479
+f47ac10b58cc4372a5670e02b2c3d479
+f47ac10b-58cc-4372-a567-0e02b2c3d479
+&lt;nil&gt;
+{
+ &quot;ID&quot;: &quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+ &quot;Owner&quot;: &quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+ &quot;Editor&quot;: null
+}
+&lt;nil&gt; Scan: invalid UUID length: 1 Scan: unable to scan type int into UUID
+{f47ac10b-58cc-4372-a567-0e02b2c3d479 false}</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Speed, measured on both.</h2>
+        <p class="lede">6 benchmarks of what uuid is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">New: a random UUID (version 4)</th><td data-l="unit">ns/op</td><td data-l="original">341</td><td data-l="nano">340</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">NewString: a random UUID as text</th><td data-l="unit">ns/op</td><td data-l="original">396</td><td data-l="nano">395</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">NewV7: a time-ordered UUID (version 7)</th><td data-l="unit">ns/op</td><td data-l="original">423</td><td data-l="nano">425</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">NewSHA1: a name-based UUID (version 5)</th><td data-l="unit">ns/op</td><td data-l="original">152</td><td data-l="nano">155</td><td data-l="nano against the original">0.98× the speed</td></tr>
+            <tr><th scope="row">Parse a UUID string</th><td data-l="unit">ns/op</td><td data-l="original">20.8</td><td data-l="nano">32.6</td><td data-l="nano against the original">0.64× the speed</td></tr>
+            <tr><th scope="row">String: a UUID as text</th><td data-l="unit">ns/op</td><td data-l="original">34.1</td><td data-l="nano">34.8</td><td data-l="nano against the original">0.98× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Go 1.27.4 with its default flags for both. New, Parse and String are the repository&#x27;s own benchmarks; the other three are written the same way for the generators it has none for. Both ran on one compute node, in one job, in turns (original, nano, …); the median of 10 runs of one second each. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the package, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the package</span></th><td data-l="files"><span class="v"><b>6</b><i>16</i></span></td><td data-l="tokens"><span class="v"><b>4,404</b><i>11,600</i></span></td><td data-l="lines"><span class="v"><b>665</b><i>1,391</i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Source files only, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>Go</span></li>
+        <li><span class="m">written again</span><span>11,600 to 4,404 tokens <em>(−62.0%)</em></span></li>
+        <li><span class="m">frozen first</span><span>53 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>15 of 15 kept, every one of them checked</span></li>
+        <li><span class="m">installation</span><span>2 of 2 checks: the module builds and passes <code>go vet</code></span></li>
+        <li><span class="m">cost of the run</span><span>$70.58</span></li>
+        <li><span class="m">tests the run designed</span><span>40 files, beside the code</span></li>
+        <li><span class="m">measured here with</span><span>go 1.27.4, linux/amd64</span></li>
+        <li><span class="m">its own tests, run here</span><span>46 passed, on both</span></li>
+        <li><span class="m">note</span><span>All 92 exported names of the original are in the nano code with the same signatures. Sixteen source files were rewritten into six, and nothing was left out.</span></li>
+        <li><span class="m">note</span><span>Beyond the six inputs, 50,223 more lines of answers were compared, the UUID that <code>Parse</code> returns beside an error among them: all the same, byte for byte.</span></li>
+        <li><span class="m">note</span><span>Reading a UUID from text is slower in the nano code: <code>Parse</code> takes 32.6 ns where the original takes 20.8 ns. The generators and <code>String</code> are within 2% of the original. The run had no performance criteria.</span></li>
+        <li><span class="m">note</span><span>The size counts comments as well as code.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/google/uuid" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>google/uuid</a> at commit 2d3c2a9c. The nano code: <a class="ln" href="https://github.com/nanolize/uuid-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/uuid-nano</a>.</p>
+    </div>
+  </section>

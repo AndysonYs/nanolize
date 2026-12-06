@@ -1,0 +1,156 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>LongLive</p>
+      <h1 class="h2 grad">LongLive generates the same video.</h1>
+      <p class="sub">The owner of LongLive asked for inference only. <i class="nz">nanolize</i> left training out and rewrote the rest with 72.3% fewer tokens. The nano code passes every frozen check and is no slower. On one GPU it hands the video encoder the same frames as the original, bit for bit, in all three inference modes.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>LongLive</h3><span class="m">Real-time interactive long video generation</span></div>
+          <p class="std"><span class="m">accepted on</span>Generates the same video, in all three inference modes</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−72.3<small>%</small></b><span class="m">tokens of source code, training left out</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>100%</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:27.70%"><i></i></span><b>27.7%</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Rewritten</span><b class="t">inference, 3 modes</b></li>
+            <li><span>Kept as the original</span><b class="t">none</b></li>
+            <li><span>Behavior check groups pass</span><b>36 / 36</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/longlive-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots">
+          <p class="m">The same prompts and seed: the original's video beside the nano's</p>
+          <div class="vid" data-vid="img/" data-shape="wide" data-modes="[{&quot;k&quot;: &quot;base&quot;, &quot;s&quot;: 30, &quot;cuts&quot;: [], &quot;said&quot;: [&quot;A close-up shot of a ceramic teacup slowly pouring water into a glass mug.&quot;], &quot;db&quot;: &quot;477 frames, identical before encoding&quot;, &quot;alt&quot;: &quot;Two videos played together, base generation, 30 seconds: the one the original LongLive generates and the one the nano LongLive generates from the same prompts and seed. They look the same.&quot;}, {&quot;k&quot;: &quot;interactive&quot;, &quot;s&quot;: 60, &quot;cuts&quot;: [10, 20, 30, 40, 50], &quot;said&quot;: [&quot;A little boy in a blue T-shirt stands on a lush green lawn, arms relaxed at his sides, smiling at the camera, natural fresh realistic style.&quot;, &quot;A little boy in a blue T-shirt starts to step forward, lightly running, with his arms swinging naturally.&quot;, &quot;A little boy in a blue T-shirt runs faster, leaning slightly forward, arms swinging naturally, feet lightly off the ground.&quot;, &quot;A little boy in a blue T-shirt jumps into the air, knees bent, arms raised, performing a light jump.&quot;, &quot;A little boy in a blue T-shirt lands and continues running forward, arms swinging naturally, smiling as he enjoys the run.&quot;, &quot;A little boy in a blue T-shirt stops running, hands on his hips with a smile, body leaning slightly forward, sunlight falling on the grass, natural fresh realistic style.&quot;], &quot;db&quot;: &quot;957 frames, identical before encoding&quot;, &quot;alt&quot;: &quot;Two videos played together, interactive, 60 seconds: the one the original LongLive generates and the one the nano LongLive generates from the same prompts and seed. They look the same.&quot;}, {&quot;k&quot;: &quot;infinity&quot;, &quot;s&quot;: 90, &quot;cuts&quot;: [], &quot;said&quot;: [&quot;A close-up shot of a ceramic teacup slowly pouring water into a glass mug.&quot;], &quot;db&quot;: &quot;1,431 frames, identical before encoding&quot;, &quot;alt&quot;: &quot;Two videos played together, infinity, 90 seconds: the one the original LongLive generates and the one the nano LongLive generates from the same prompts and seed. They look the same.&quot;}]">
+            <div class="vid-top">
+              <div class="seg" role="group" aria-label="Inference mode"><button type="button" aria-pressed="true">Base</button><button type="button" aria-pressed="false">Interactive</button><button type="button" aria-pressed="false">Infinity</button></div>
+              <span class="eq m ok"><i></i><span data-db>477 frames, identical before encoding</span></span>
+            </div>
+            <div class="vid-view">
+              <video muted playsinline controls preload="none" width="1248" height="360" poster="img/base-wide.webp" aria-label="Two videos played together, base generation, 30 seconds: the one the original LongLive generates and the one the nano LongLive generates from the same prompts and seed. They look the same."><source src="img/base-wide.mp4" type="video/mp4"></video>
+              <span class="vid-tag">original</span><span class="vid-tag n">nano</span>
+            </div>
+            <div class="vid-bar">
+              <button type="button" class="vid-play" aria-label="Play"></button>
+              <span class="vid-line" style="--s:30"><input type="range" min="0" max="1000" step="1" value="0" aria-label="Where the two videos are, from their start to their end"></span>
+              <span class="m" data-t>0:00 / 0:30</span>
+            </div>
+            <p class="m vid-now"><span data-w>one prompt</span><q data-q>A close-up shot of a ceramic teacup slowly pouring water into a glass mug.</q></p>
+          </div>
+          <ul class="gate">
+            <li><span>Frames before encoding, the same as the original's</span><b>5,730 / 5,730</b></li>
+            <li><span>Encoded videos, mean PSNR <small>(the original twice: 35.9 to 41.3 dB)</small></span><b class="t">35.7 to 41.1 dB</b></li>
+            <li><span>One block generated on an H100 <small>(original 0.580 s)</small></span><b class="t">0.582 s</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="video" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Three modes, the same frames.</h2>
+        <p class="lede">The original and the nano code generate from the same prompts and seeds on one GPU. The frames were compared before the video encoder, and the videos after it.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">mode</th><th scope="col">length</th><th scope="col">frames compared</th><th scope="col">mean PSNR</th><th scope="col">worst frame</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base generation<span>one prompt</span></th><td data-l="length">30 s, 120 latent frames</td><td data-l="frames compared"><span class="v"><b class="ok">477 / 477</b></span></td><td data-l="mean PSNR">39.18 dB</td><td data-l="worst frame">37.54 dB</td></tr>
+            <tr><th scope="row">Interactive<span>the prompt changes five times</span></th><td data-l="length">60 s, 240 latent frames</td><td data-l="frames compared"><span class="v"><b class="ok">957 / 957</b></span></td><td data-l="mean PSNR">39.30 dB</td><td data-l="worst frame">36.16 dB</td></tr>
+            <tr><th scope="row">Infinity<span>one long video</span></th><td data-l="length">90 s, 360 latent frames</td><td data-l="frames compared"><span class="v"><b class="ok">1,431 / 1,431</b></span></td><td data-l="mean PSNR">40.12 dB</td><td data-l="worst frame">38.67 dB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The first video of each mode, decoded. Both videos have the same number of frames, and every prompt change falls on the same frame. At about 40 dB the two cannot be told apart by eye.</p>
+
+      <h3 class="sub-h">Before the encoder</h3>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">mode</th><th scope="col">frames handed to the encoder, nano against the original</th><th scope="col">the original against itself</th><th scope="col">decoded video, nano against the original</th><th scope="col">the original against itself</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Base generation</th><td data-l="frames, nano against the original"><span class="v"><b class="ok">identical</b><i>2 videos of 477 frames</i></span></td><td data-l="frames, the original against itself"><span class="v"><b>identical</b><i>2 videos of 477 frames</i></span></td><td data-l="decoded, nano against the original"><span class="v"><b>39.2 and 35.7 dB</b></span></td><td data-l="decoded, the original against itself"><span class="v"><b>39.2 and 35.9 dB</b></span></td></tr>
+            <tr><th scope="row">Interactive</th><td data-l="frames, nano against the original"><span class="v"><b class="ok">identical</b><i>2 videos of 957 frames</i></span></td><td data-l="frames, the original against itself"><span class="v"><b>identical</b><i>2 videos of 957 frames</i></span></td><td data-l="decoded, nano against the original"><span class="v"><b>39.3 and 41.1 dB</b></span></td><td data-l="decoded, the original against itself"><span class="v"><b>39.4 and 41.3 dB</b></span></td></tr>
+            <tr><th scope="row">Infinity</th><td data-l="frames, nano against the original"><span class="v"><b class="ok">identical</b><i>2 videos of 1,431 frames</i></span></td><td data-l="frames, the original against itself"><span class="v"><b>identical</b><i>2 videos of 1,431 frames</i></span></td><td data-l="decoded, nano against the original"><span class="v"><b>40.1 and 36.6 dB</b></span></td><td data-l="decoded, the original against itself"><span class="v"><b>40.2 and 36.6 dB</b></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All six videos</th><td data-l="frames, nano against the original"><span class="v"><b class="ok">5,730 / 5,730</b></span></td><td data-l="frames, the original against itself"><span class="v"><b>5,730 / 5,730</b></span></td><td data-l="decoded, nano against the original"><span class="v"><b>35.7 to 41.1 dB</b></span></td><td data-l="decoded, the original against itself"><span class="v"><b>35.9 to 41.3 dB</b></span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">The original, the nano code and the original once more each generated the repository's first two example prompts in every mode. All three hand the video encoder the same frames, bit for bit. The files the encoder writes still decode 35.7 to 41.1 dB apart, the original against itself as much as the nano code against the original: the distance in the first table is the encoder's, not the code's.</p>
+
+      <ul class="kv">
+        <li><span class="m">modes</span><span><code>inference.py</code>, <code>interactive_inference.py</code> with six prompts, and the infinity long-video configuration</span></li>
+        <li><span class="m">output</span><span>480 by 832 at 16 frames a second</span></li>
+        <li><span class="m">measure</span><span>PSNR between the two decoded videos, every frame at full resolution; before the encoder, every value of every frame</span></li>
+        <li><span class="m">in the frame above</span><span>The first video of each mode, the original's beside the nano's</span></li>
+        <li><span class="m">machine</span><span>One NVIDIA H100 for all three runs</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="checks" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Thirty-six check groups, frozen first.</h2>
+        <p class="lede">The repository had no tests, so its owner wrote two groups. <i class="nz">nanolize</i> designed the others, for twelve modules, before any nano code was compared.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">check groups</th><th scope="col">what they run</th><th scope="col">on the original</th><th scope="col">on the nano code</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unit tests<span>set by the owner, on a CPU</span></th><td class="w" data-l="what">The prompt datasets, the flow-matching scheduler, the three inference configurations</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">End to end<span>set by the owner, on a GPU</span></th><td class="w" data-l="what">One test for each mode: the video is generated and its frames are compared with recorded ones</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+            <tr><th scope="row">Designed by <i class="nz">nanolize</i><span>34 groups</span></th><td class="w" data-l="what">33 files of contracts, scenarios and a benchmark, across 12 modules</td><td data-l="original"><span class="v"><b class="ok">pass</b></span></td><td data-l="nano"><span class="v"><b class="ok">pass</b></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">All groups</th><td></td><td data-l="original"><span class="v"><b class="ok">36 / 36</b></span></td><td data-l="nano"><span class="v"><b class="ok">36 / 36</b></span></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">An end-to-end test passes at 35 dB or more for the whole video and 29 dB for its worst frame, after 8-fold pooling. Against the recorded frames the original scores 48.6, 48.1 and 46.7 dB, the nano code 48.8, 48.1 and 46.6 dB.</p>
+
+      <h3 class="sub-h">Speed</h3>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">benchmark</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One block generated<span>3 latent frames, 4 denoising steps, decoded to 480 by 832</span></th><td data-l="original">0.580 s</td><td data-l="nano"><span class="v"><b>0.582 s</b></span></td><td data-l="change"><span class="v"><b>+0.4%</b></span></td></tr>
+            <tr><th scope="row">A whole video, base generation<span>30 s, 477 frames</span></th><td data-l="original">12.72 and 12.76 frames/s</td><td data-l="nano"><span class="v"><b>12.76 frames/s</b></span></td><td data-l="change"><span class="v"><b>+0.2%</b></span></td></tr>
+            <tr><th scope="row">A whole video, interactive<span>60 s, 957 frames</span></th><td data-l="original">12.36 and 12.33 frames/s</td><td data-l="nano"><span class="v"><b>12.39 frames/s</b></span></td><td data-l="change"><span class="v"><b>+0.4%</b></span></td></tr>
+            <tr><th scope="row">A whole video, infinity<span>90 s, 1,431 frames</span></th><td data-l="original">11.49 and 11.53 frames/s</td><td data-l="nano"><span class="v"><b>11.57 frames/s</b></span></td><td data-l="change"><span class="v"><b>+0.6%</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">All on one H100 in bfloat16. One block is the median of five rounds of each. A whole video is counted in frames a second from the noise being drawn to the frames being handed to the writer, with the text encoding and the decoding in it; the original ran twice, and its two runs are 0.2 to 0.3% apart. None of them is the 20.7 frames a second of the repository's README.</p>
+
+      <ul class="kv">
+        <li><span class="m">installed from nothing</span><span>2 of 2 install checks pass: the dependencies install, and the modules that load without a GPU import</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">From 53 files to 29.</h2>
+        <p class="lede">What inference needs was kept and written again. What only training needs is not in the nano repository.</p>
+      </div>
+      <ul class="kv">
+        <li><span class="m">Kept and rewritten</span><span>Base generation, interactive generation with prompt switching and the infinity long-video mode, with what they run on: the causal pipeline, the Wan causal model, attention, the VAE, the T5 text encoder, the flow solvers and LoRA.</span></li>
+        <li><span class="m">Left out by choice</span><span>Training, <code>switch_causal_inference</code>, Wan's own text-to-video and image-to-video pipelines with CLIP and XLM-RoBERTa, prompt extension, and <code>wan/distributed</code>.</span></li>
+        <li><span class="m">source tokens</span><span>72.3% fewer</span></li>
+        <li><span class="m">source lines</span><span>16,239 to 4,326 <em>(−73.4%)</em></span></li>
+        <li><span class="m">files</span><span>53 to 29</span></li>
+        <li><span class="m">agent</span><span>Claude Fable 5.2</span></li>
+        <li><span class="m">frozen first</span><span>36 check groups, 34 of them designed for this rewrite</span></li>
+        <li><span class="m">cost of the run</span><span>$140.00</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/NVlabs/LongLive/tree/v1.0" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>NVlabs/LongLive</a>, branch v1.0, with LongLive-1.3B on Wan2.1-T2V-1.3B. The nano code: <a class="ln" href="https://github.com/nanolize/longlive-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/longlive-nano</a>.</p>
+    </div>
+  </section>

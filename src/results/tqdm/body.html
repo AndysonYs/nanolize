@@ -1,0 +1,196 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>tqdm</p>
+      <h1 class="h2 grad">A rewritten tqdm draws the same bar.</h1>
+      <p class="sub">tqdm is Python code. <i class="nz">nanolize</i> rewrote it with 39.5% fewer tokens and kept every capability. The nano code passes all 77 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>tqdm</h3><span class="m">Progress bars for loops</span></div>
+          <p class="std"><span class="m">accepted on</span>Draws the same bar, frame by frame</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−39.5<small>%</small></b><span class="m">tokens of source and configuration</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>63,962 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:60.54%"><i></i></span><b>38,721 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">26 files</b></li>
+            <li><span>Kept as the original</span><b class="t">6 files</b></li>
+            <li><span>Tests the run designed</span><b class="t">63 files</b></li>
+            <li><span>Written in</span><b class="t">Python</b></li>
+            <li><span>Behavior checks pass</span><b>77 / 77</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/tqdm-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:9;--ol:6">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">A loop of 100 steps</button><button type="button" aria-pressed="false">A download in bytes</button><button type="button" aria-pressed="false">No total known</button><button type="button" aria-pressed="false">format_meter</button><button type="button" aria-pressed="false">trange with a postfix</button><button type="button" aria-pressed="false">Messages above the bar</button></div>
+            <div class="io-in"><span class="k">input<em>tqdm around range(100), written to a text buffer; a fake clock makes every step take 1/8 s</em></span><pre>bar = tqdm(range(100), file=out)
+          cpu_timify(bar, clock)     # as in tqdm&#x27;s tests: time moves only when told
+          for _ in bar:
+              clock.sleep(0.125)     # every step &quot;takes&quot; 1/8 s</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>100%|##########| 100/100 [00:12&lt;00:00,  8.00it/s]</pre></div>
+              <div class="n"><span class="k">nano</span><pre>100%|##########| 100/100 [00:12&lt;00:00,  8.00it/s]</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"A loop of 100 steps","w":"tqdm around range(100), written to a text buffer; a fake clock makes every step take 1/8 s","i":"bar = tqdm(range(100), file=out)\ncpu_timify(bar, clock)     # as in tqdm's tests: time moves only when told\nfor _ in bar:\n    clock.sleep(0.125)     # every step \"takes\" 1/8 s","o":"100%|##########| 100/100 [00:12<00:00,  8.00it/s]","f":["  0%|          | 0/100 [00:00<?, ?it/s]","  3%|3         | 3/100 [00:00<00:12,  8.00it/s]","  5%|5         | 5/100 [00:00<00:11,  8.00it/s]","  8%|8         | 8/100 [00:01<00:11,  8.00it/s]"," 10%|#         | 10/100 [00:01<00:11,  8.00it/s]"," 13%|#3        | 13/100 [00:01<00:10,  8.00it/s]"," 15%|#5        | 15/100 [00:01<00:10,  8.00it/s]"," 18%|#8        | 18/100 [00:02<00:10,  8.00it/s]"," 21%|##1       | 21/100 [00:02<00:09,  8.00it/s]"," 23%|##3       | 23/100 [00:02<00:09,  8.00it/s]"," 26%|##6       | 26/100 [00:03<00:09,  8.00it/s]"," 28%|##8       | 28/100 [00:03<00:09,  8.00it/s]"," 31%|###1      | 31/100 [00:03<00:08,  8.00it/s]"," 33%|###3      | 33/100 [00:04<00:08,  8.00it/s]"," 36%|###6      | 36/100 [00:04<00:08,  8.00it/s]"," 38%|###8      | 38/100 [00:04<00:07,  8.00it/s]"," 41%|####1     | 41/100 [00:05<00:07,  8.00it/s]"," 44%|####4     | 44/100 [00:05<00:07,  8.00it/s]"," 46%|####6     | 46/100 [00:05<00:06,  8.00it/s]"," 49%|####9     | 49/100 [00:06<00:06,  8.00it/s]"," 51%|#####1    | 51/100 [00:06<00:06,  8.00it/s]"," 54%|#####4    | 54/100 [00:06<00:05,  8.00it/s]"," 56%|#####6    | 56/100 [00:07<00:05,  8.00it/s]"," 59%|#####8    | 59/100 [00:07<00:05,  8.00it/s]"," 62%|######2   | 62/100 [00:07<00:04,  8.00it/s]"," 64%|######4   | 64/100 [00:08<00:04,  8.00it/s]"," 67%|######7   | 67/100 [00:08<00:04,  8.00it/s]"," 69%|######9   | 69/100 [00:08<00:03,  8.00it/s]"," 72%|#######2  | 72/100 [00:09<00:03,  8.00it/s]"," 74%|#######4  | 74/100 [00:09<00:03,  8.00it/s]"," 77%|#######7  | 77/100 [00:09<00:02,  8.00it/s]"," 79%|#######9  | 79/100 [00:09<00:02,  8.00it/s]"," 82%|########2 | 82/100 [00:10<00:02,  8.00it/s]"," 85%|########5 | 85/100 [00:10<00:01,  8.00it/s]"," 87%|########7 | 87/100 [00:10<00:01,  8.00it/s]"," 90%|######### | 90/100 [00:11<00:01,  8.00it/s]"," 92%|#########2| 92/100 [00:11<00:01,  8.00it/s]"," 95%|#########5| 95/100 [00:11<00:00,  8.00it/s]"," 97%|#########7| 97/100 [00:12<00:00,  8.00it/s]","100%|##########| 100/100 [00:12<00:00,  8.00it/s]"],"ms":120},{"t":"A download in bytes","w":"A 7 MiB total counted in bytes with unit_scale, updated by hand in 112 KiB chunks, with stalls","i":"bar = tqdm(total=7 * 1024 * 1024, desc=\"model.bin\", unit=\"B\",\n           unit_scale=True, unit_divisor=1024, ncols=72, ascii=False,\n           file=out)\ncpu_timify(bar, clock)\nfor chunk in range(64):\n    clock.sleep(1.5 if chunk % 16 == 15 else 0.25)   # a stall now and then\n    bar.update(114688)                               # 112 KiB arrive\nbar.close()","o":"model.bin: 100%|████████████████████| 7.00M/7.00M [00:21<00:00, 350kB/s]","f":["model.bin:   0%|                            | 0.00/7.00M [00:00<?, ?B/s]","model.bin:   3%|▋                    | 224k/7.00M [00:00<00:15, 459kB/s]","model.bin:   5%|▉                    | 336k/7.00M [00:00<00:15, 459kB/s]","model.bin:   8%|█▋                   | 560k/7.00M [00:01<00:14, 459kB/s]","model.bin:  11%|██▎                  | 784k/7.00M [00:01<00:14, 459kB/s]","model.bin:  12%|██▋                  | 896k/7.00M [00:02<00:13, 459kB/s]","model.bin:  16%|███▏                | 1.09M/7.00M [00:02<00:13, 459kB/s]","model.bin:  17%|███▍                | 1.20M/7.00M [00:02<00:13, 459kB/s]","model.bin:  20%|████                | 1.42M/7.00M [00:03<00:12, 459kB/s]","model.bin:  23%|████▋               | 1.64M/7.00M [00:03<00:12, 459kB/s]","model.bin:  25%|█████               | 1.75M/7.00M [00:05<00:30, 183kB/s]","model.bin:  28%|█████▋              | 1.97M/7.00M [00:05<00:19, 264kB/s]","model.bin:  31%|██████▎             | 2.19M/7.00M [00:06<00:14, 337kB/s]","model.bin:  33%|██████▌             | 2.30M/7.00M [00:06<00:13, 366kB/s]","model.bin:  36%|███████▏            | 2.52M/7.00M [00:07<00:11, 408kB/s]","model.bin:  39%|███████▊            | 2.73M/7.00M [00:07<00:10, 433kB/s]","model.bin:  41%|████████▏           | 2.84M/7.00M [00:07<00:09, 440kB/s]","model.bin:  44%|████████▊           | 3.06M/7.00M [00:08<00:09, 449kB/s]","model.bin:  47%|█████████▍          | 3.28M/7.00M [00:08<00:08, 454kB/s]","model.bin:  48%|█████████▋          | 3.39M/7.00M [00:09<00:08, 456kB/s]","model.bin:  52%|██████████▎         | 3.61M/7.00M [00:10<00:15, 223kB/s]","model.bin:  53%|██████████▋         | 3.72M/7.00M [00:11<00:13, 264kB/s]","model.bin:  56%|███████████▎        | 3.94M/7.00M [00:11<00:09, 337kB/s]","model.bin:  59%|███████████▉        | 4.16M/7.00M [00:12<00:07, 390kB/s]","model.bin:  61%|████████████▏       | 4.27M/7.00M [00:12<00:07, 408kB/s]","model.bin:  64%|████████████▊       | 4.48M/7.00M [00:12<00:06, 432kB/s]","model.bin:  67%|█████████████▍      | 4.70M/7.00M [00:13<00:05, 445kB/s]","model.bin:  69%|█████████████▊      | 4.81M/7.00M [00:13<00:05, 449kB/s]","model.bin:  72%|██████████████▍     | 5.03M/7.00M [00:14<00:04, 454kB/s]","model.bin:  75%|███████████████     | 5.25M/7.00M [00:15<00:10, 183kB/s]","model.bin:  77%|███████████████▎    | 5.36M/7.00M [00:16<00:07, 223kB/s]","model.bin:  80%|███████████████▉    | 5.58M/7.00M [00:16<00:04, 303kB/s]","model.bin:  83%|████████████████▌   | 5.80M/7.00M [00:17<00:03, 366kB/s]","model.bin:  84%|████████████████▉   | 5.91M/7.00M [00:17<00:02, 390kB/s]","model.bin:  88%|█████████████████▌  | 6.12M/7.00M [00:17<00:02, 422kB/s]","model.bin:  89%|█████████████████▊  | 6.23M/7.00M [00:18<00:01, 432kB/s]","model.bin:  92%|██████████████████▍ | 6.45M/7.00M [00:18<00:01, 445kB/s]","model.bin:  95%|███████████████████ | 6.67M/7.00M [00:19<00:00, 452kB/s]","model.bin:  97%|███████████████████▍| 6.78M/7.00M [00:19<00:00, 454kB/s]","model.bin: 100%|████████████████████| 7.00M/7.00M [00:21<00:00, 350kB/s]"],"ms":150},{"t":"No total known","w":"tqdm around a generator: a counter and a rate, no bar; fast steps are not all redrawn","i":"def records():             # a generator: there is no length to ask for\n    yield from range(60)\n\nbar = tqdm(records(), desc=\"reading\", unit=\" rows\", file=out)\ncpu_timify(bar, clock)\nfor i in bar:\n    clock.sleep(0.5 if i % 10 == 9 else 0.0625)","o":"reading: 60 rows [00:06,  9.41 rows/s]","f":["reading: 0 rows [00:00, ? rows/s]","reading: 2 rows [00:00, 16.00 rows/s]","reading: 2 rows [00:00, 16.00 rows/s]","reading: 4 rows [00:00, 16.00 rows/s]","reading: 6 rows [00:00, 16.00 rows/s]","reading: 8 rows [00:00, 16.00 rows/s]","reading: 8 rows [00:00, 16.00 rows/s]","reading: 10 rows [00:01,  7.07 rows/s]","reading: 12 rows [00:01,  8.73 rows/s]","reading: 14 rows [00:01, 10.25 rows/s]","reading: 14 rows [00:01, 10.25 rows/s]","reading: 16 rows [00:01, 11.58 rows/s]","reading: 18 rows [00:01, 12.67 rows/s]","reading: 20 rows [00:02,  7.07 rows/s]","reading: 22 rows [00:02,  8.53 rows/s]","reading: 22 rows [00:02,  8.53 rows/s]","reading: 24 rows [00:02,  9.94 rows/s]","reading: 26 rows [00:02, 11.23 rows/s]","reading: 28 rows [00:02, 12.34 rows/s]","reading: 28 rows [00:02, 12.34 rows/s]","reading: 30 rows [00:03,  7.07 rows/s]","reading: 32 rows [00:03,  8.50 rows/s]","reading: 34 rows [00:03,  9.90 rows/s]","reading: 34 rows [00:03,  9.90 rows/s]","reading: 36 rows [00:03, 11.18 rows/s]","reading: 38 rows [00:03, 12.29 rows/s]","reading: 40 rows [00:04,  7.07 rows/s]","reading: 42 rows [00:04,  8.50 rows/s]","reading: 42 rows [00:04,  8.50 rows/s]","reading: 44 rows [00:04,  9.89 rows/s]","reading: 46 rows [00:04, 11.17 rows/s]","reading: 48 rows [00:04, 12.28 rows/s]","reading: 48 rows [00:04, 12.28 rows/s]","reading: 50 rows [00:05,  7.07 rows/s]","reading: 52 rows [00:05,  8.50 rows/s]","reading: 54 rows [00:05,  9.89 rows/s]","reading: 54 rows [00:05,  9.89 rows/s]","reading: 56 rows [00:05, 11.17 rows/s]","reading: 58 rows [00:05, 12.28 rows/s]","reading: 60 rows [00:06,  9.41 rows/s]"],"ms":150},{"t":"format_meter","w":"The function that renders one line of a bar, called directly with six sets of arguments","i":"print(tqdm.format_meter(42, 100, 12.5))\nprint(tqdm.format_meter(42, 100, 12.5, ncols=60, prefix=\"epoch 3\"))\nprint(tqdm.format_meter(1234567, 5000000, 97, ncols=64, unit=\"B\",\n                        unit_scale=True, unit_divisor=1024))\nprint(tqdm.format_meter(231, None, 392, prefix=\"lines\",\n                        postfix=\"loss=0.31\"))\nprint(tqdm.format_meter(3, 10, 120, ascii=True))    # slower than 1 it/s\nfmt = \"{desc}: {percentage:.0f}% of {total_fmt}, {rate_fmt}, {remaining} left\"\nprint(tqdm.format_meter(7, 20, 3.5, prefix=\"job\", bar_format=fmt))","o":" 42%|████▏     | 42/100 [00:12<00:17,  3.36it/s]\nepoch 3:  42%|█████▍       | 42/100 [00:12<00:17,  3.36it/s]\n 25%|█████▍                | 1.18M/4.77M [01:37<04:55, 12.7kB/s]\nlines: 231it [06:32,  1.70s/it, loss=0.31]\n 30%|###       | 3/10 [02:00<04:40, 40.00s/it]\njob: 35% of 20,  2.00it/s, 00:06 left"},{"t":"trange with a postfix","w":"trange with a description and statistics after the bar that change at every step","i":"bar = trange(40, desc=\"epoch 2\", postfix={\"loss\": 1.0}, ncols=78,\n             file=out)\ncpu_timify(bar, clock)\nfor i in bar:\n    clock.sleep(0.25)\n    bar.set_postfix(loss=1 / (i + 2), acc=f\"{50 + i}%\")","o":"epoch 2: 100%|##########| 40/40 [00:10<00:00,  4.00it/s, acc=89%, loss=0.0244]","f":["epoch 2:   0%|                                 | 0/40 [00:00<?, ?it/s, loss=1]","epoch 2:   2%|3             | 1/40 [00:00<00:09,  4.00it/s, acc=50%, loss=0.5]","epoch 2:   5%|6           | 2/40 [00:00<00:09,  4.00it/s, acc=51%, loss=0.333]","epoch 2:   8%|9            | 3/40 [00:00<00:09,  4.00it/s, acc=52%, loss=0.25]","epoch 2:  10%|#4            | 4/40 [00:01<00:09,  4.00it/s, acc=53%, loss=0.2]","epoch 2:  12%|#5          | 5/40 [00:01<00:08,  4.00it/s, acc=54%, loss=0.167]","epoch 2:  15%|#8          | 6/40 [00:01<00:08,  4.00it/s, acc=55%, loss=0.143]","epoch 2:  18%|##          | 7/40 [00:01<00:08,  4.00it/s, acc=56%, loss=0.125]","epoch 2:  20%|##4         | 8/40 [00:02<00:08,  4.00it/s, acc=57%, loss=0.111]","epoch 2:  22%|###1          | 9/40 [00:02<00:07,  4.00it/s, acc=58%, loss=0.1]","epoch 2:  25%|##5       | 10/40 [00:02<00:07,  4.00it/s, acc=59%, loss=0.0909]","epoch 2:  28%|##7       | 11/40 [00:02<00:07,  4.00it/s, acc=60%, loss=0.0833]","epoch 2:  30%|###       | 12/40 [00:03<00:07,  4.00it/s, acc=61%, loss=0.0769]","epoch 2:  32%|###2      | 13/40 [00:03<00:06,  4.00it/s, acc=62%, loss=0.0714]","epoch 2:  35%|###5      | 14/40 [00:03<00:06,  4.00it/s, acc=63%, loss=0.0667]","epoch 2:  38%|###7      | 15/40 [00:03<00:06,  4.00it/s, acc=64%, loss=0.0625]","epoch 2:  40%|####      | 16/40 [00:04<00:06,  4.00it/s, acc=65%, loss=0.0588]","epoch 2:  42%|####2     | 17/40 [00:04<00:05,  4.00it/s, acc=66%, loss=0.0556]","epoch 2:  45%|####5     | 18/40 [00:04<00:05,  4.00it/s, acc=67%, loss=0.0526]","epoch 2:  48%|#####6      | 19/40 [00:04<00:05,  4.00it/s, acc=68%, loss=0.05]","epoch 2:  52%|#####2    | 21/40 [00:05<00:04,  4.00it/s, acc=70%, loss=0.0455]","epoch 2:  55%|#####5    | 22/40 [00:05<00:04,  4.00it/s, acc=71%, loss=0.0435]","epoch 2:  57%|#####7    | 23/40 [00:05<00:04,  4.00it/s, acc=72%, loss=0.0417]","epoch 2:  60%|#######2    | 24/40 [00:06<00:04,  4.00it/s, acc=73%, loss=0.04]","epoch 2:  62%|######2   | 25/40 [00:06<00:03,  4.00it/s, acc=74%, loss=0.0385]","epoch 2:  65%|#######1   | 26/40 [00:06<00:03,  4.00it/s, acc=75%, loss=0.037]","epoch 2:  68%|######7   | 27/40 [00:06<00:03,  4.00it/s, acc=76%, loss=0.0357]","epoch 2:  70%|#######   | 28/40 [00:07<00:03,  4.00it/s, acc=77%, loss=0.0345]","epoch 2:  72%|#######2  | 29/40 [00:07<00:02,  4.00it/s, acc=78%, loss=0.0333]","epoch 2:  75%|#######5  | 30/40 [00:07<00:02,  4.00it/s, acc=79%, loss=0.0323]","epoch 2:  78%|#######7  | 31/40 [00:07<00:02,  4.00it/s, acc=80%, loss=0.0312]","epoch 2:  80%|########  | 32/40 [00:08<00:02,  4.00it/s, acc=81%, loss=0.0303]","epoch 2:  82%|########2 | 33/40 [00:08<00:01,  4.00it/s, acc=82%, loss=0.0294]","epoch 2:  85%|########5 | 34/40 [00:08<00:01,  4.00it/s, acc=83%, loss=0.0286]","epoch 2:  88%|########7 | 35/40 [00:08<00:01,  4.00it/s, acc=84%, loss=0.0278]","epoch 2:  90%|#########9 | 36/40 [00:09<00:01,  4.00it/s, acc=85%, loss=0.027]","epoch 2:  92%|#########2| 37/40 [00:09<00:00,  4.00it/s, acc=86%, loss=0.0263]","epoch 2:  95%|#########5| 38/40 [00:09<00:00,  4.00it/s, acc=87%, loss=0.0256]","epoch 2:  98%|##########7| 39/40 [00:09<00:00,  4.00it/s, acc=88%, loss=0.025]","epoch 2: 100%|##########| 40/40 [00:10<00:00,  4.00it/s, acc=89%, loss=0.0244]"],"ms":150},{"t":"Messages above the bar","w":"tqdm.write between updates: the message goes above, the bar is drawn again below it","i":"bar = tqdm(total=30, desc=\"tests\", ncols=60, file=out)\ncpu_timify(bar, clock)\nfor i in range(30):\n    clock.sleep(0.2)\n    if i % 10 == 4:\n        tqdm.write(f\"FAILED test_{i:02d}\", file=out)\n    bar.update()\nbar.close()","o":"FAILED test_04\nFAILED test_14\nFAILED test_24\ntests: 100%|################| 30/30 [00:06<00:00,  5.00it/s]","f":["tests:   0%|                         | 0/30 [00:00<?, ?it/s]","tests:   3%|5                | 1/30 [00:00<00:05,  5.00it/s]","tests:   7%|#1               | 2/30 [00:00<00:05,  5.00it/s]","tests:  10%|#7               | 3/30 [00:00<00:05,  5.00it/s]","tests:  13%|##2              | 4/30 [00:00<00:05,  5.00it/s]","FAILED test_04\ntests:  17%|##8              | 5/30 [00:01<00:04,  5.00it/s]","FAILED test_04\ntests:  20%|###4             | 6/30 [00:01<00:04,  5.00it/s]","FAILED test_04\ntests:  23%|###9             | 7/30 [00:01<00:04,  5.00it/s]","FAILED test_04\ntests:  27%|####5            | 8/30 [00:01<00:04,  5.00it/s]","FAILED test_04\ntests:  30%|#####1           | 9/30 [00:01<00:04,  5.00it/s]","FAILED test_04\ntests:  33%|#####3          | 10/30 [00:01<00:03,  5.00it/s]","FAILED test_04\ntests:  37%|#####8          | 11/30 [00:02<00:03,  5.00it/s]","FAILED test_04\ntests:  40%|######4         | 12/30 [00:02<00:03,  5.00it/s]","FAILED test_04\ntests:  43%|######9         | 13/30 [00:02<00:03,  5.00it/s]","FAILED test_04\ntests:  47%|#######4        | 14/30 [00:02<00:03,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  50%|########        | 15/30 [00:03<00:03,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  53%|########5       | 16/30 [00:03<00:02,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  57%|#########       | 17/30 [00:03<00:02,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  60%|#########6      | 18/30 [00:03<00:02,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  63%|##########1     | 19/30 [00:03<00:02,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  67%|##########6     | 20/30 [00:04<00:02,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  70%|###########2    | 21/30 [00:04<00:01,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  73%|###########7    | 22/30 [00:04<00:01,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  77%|############2   | 23/30 [00:04<00:01,  5.00it/s]","FAILED test_04\nFAILED test_14\ntests:  80%|############8   | 24/30 [00:04<00:01,  5.00it/s]","FAILED test_04\nFAILED test_14\nFAILED test_24\ntests:  83%|#############3  | 25/30 [00:05<00:01,  5.00it/s]","FAILED test_04\nFAILED test_14\nFAILED test_24\ntests:  87%|#############8  | 26/30 [00:05<00:00,  5.00it/s]","FAILED test_04\nFAILED test_14\nFAILED test_24\ntests:  90%|##############4 | 27/30 [00:05<00:00,  5.00it/s]","FAILED test_04\nFAILED test_14\nFAILED test_24\ntests:  93%|##############9 | 28/30 [00:05<00:00,  5.00it/s]","FAILED test_04\nFAILED test_14\nFAILED test_24\ntests:  97%|###############4| 29/30 [00:05<00:00,  5.00it/s]","FAILED test_04\nFAILED test_14\nFAILED test_24\ntests: 100%|################| 30/30 [00:06<00:00,  5.00it/s]"],"ms":200}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">0.99× to 1.02×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>A loop of 100 steps</b><span>tqdm around range(100), written to a text buffer; a fake clock makes every step take 1/8 s</span></div>
+        <pre class="cs-in">bar = tqdm(range(100), file=out)
+cpu_timify(bar, clock)     # as in tqdm&#x27;s tests: time moves only when told
+for _ in bar:
+    clock.sleep(0.125)     # every step &quot;takes&quot; 1/8 s</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>100%|##########| 100/100 [00:12&lt;00:00,  8.00it/s]</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>A download in bytes</b><span>A 7 MiB total counted in bytes with unit_scale, updated by hand in 112 KiB chunks, with stalls</span></div>
+        <pre class="cs-in">bar = tqdm(total=7 * 1024 * 1024, desc=&quot;model.bin&quot;, unit=&quot;B&quot;,
+           unit_scale=True, unit_divisor=1024, ncols=72, ascii=False,
+           file=out)
+cpu_timify(bar, clock)
+for chunk in range(64):
+    clock.sleep(1.5 if chunk % 16 == 15 else 0.25)   # a stall now and then
+    bar.update(114688)                               # 112 KiB arrive
+bar.close()</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>model.bin: 100%|████████████████████| 7.00M/7.00M [00:21&lt;00:00, 350kB/s]</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>No total known</b><span>tqdm around a generator: a counter and a rate, no bar; fast steps are not all redrawn</span></div>
+        <pre class="cs-in">def records():             # a generator: there is no length to ask for
+    yield from range(60)
+
+bar = tqdm(records(), desc=&quot;reading&quot;, unit=&quot; rows&quot;, file=out)
+cpu_timify(bar, clock)
+for i in bar:
+    clock.sleep(0.5 if i % 10 == 9 else 0.0625)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>reading: 60 rows [00:06,  9.41 rows/s]</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>format_meter</b><span>The function that renders one line of a bar, called directly with six sets of arguments</span></div>
+        <pre class="cs-in">print(tqdm.format_meter(42, 100, 12.5))
+print(tqdm.format_meter(42, 100, 12.5, ncols=60, prefix=&quot;epoch 3&quot;))
+print(tqdm.format_meter(1234567, 5000000, 97, ncols=64, unit=&quot;B&quot;,
+                        unit_scale=True, unit_divisor=1024))
+print(tqdm.format_meter(231, None, 392, prefix=&quot;lines&quot;,
+                        postfix=&quot;loss=0.31&quot;))
+print(tqdm.format_meter(3, 10, 120, ascii=True))    # slower than 1 it/s
+fmt = &quot;{desc}: {percentage:.0f}% of {total_fmt}, {rate_fmt}, {remaining} left&quot;
+print(tqdm.format_meter(7, 20, 3.5, prefix=&quot;job&quot;, bar_format=fmt))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre> 42%|████▏     | 42/100 [00:12&lt;00:17,  3.36it/s]
+epoch 3:  42%|█████▍       | 42/100 [00:12&lt;00:17,  3.36it/s]
+ 25%|█████▍                | 1.18M/4.77M [01:37&lt;04:55, 12.7kB/s]
+lines: 231it [06:32,  1.70s/it, loss=0.31]
+ 30%|###       | 3/10 [02:00&lt;04:40, 40.00s/it]
+job: 35% of 20,  2.00it/s, 00:06 left</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>trange with a postfix</b><span>trange with a description and statistics after the bar that change at every step</span></div>
+        <pre class="cs-in">bar = trange(40, desc=&quot;epoch 2&quot;, postfix={&quot;loss&quot;: 1.0}, ncols=78,
+             file=out)
+cpu_timify(bar, clock)
+for i in bar:
+    clock.sleep(0.25)
+    bar.set_postfix(loss=1 / (i + 2), acc=f&quot;{50 + i}%&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>epoch 2: 100%|##########| 40/40 [00:10&lt;00:00,  4.00it/s, acc=89%, loss=0.0244]</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Messages above the bar</b><span>tqdm.write between updates: the message goes above, the bar is drawn again below it</span></div>
+        <pre class="cs-in">bar = tqdm(total=30, desc=&quot;tests&quot;, ncols=60, file=out)
+cpu_timify(bar, clock)
+for i in range(30):
+    clock.sleep(0.2)
+    if i % 10 == 4:
+        tqdm.write(f&quot;FAILED test_{i:02d}&quot;, file=out)
+    bar.update()
+bar.close()</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>FAILED test_04
+FAILED test_14
+FAILED test_24
+tests: 100%|################| 30/30 [00:06&lt;00:00,  5.00it/s]</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">As fast as the original.</h2>
+        <p class="lede">5 benchmarks of what tqdm is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wrap an empty loop of 6,000,000 steps</th><td data-l="unit">ns per step</td><td data-l="original">69.9</td><td data-l="nano">70.6</td><td data-l="nano against the original">0.99× the speed</td></tr>
+            <tr><th scope="row">The same loop with miniters=6e5 and smoothing off</th><td data-l="unit">ns per step</td><td data-l="original">80.9</td><td data-l="nano">79.6</td><td data-l="nano against the original">1.02× the speed</td></tr>
+            <tr><th scope="row">Call update() by hand, 1,000,000 times</th><td data-l="unit">ns per call</td><td data-l="original">136</td><td data-l="nano">137</td><td data-l="nano against the original">0.99× the speed</td></tr>
+            <tr><th scope="row">Render one line of a bar (format_meter)</th><td data-l="unit">µs per call</td><td data-l="original">17.7</td><td data-l="nano">17.4</td><td data-l="nano against the original">1.02× the speed</td></tr>
+            <tr><th scope="row">Create a bar and close it</th><td data-l="unit">µs per bar</td><td data-l="original">52.5</td><td data-l="nano">51.7</td><td data-l="nano against the original">1.02× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Each tree on the path of its own virtual environment of the same interpreter, with nothing else of the project; the bar writes to the null device; runs alternate (original, nano, …) on one compute node; a run is one process and keeps the fastest of 3 repetitions; the median of 15 runs. The first two are the repository&#x27;s own benchmark. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the package, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the package</span></th><td data-l="files"><span class="v"><b>26</b><i>26</i></span></td><td data-l="tokens"><span class="v"><b>27,739</b><i>37,944</i></span></td><td data-l="lines"><span class="v"><b>3,254</b><i>4,624</i></span></td></tr>
+            <tr><th scope="row">Examples, benchmark, documentation scripts<span>written again</span></th><td></td><td data-l="tokens"><span class="v"><b>6,289</b><i>7,367</i></span></td><td></td></tr>
+            <tr><th scope="row">Configuration<span>cut down; a demo notebook and the CI settings are not in the nano repository</span></th><td></td><td data-l="tokens"><span class="v"><b>4,025</b><i>17,983</i></span></td><td></td></tr>
+            <tr><th scope="row">Kept as the original<span>the same bytes in both</span></th><td data-l="files">6</td><td data-l="tokens">668</td><td data-l="lines">58</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>38,721</b><i>63,962</i></span></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Source and configuration files, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>Python</span></li>
+        <li><span class="m">source and configuration</span><span>63,962 to 38,721 tokens <em>(−39.5%)</em></span></li>
+        <li><span class="m">written again</span><span>37,944 to 27,739 tokens <em>(−26.9%)</em></span></li>
+        <li><span class="m">frozen first</span><span>77 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>All 34 of the repository are kept; none was dropped</span></li>
+        <li><span class="m">installation</span><span>3 of 3 checks: the package builds, installs, imports and has its command line</span></li>
+        <li><span class="m">cost of the run</span><span>$96.70</span></li>
+        <li><span class="m">tests the run designed</span><span>63 files, beside the code</span></li>
+        <li><span class="m">measured here with</span><span>CPython 3.12.9, linux/x86_64</span></li>
+        <li><span class="m">its own tests, run here</span><span>162 passed, 10 skipped, on both</span></li>
+        <li><span class="m">note</span><span>This edition keeps every capability: the bar, the command line, the notebook, matplotlib, tk and rich bars, asyncio, dask, keras and <code>tqdm.contrib</code>. Of the 32 source files of the package, 26 were written again and 6 thin alias and entry files are as they were.</span></li>
+        <li><span class="m">note</span><span>The run was delivered with one gap: four test functions of the original, which depend on the bar's internal clock, were not verified.</span></li>
+        <li><span class="m">note</span><span>One module differs: <code>tqdm._utils</code>, a deprecated alias, cannot be imported from the original at this commit; from the nano code it can.</span></li>
+        <li><span class="m">note</span><span>A clock that the case moves itself, set the way tqdm's own tests set it, makes every frame reproducible.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/tqdm/tqdm" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>tqdm/tqdm</a> at commit 9cf5a12b. The nano code: <a class="ln" href="https://github.com/nanolize/tqdm-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/tqdm-nano</a>.</p>
+    </div>
+  </section>

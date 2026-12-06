@@ -1,0 +1,19 @@
+{
+  "title": "LongLive, nanolized · nanolize",
+  "description": "nanolize kept the inference of LongLive and rewrote it with 72.3% fewer source tokens. The nano code passes 36 of 36 frozen behavior check groups, is no slower, and generates the same frames as the original, bit for bit, in all three inference modes.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "video",
+      "Video"
+    ],
+    [
+      "checks",
+      "Checks"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

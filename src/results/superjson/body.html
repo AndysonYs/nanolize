@@ -1,0 +1,273 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>superjson</p>
+      <h1 class="h2 grad">A rewritten superjson serializes the same.</h1>
+      <p class="sub">superjson is TypeScript code. <i class="nz">nanolize</i> rewrote the library with 31.4% fewer tokens. The nano code passes all 10 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>superjson</h3><span class="m">Serializes values that JSON cannot hold</span></div>
+          <p class="std"><span class="m">accepted on</span>Serializes to the same JSON and reads it back</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−31.4<small>%</small></b><span class="m">tokens of source code</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>12,064 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:68.56%"><i></i></span><b>8,271 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">13 files into 9</b></li>
+            <li><span>Written in</span><b class="t">TypeScript</b></li>
+            <li><span>Behavior checks pass</span><b>10 / 10</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/superjson-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:12;--ol:10">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">Dates, Sets, BigInt</button><button type="button" aria-pressed="false">Round trip</button><button type="button" aria-pressed="false">NaN, URL, Error</button><button type="button" aria-pressed="false">Same object twice</button><button type="button" aria-pressed="false">Your own classes</button><button type="button" aria-pressed="false">Refused input</button></div>
+            <div class="io-in"><span class="k">input<em>serialize() of an object JSON cannot hold: the plain JSON, and the meta that says which values to restore</em></span><pre>import { serialize } from &#x27;superjson&#x27;
+
+          const { json, meta } = serialize({
+            at: new Date(&#x27;2026-01-02T03:04:05.678Z&#x27;),
+            tags: new Set([&#x27;a&#x27;, &#x27;b&#x27;]),
+            rank: new Map([[&#x27;ann&#x27;, 1], [&#x27;bob&#x27;, 2]]),
+            big: 12345678901234567890n,
+            none: undefined,
+          })
+          console.log(json)
+          console.log(JSON.stringify(meta))</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>{
+            at: &#x27;2026-01-02T03:04:05.678Z&#x27;,
+            tags: [ &#x27;a&#x27;, &#x27;b&#x27; ],
+            rank: [ [ &#x27;ann&#x27;, 1 ], [ &#x27;bob&#x27;, 2 ] ],
+            big: &#x27;12345678901234567890&#x27;,
+            none: null
+          }
+          {&quot;values&quot;:{&quot;at&quot;:[&quot;Date&quot;],&quot;tags&quot;:[&quot;set&quot;],&quot;rank&quot;:[&quot;map&quot;],&quot;big&quot;:[&quot;bigint&quot;],&quot;none&quot;:[&quot;undefined&quot;]},&quot;v&quot;:1}</pre></div>
+              <div class="n"><span class="k">nano</span><pre>{
+            at: &#x27;2026-01-02T03:04:05.678Z&#x27;,
+            tags: [ &#x27;a&#x27;, &#x27;b&#x27; ],
+            rank: [ [ &#x27;ann&#x27;, 1 ], [ &#x27;bob&#x27;, 2 ] ],
+            big: &#x27;12345678901234567890&#x27;,
+            none: null
+          }
+          {&quot;values&quot;:{&quot;at&quot;:[&quot;Date&quot;],&quot;tags&quot;:[&quot;set&quot;],&quot;rank&quot;:[&quot;map&quot;],&quot;big&quot;:[&quot;bigint&quot;],&quot;none&quot;:[&quot;undefined&quot;]},&quot;v&quot;:1}</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"Dates, Sets, BigInt","w":"serialize() of an object JSON cannot hold: the plain JSON, and the meta that says which values to restore","i":"import { serialize } from 'superjson'\n\nconst { json, meta } = serialize({\n  at: new Date('2026-01-02T03:04:05.678Z'),\n  tags: new Set(['a', 'b']),\n  rank: new Map([['ann', 1], ['bob', 2]]),\n  big: 12345678901234567890n,\n  none: undefined,\n})\nconsole.log(json)\nconsole.log(JSON.stringify(meta))","o":"{\n  at: '2026-01-02T03:04:05.678Z',\n  tags: [ 'a', 'b' ],\n  rank: [ [ 'ann', 1 ], [ 'bob', 2 ] ],\n  big: '12345678901234567890',\n  none: null\n}\n{\"values\":{\"at\":[\"Date\"],\"tags\":[\"set\"],\"rank\":[\"map\"],\"big\":[\"bigint\"],\"none\":[\"undefined\"]},\"v\":1}"},{"t":"Round trip","w":"deserialize(serialize(x)) gives the Date, Set, Map, BigInt, undefined, RegExp and typed array back; stringify() and parse() do the same through a string","i":"import { serialize, deserialize, stringify, parse } from 'superjson'\n\nconst value = {\n  at: new Date('2026-01-02T03:04:05.678Z'),\n  tags: new Set(['a', 'b']),\n  rank: new Map([['ann', 1n], ['bob', undefined]]),\n  re: /^id-\\d+$/gi,\n  bytes: new Uint8Array([1, 2, 255]),\n}\nconst back = deserialize(serialize(value))\nconsole.log(back)\nconsole.log(back.at instanceof Date, +back.at === +value.at)\nconst text = stringify(new Map([[1, new Date(0)]]))\nconsole.log(text)\nconsole.log(parse(text))","o":"{\n  at: 2026-01-02T03:04:05.678Z,\n  tags: Set(2) { 'a', 'b' },\n  rank: Map(2) { 'ann' => 1n, 'bob' => undefined },\n  re: /^id-\\d+$/gi,\n  bytes: Uint8Array(3) [ 1, 2, 255 ]\n}\ntrue true\n{\"json\":[[1,\"1970-01-01T00:00:00.000Z\"]],\"meta\":{\"values\":[\"map\",{\"0.1\":[\"Date\"]}],\"v\":1}}\nMap(1) { 1 => 1970-01-01T00:00:00.000Z }"},{"t":"NaN, URL, Error","w":"NaN, -Infinity, -0, a URL and an Error with a cause, written to JSON and read back","i":"import { serialize, deserialize } from 'superjson'\n\nconst value = [NaN, -Infinity, -0, new URL('https://example.com/a?b=1'),\n  new RangeError('too big', { cause: 'size 9000' })]\nconst { json, meta } = serialize(value)\nconsole.log(json)\nconsole.log(JSON.stringify(meta))\n\nconst [nan, inf, zero, url, error] = deserialize({ json, meta })\nconsole.log(nan, inf, Object.is(zero, -0), url instanceof URL, url.href)\nconsole.log(error instanceof Error, error.name, error.message, error.cause)","o":"[\n  'NaN',\n  '-Infinity',\n  '-0',\n  'https://example.com/a?b=1',\n  { name: 'RangeError', message: 'too big', cause: 'size 9000' }\n]\n{\"values\":{\"0\":[\"number\"],\"1\":[\"number\"],\"2\":[\"number\"],\"3\":[\"URL\"],\"4\":[\"Error\"]},\"v\":1}\nNaN -Infinity true true https://example.com/a?b=1\ntrue RangeError too big size 9000"},{"t":"Same object twice","w":"An object referenced three times and a cycle: meta records the paths, deserialize() restores the identities; with dedupe the repeats are written as null","i":"import SuperJSON, { serialize, deserialize } from 'superjson'\n\nconst ann = { name: 'Ann' }\nconst team = { lead: ann, members: [ann, { name: 'Bob', buddy: ann }] }\nteam.self = team   // and a cycle\n\nconst { json, meta } = serialize(team)\nconsole.log(JSON.stringify(json))\nconsole.log(JSON.stringify(meta))\nconst back = deserialize({ json, meta })\nconsole.log(back.lead === back.members[0],\n  back.members[1].buddy === back.lead, back.self === back)\n\nconst deduped = new SuperJSON({ dedupe: true }).serialize(team)\nconsole.log(JSON.stringify(deduped.json))","o":"{\"lead\":{\"name\":\"Ann\"},\"members\":[{\"name\":\"Ann\"},{\"name\":\"Bob\",\"buddy\":{\"name\":\"Ann\"}}],\"self\":null}\n{\"referentialEqualities\":[[\"self\"],{\"lead\":[\"members.0\",\"members.1.buddy\"]}],\"v\":1}\ntrue true true\n{\"lead\":{\"name\":\"Ann\"},\"members\":[null,{\"name\":\"Bob\",\"buddy\":null}],\"self\":null}"},{"t":"Your own classes","w":"A class registered with registerClass() and a custom transformer registered with registerCustom()","i":"import SuperJSON from 'superjson'\n\nclass Point { constructor(x, y) { this.x = x; this.y = y } }\nclass Money { constructor(cents) { this.cents = cents } }\nconst sj = new SuperJSON()\nsj.registerClass(Point)\nsj.registerCustom({\n  isApplicable: v => v instanceof Money,\n  serialize: v => `${v.cents / 100} EUR`,\n  deserialize: s => new Money(parseFloat(s) * 100),\n}, 'money')\nconst out = sj.serialize({ at: new Point(3, 4), cost: new Money(1250) })\nconsole.log(out.json)\nconsole.log(JSON.stringify(out.meta))\nconst back = sj.deserialize(out)\nconsole.log(back, back.at instanceof Point, back.cost instanceof Money)","o":"{ at: { x: 3, y: 4 }, cost: '12.5 EUR' }\n{\"values\":{\"at\":[[\"class\",\"Point\"]],\"cost\":[[\"custom\",\"money\"]]},\"v\":1}\n{ at: Point { x: 3, y: 4 }, cost: Money { cents: 1250 } } true true"},{"t":"Refused input","w":"Input the library refuses: keys that could reach a prototype, an unregistered class, an unknown type","i":"import { serialize, deserialize } from 'superjson'\n\nconst refused = f => {\n  try { return f() } catch (e) { return `${e.name}: ${e.message}` }\n}\nconst read = (json, values) => deserialize({ json, meta: { values, v: 1 } })\n\n// keys that could reach an object's prototype\nconst evil = JSON.parse('{\"__proto__\": {\"admin\": 1}}')\nconsole.log(refused(() => serialize(evil)))\nconsole.log(refused(() => read({ a: {} }, { 'a.constructor': ['Date'] })))\n// a class nobody registered, and a type that does not exist\nconsole.log(refused(() => read({ x: 1 }, [['class', 'Point']])))\nconsole.log(refused(() => read(1, ['Nope'])))","o":"Error: Detected property __proto__. This is a prototype pollution risk, please remove it from your object.\nError: constructor is not allowed as a property\nError: Trying to deserialize unknown class 'Point' - check https://github.com/blitz-js/superjson/issues/116#issuecomment-773996564\nError: Unknown transformation: Nope"}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">0.90× to 0.98×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Dates, Sets, BigInt</b><span>serialize() of an object JSON cannot hold: the plain JSON, and the meta that says which values to restore</span></div>
+        <pre class="cs-in">import { serialize } from &#x27;superjson&#x27;
+
+const { json, meta } = serialize({
+  at: new Date(&#x27;2026-01-02T03:04:05.678Z&#x27;),
+  tags: new Set([&#x27;a&#x27;, &#x27;b&#x27;]),
+  rank: new Map([[&#x27;ann&#x27;, 1], [&#x27;bob&#x27;, 2]]),
+  big: 12345678901234567890n,
+  none: undefined,
+})
+console.log(json)
+console.log(JSON.stringify(meta))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{
+  at: &#x27;2026-01-02T03:04:05.678Z&#x27;,
+  tags: [ &#x27;a&#x27;, &#x27;b&#x27; ],
+  rank: [ [ &#x27;ann&#x27;, 1 ], [ &#x27;bob&#x27;, 2 ] ],
+  big: &#x27;12345678901234567890&#x27;,
+  none: null
+}
+{&quot;values&quot;:{&quot;at&quot;:[&quot;Date&quot;],&quot;tags&quot;:[&quot;set&quot;],&quot;rank&quot;:[&quot;map&quot;],&quot;big&quot;:[&quot;bigint&quot;],&quot;none&quot;:[&quot;undefined&quot;]},&quot;v&quot;:1}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Round trip</b><span>deserialize(serialize(x)) gives the Date, Set, Map, BigInt, undefined, RegExp and typed array back; stringify() and parse() do the same through a string</span></div>
+        <pre class="cs-in">import { serialize, deserialize, stringify, parse } from &#x27;superjson&#x27;
+
+const value = {
+  at: new Date(&#x27;2026-01-02T03:04:05.678Z&#x27;),
+  tags: new Set([&#x27;a&#x27;, &#x27;b&#x27;]),
+  rank: new Map([[&#x27;ann&#x27;, 1n], [&#x27;bob&#x27;, undefined]]),
+  re: /^id-\d+$/gi,
+  bytes: new Uint8Array([1, 2, 255]),
+}
+const back = deserialize(serialize(value))
+console.log(back)
+console.log(back.at instanceof Date, +back.at === +value.at)
+const text = stringify(new Map([[1, new Date(0)]]))
+console.log(text)
+console.log(parse(text))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{
+  at: 2026-01-02T03:04:05.678Z,
+  tags: Set(2) { &#x27;a&#x27;, &#x27;b&#x27; },
+  rank: Map(2) { &#x27;ann&#x27; =&gt; 1n, &#x27;bob&#x27; =&gt; undefined },
+  re: /^id-\d+$/gi,
+  bytes: Uint8Array(3) [ 1, 2, 255 ]
+}
+true true
+{&quot;json&quot;:[[1,&quot;1970-01-01T00:00:00.000Z&quot;]],&quot;meta&quot;:{&quot;values&quot;:[&quot;map&quot;,{&quot;0.1&quot;:[&quot;Date&quot;]}],&quot;v&quot;:1}}
+Map(1) { 1 =&gt; 1970-01-01T00:00:00.000Z }</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>NaN, URL, Error</b><span>NaN, -Infinity, -0, a URL and an Error with a cause, written to JSON and read back</span></div>
+        <pre class="cs-in">import { serialize, deserialize } from &#x27;superjson&#x27;
+
+const value = [NaN, -Infinity, -0, new URL(&#x27;https://example.com/a?b=1&#x27;),
+  new RangeError(&#x27;too big&#x27;, { cause: &#x27;size 9000&#x27; })]
+const { json, meta } = serialize(value)
+console.log(json)
+console.log(JSON.stringify(meta))
+
+const [nan, inf, zero, url, error] = deserialize({ json, meta })
+console.log(nan, inf, Object.is(zero, -0), url instanceof URL, url.href)
+console.log(error instanceof Error, error.name, error.message, error.cause)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>[
+  &#x27;NaN&#x27;,
+  &#x27;-Infinity&#x27;,
+  &#x27;-0&#x27;,
+  &#x27;https://example.com/a?b=1&#x27;,
+  { name: &#x27;RangeError&#x27;, message: &#x27;too big&#x27;, cause: &#x27;size 9000&#x27; }
+]
+{&quot;values&quot;:{&quot;0&quot;:[&quot;number&quot;],&quot;1&quot;:[&quot;number&quot;],&quot;2&quot;:[&quot;number&quot;],&quot;3&quot;:[&quot;URL&quot;],&quot;4&quot;:[&quot;Error&quot;]},&quot;v&quot;:1}
+NaN -Infinity true true https://example.com/a?b=1
+true RangeError too big size 9000</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Same object twice</b><span>An object referenced three times and a cycle: meta records the paths, deserialize() restores the identities; with dedupe the repeats are written as null</span></div>
+        <pre class="cs-in">import SuperJSON, { serialize, deserialize } from &#x27;superjson&#x27;
+
+const ann = { name: &#x27;Ann&#x27; }
+const team = { lead: ann, members: [ann, { name: &#x27;Bob&#x27;, buddy: ann }] }
+team.self = team   // and a cycle
+
+const { json, meta } = serialize(team)
+console.log(JSON.stringify(json))
+console.log(JSON.stringify(meta))
+const back = deserialize({ json, meta })
+console.log(back.lead === back.members[0],
+  back.members[1].buddy === back.lead, back.self === back)
+
+const deduped = new SuperJSON({ dedupe: true }).serialize(team)
+console.log(JSON.stringify(deduped.json))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{&quot;lead&quot;:{&quot;name&quot;:&quot;Ann&quot;},&quot;members&quot;:[{&quot;name&quot;:&quot;Ann&quot;},{&quot;name&quot;:&quot;Bob&quot;,&quot;buddy&quot;:{&quot;name&quot;:&quot;Ann&quot;}}],&quot;self&quot;:null}
+{&quot;referentialEqualities&quot;:[[&quot;self&quot;],{&quot;lead&quot;:[&quot;members.0&quot;,&quot;members.1.buddy&quot;]}],&quot;v&quot;:1}
+true true true
+{&quot;lead&quot;:{&quot;name&quot;:&quot;Ann&quot;},&quot;members&quot;:[null,{&quot;name&quot;:&quot;Bob&quot;,&quot;buddy&quot;:null}],&quot;self&quot;:null}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Your own classes</b><span>A class registered with registerClass() and a custom transformer registered with registerCustom()</span></div>
+        <pre class="cs-in">import SuperJSON from &#x27;superjson&#x27;
+
+class Point { constructor(x, y) { this.x = x; this.y = y } }
+class Money { constructor(cents) { this.cents = cents } }
+const sj = new SuperJSON()
+sj.registerClass(Point)
+sj.registerCustom({
+  isApplicable: v =&gt; v instanceof Money,
+  serialize: v =&gt; `${v.cents / 100} EUR`,
+  deserialize: s =&gt; new Money(parseFloat(s) * 100),
+}, &#x27;money&#x27;)
+const out = sj.serialize({ at: new Point(3, 4), cost: new Money(1250) })
+console.log(out.json)
+console.log(JSON.stringify(out.meta))
+const back = sj.deserialize(out)
+console.log(back, back.at instanceof Point, back.cost instanceof Money)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>{ at: { x: 3, y: 4 }, cost: &#x27;12.5 EUR&#x27; }
+{&quot;values&quot;:{&quot;at&quot;:[[&quot;class&quot;,&quot;Point&quot;]],&quot;cost&quot;:[[&quot;custom&quot;,&quot;money&quot;]]},&quot;v&quot;:1}
+{ at: Point { x: 3, y: 4 }, cost: Money { cents: 1250 } } true true</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Refused input</b><span>Input the library refuses: keys that could reach a prototype, an unregistered class, an unknown type</span></div>
+        <pre class="cs-in">import { serialize, deserialize } from &#x27;superjson&#x27;
+
+const refused = f =&gt; {
+  try { return f() } catch (e) { return `${e.name}: ${e.message}` }
+}
+const read = (json, values) =&gt; deserialize({ json, meta: { values, v: 1 } })
+
+// keys that could reach an object&#x27;s prototype
+const evil = JSON.parse(&#x27;{&quot;__proto__&quot;: {&quot;admin&quot;: 1}}&#x27;)
+console.log(refused(() =&gt; serialize(evil)))
+console.log(refused(() =&gt; read({ a: {} }, { &#x27;a.constructor&#x27;: [&#x27;Date&#x27;] })))
+// a class nobody registered, and a type that does not exist
+console.log(refused(() =&gt; read({ x: 1 }, [[&#x27;class&#x27;, &#x27;Point&#x27;]])))
+console.log(refused(() =&gt; read(1, [&#x27;Nope&#x27;])))</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>Error: Detected property __proto__. This is a prototype pollution risk, please remove it from your object.
+Error: constructor is not allowed as a property
+Error: Trying to deserialize unknown class &#x27;Point&#x27; - check https://github.com/blitz-js/superjson/issues/116#issuecomment-773996564
+Error: Unknown transformation: Nope</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Speed, measured on both.</h2>
+        <p class="lede">3 benchmarks of what superjson is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Round trip of a small object (RegExp, Set)</th><td data-l="unit">ops/s</td><td data-l="original">343,964</td><td data-l="nano">336,364</td><td data-l="nano against the original">0.98× the speed</td></tr>
+            <tr><th scope="row">Round trip of a Map of four users (Date, Set)</th><td data-l="unit">ops/s</td><td data-l="original">63,487</td><td data-l="nano">57,108</td><td data-l="nano against the original">0.90× the speed</td></tr>
+            <tr><th scope="row">Round trip of 100 nested objects with 8,200 dates</th><td data-l="unit">ops/s</td><td data-l="original">55.1</td><td data-l="nano">53.7</td><td data-l="nano against the original">0.98× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Both trees are bundled by the same esbuild command and run by the same Node on one compute node. The three inputs and the timed call, deserialize(serialize(x)), are those of the repository&#x27;s own benchmark.js. A run is one process: 0.5 s of warm-up, then calls for 1.5 s. Runs alternate between original and nano; the median of 9. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the library, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the library</span></th><td data-l="files"><span class="v"><b>9</b><i>13</i></span></td><td data-l="tokens"><span class="v"><b>7,958</b><i>11,547</i></span></td><td data-l="lines"><span class="v"><b>1,086</b><i>1,813</i></span></td></tr>
+            <tr><th scope="row">The benchmark script<span>written again</span></th><td data-l="files">1</td><td data-l="tokens"><span class="v"><b>313</b><i>517</i></span></td><td></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Counted in the figure above</th><td></td><td data-l="tokens"><span class="v"><b>8,271</b><i>12,064</i></span></td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="after">Source files only, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>TypeScript</span></li>
+        <li><span class="m">the repository</span><span>12,064 to 8,271 tokens <em>(−31.4%)</em></span></li>
+        <li><span class="m">written again</span><span>11,547 to 7,958 tokens <em>(−31.1%)</em></span></li>
+        <li><span class="m">frozen first</span><span>10 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>9 of 9 kept, every one of them checked</span></li>
+        <li><span class="m">installation</span><span>5 of 5 checks: the build, the package's exports, the import</span></li>
+        <li><span class="m">cost of the run</span><span>$67.66</span></li>
+        <li><span class="m">measured here with</span><span>node 22.22.3, esbuild 0.28.2 (src/index.ts of each tree bundled into one ES module), linux/x64</span></li>
+        <li><span class="m">its own tests, run here</span><span>99 passed, 1 skipped, 1 todo, on both</span></li>
+        <li><span class="m">note</span><span>The run had no performance criteria. Measured afterwards, the round trip of a Map of four users is 10% slower in the nano code and that of a small object 2% slower; the third benchmark is inside the spread of the runs.</span></li>
+        <li><span class="m">note</span><span>A file of data that the benchmark reads, 370,614 tokens of JSON, is the same in both and is not counted.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/flightcontrolhq/superjson" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>flightcontrolhq/superjson</a> at commit 84d65e85. The nano code: <a class="ln" href="https://github.com/nanolize/superjson-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/superjson-nano</a>.</p>
+    </div>
+  </section>

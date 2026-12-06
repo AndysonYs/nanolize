@@ -1,0 +1,19 @@
+{
+  "title": "lz4, nanolized · nanolize",
+  "description": "nanolize rewrote the library of lz4 (C): 60.7% fewer source tokens in the repository, files kept unchanged not counted. The nano code passes 31 of 31 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "llama.cpp, nanolized · nanolize",
+  "description": "On a selected scope of llama.cpp (C++), x86 CPU and CUDA, nanolize rewrote the library's own source: 94.8% fewer source tokens in the repository, files kept unchanged not counted. The nano code passes 104 of 104 frozen behavior checks and answers the same inputs the same way.",
+  "theme": "#050607",
+  "nav": [
+    [
+      "answers",
+      "Answers"
+    ],
+    [
+      "speed",
+      "Speed"
+    ],
+    [
+      "code",
+      "Code"
+    ]
+  ]
+}

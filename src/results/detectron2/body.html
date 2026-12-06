@@ -1,0 +1,206 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>detectron2</p>
+      <h1 class="h2 grad">A rewritten detectron2 finds the same objects.</h1>
+      <p class="sub"><i class="nz">nanolize</i> rewrote the Python code of detectron2 with 36.0% fewer tokens and kept every capability. The nano code passes all 222 frozen behavior checks and both performance criteria of the run, and 3 pretrained models return from it exactly what they return from the original.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>detectron2</h3><span class="m">Object detection and segmentation platform</span></div>
+          <p class="std"><span class="m">accepted on</span>Finds the same objects in the same photograph</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−36.0<small>%</small></b><span class="m">tokens of source and configuration written again</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>576,472 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:63.96%"><i></i></span><b>368,720 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">450 files into 420</b></li>
+            <li><span>Kept as the original</span><b class="t">224 files</b></li>
+            <li><span>Capabilities kept</span><b class="t">96 of 96</b></li>
+            <li><span>Behavior checks pass</span><b>222 / 222</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/detectron2-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots">
+          <p class="m">The same photograph, the same pretrained model: drag the line</p>
+          <div class="swp" data-swp="img/" data-psnr="{&quot;mask-v1&quot;: [&quot;24 instances&quot;, &quot;24 instances&quot;, &quot;Mask R-CNN&quot;, &quot;Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them.&quot;], &quot;mask-v2&quot;: [&quot;15 instances&quot;, &quot;15 instances&quot;, &quot;Mask R-CNN&quot;, &quot;A team of sled dogs pulls a musher wearing bib number 12 through falling snow, past a row of spectators in winter coats.&quot;], &quot;keypoint-v1&quot;: [&quot;18 people, 17 keypoints each&quot;, &quot;18 people, 17 keypoints each&quot;, &quot;Keypoint R-CNN&quot;, &quot;Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them.&quot;], &quot;keypoint-v2&quot;: [&quot;8 people, 17 keypoints each&quot;, &quot;8 people, 17 keypoints each&quot;, &quot;Keypoint R-CNN&quot;, &quot;A team of sled dogs pulls a musher wearing bib number 12 through falling snow, past a row of spectators in winter coats.&quot;], &quot;panoptic-v1&quot;: [&quot;17 things, 4 kinds of stuff&quot;, &quot;17 things, 4 kinds of stuff&quot;, &quot;Panoptic FPN&quot;, &quot;Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them.&quot;], &quot;panoptic-v2&quot;: [&quot;15 things, 1 kind of stuff&quot;, &quot;15 things, 1 kind of stuff&quot;, &quot;Panoptic FPN&quot;, &quot;A team of sled dogs pulls a musher wearing bib number 12 through falling snow, past a row of spectators in winter coats.&quot;]}" data-alt="{&quot;orig&quot;: &quot;What %m of the original detectron2 finds in the photograph, drawn on it.&quot;, &quot;nano&quot;: &quot;What %m of the nano detectron2 finds in the same photograph: the same, drawn the same.&quot;, &quot;photo&quot;: &quot;%p&quot;}">
+            <div class="swp-view">
+              <img data-k="orig" src="img/mask-v1-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Mask R-CNN of the original detectron2 finds in the photograph, drawn on it.">
+              <img data-k="nano" src="img/mask-v1-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Mask R-CNN of the nano detectron2 finds in the same photograph: the same, drawn the same.">
+              <span class="swp-tag o">original</span><span class="swp-tag n">nano</span>
+              <i class="swp-bar" aria-hidden="true"></i>
+              <input type="range" min="0" max="100" step="0.5" value="50" aria-label="Where the original's detections end and the nano code's begin, from left to right">
+            </div>
+            <div class="swp-side">
+              <figure><img data-k="photo" data-per="v" src="img/v1-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them."><figcaption>the photograph</figcaption></figure>
+              <figure class="dif"><canvas data-diff width="375" height="375" role="img" aria-label="The pixels in which the two drawings differ, in white on black, compared in this page: none, the picture is black."></canvas><i data-same>identical</i><figcaption>differing pixels<b data-d>none</b></figcaption></figure>
+              <div class="seg" role="group" aria-label="Model"><button type="button" data-m="mask" aria-pressed="true" title="Mask R-CNN: instance segmentation">Masks</button><button type="button" data-m="keypoint" aria-pressed="false" title="Keypoint R-CNN: person keypoint detection">Keypoints</button><button type="button" data-m="panoptic" aria-pressed="false" title="Panoptic FPN: panoptic segmentation">Panoptic</button></div>
+              <div class="seg" role="group" aria-label="Photograph"><button type="button" data-v="v1" aria-pressed="true" title="Bike to Work Day">Photo 1</button><button type="button" data-v="v2" aria-pressed="false" title="Sled dog team">Photo 2</button></div>
+              <p class="swp-num"><span>Found in the photograph</span><span>original<b data-p="o">24 instances</b></span><span class="n">nano<b data-p="n">24 instances</b></span></p>
+            </div>
+          </div>
+          <ul class="gate">
+            <li><span>Outputs identical, 3 models on 2 photographs</span><b>6 / 6</b></li>
+            <li><span>Training losses identical, 30 iterations</span><b>180 / 180</b></li>
+            <li><span>Performance criteria of the run pass</span><b>2 / 2</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="detections" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same photograph, the same objects.</h2>
+        <p class="lede">3 pretrained models ran on 2 photographs, with the original and with the nano code. A script compared what they returned.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">model</th><th scope="col">photograph</th><th scope="col">what it found</th><th scope="col">output fields</th><th scope="col">original against nano</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mask R-CNN<span>instance segmentation</span></th><td class="w" data-l="photograph">Photo 1: Bike to Work Day</td><td class="w" data-l="what it found">24 instances: 13 person, 3 backpack, 3 bicycle, 2 handbag, 1 bottle, 1 car, 1 motorcycle</td><td data-l="output fields">4</td><td data-l="original against nano"><span class="v"><b class="ok">identical</b></span></td></tr>
+            <tr><th scope="row">Mask R-CNN<span>instance segmentation</span></th><td class="w" data-l="photograph">Photo 2: Sled dog team</td><td class="w" data-l="what it found">15 instances: 9 dog, 6 person</td><td data-l="output fields">4</td><td data-l="original against nano"><span class="v"><b class="ok">identical</b></span></td></tr>
+            <tr><th scope="row">Keypoint R-CNN<span>person keypoint detection</span></th><td class="w" data-l="photograph">Photo 1: Bike to Work Day</td><td class="w" data-l="what it found">18 people, 17 keypoints each</td><td data-l="output fields">5</td><td data-l="original against nano"><span class="v"><b class="ok">identical</b></span></td></tr>
+            <tr><th scope="row">Keypoint R-CNN<span>person keypoint detection</span></th><td class="w" data-l="photograph">Photo 2: Sled dog team</td><td class="w" data-l="what it found">8 people, 17 keypoints each</td><td data-l="output fields">5</td><td data-l="original against nano"><span class="v"><b class="ok">identical</b></span></td></tr>
+            <tr><th scope="row">Panoptic FPN<span>panoptic segmentation</span></th><td class="w" data-l="photograph">Photo 1: Bike to Work Day</td><td class="w" data-l="what it found">17 things, 4 kinds of stuff: 12 person, 3 bicycle, 1 handbag, 1 motorcycle; stuff: pavement, tree, sky, building</td><td data-l="output fields">7</td><td data-l="original against nano"><span class="v"><b class="ok">identical</b></span></td></tr>
+            <tr><th scope="row">Panoptic FPN<span>panoptic segmentation</span></th><td class="w" data-l="photograph">Photo 2: Sled dog team</td><td class="w" data-l="what it found">15 things, 1 kind of stuff: 8 dog, 7 person; stuff: snow</td><td data-l="output fields">7</td><td data-l="original against nano"><span class="v"><b class="ok">identical</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Every field of the output was compared exactly: boxes, scores, classes, masks, keypoints, the panoptic map and its segments. All 32 fields are identical, to the last bit. Each side drew its result with its own visualizer, and the 6 pairs of drawings are the same pixel for pixel.</p>
+
+      <div class="views">
+        <div class="vset">
+          <p class="m">Mask R-CNN: instance segmentation</p>
+          <div class="trio">
+            <figure><img src="img/v1-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them."><figcaption>the photograph</figcaption></figure>
+            <figure><img src="img/mask-v1-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Mask R-CNN of the original finds in it, drawn on the photograph."><figcaption>original<b>24 instances</b></figcaption></figure>
+            <figure><img src="img/mask-v1-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Mask R-CNN of the nano code finds in it: the same."><figcaption class="n">nano<b>24 instances</b></figcaption></figure>
+          </div>
+          <div class="trio">
+            <figure><img src="img/v2-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="A team of sled dogs pulls a musher wearing bib number 12 through falling snow, past a row of spectators in winter coats."><figcaption>the photograph</figcaption></figure>
+            <figure><img src="img/mask-v2-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Mask R-CNN of the original finds in it, drawn on the photograph."><figcaption>original<b>15 instances</b></figcaption></figure>
+            <figure><img src="img/mask-v2-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Mask R-CNN of the nano code finds in it: the same."><figcaption class="n">nano<b>15 instances</b></figcaption></figure>
+          </div>
+        </div>
+        <div class="vset">
+          <p class="m">Keypoint R-CNN: person keypoint detection</p>
+          <div class="trio">
+            <figure><img src="img/v1-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them."><figcaption>the photograph</figcaption></figure>
+            <figure><img src="img/keypoint-v1-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Keypoint R-CNN of the original finds in it, drawn on the photograph."><figcaption>original<b>18 people, 17 keypoints each</b></figcaption></figure>
+            <figure><img src="img/keypoint-v1-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Keypoint R-CNN of the nano code finds in it: the same."><figcaption class="n">nano<b>18 people, 17 keypoints each</b></figcaption></figure>
+          </div>
+          <div class="trio">
+            <figure><img src="img/v2-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="A team of sled dogs pulls a musher wearing bib number 12 through falling snow, past a row of spectators in winter coats."><figcaption>the photograph</figcaption></figure>
+            <figure><img src="img/keypoint-v2-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Keypoint R-CNN of the original finds in it, drawn on the photograph."><figcaption>original<b>8 people, 17 keypoints each</b></figcaption></figure>
+            <figure><img src="img/keypoint-v2-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Keypoint R-CNN of the nano code finds in it: the same."><figcaption class="n">nano<b>8 people, 17 keypoints each</b></figcaption></figure>
+          </div>
+        </div>
+        <div class="vset">
+          <p class="m">Panoptic FPN: panoptic segmentation</p>
+          <div class="trio">
+            <figure><img src="img/v1-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="Five cyclists in helmets and matching jerseys stand with their bicycles on a paved city plaza, with more people, trees and an office building behind them."><figcaption>the photograph</figcaption></figure>
+            <figure><img src="img/panoptic-v1-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Panoptic FPN of the original finds in it, drawn on the photograph."><figcaption>original<b>17 things, 4 kinds of stuff</b></figcaption></figure>
+            <figure><img src="img/panoptic-v1-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Panoptic FPN of the nano code finds in it: the same."><figcaption class="n">nano<b>17 things, 4 kinds of stuff</b></figcaption></figure>
+          </div>
+          <div class="trio">
+            <figure><img src="img/v2-photo.webp" width="375" height="375" loading="lazy" decoding="async" alt="A team of sled dogs pulls a musher wearing bib number 12 through falling snow, past a row of spectators in winter coats."><figcaption>the photograph</figcaption></figure>
+            <figure><img src="img/panoptic-v2-orig.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Panoptic FPN of the original finds in it, drawn on the photograph."><figcaption>original<b>15 things, 1 kind of stuff</b></figcaption></figure>
+            <figure><img src="img/panoptic-v2-nano.webp" width="375" height="375" loading="lazy" decoding="async" alt="What Panoptic FPN of the nano code finds in it: the same."><figcaption class="n">nano<b>15 things, 1 kind of stuff</b></figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <ul class="kv">
+        <li><span class="m">models</span><span>Pretrained weights of the detectron2 model zoo, the same file for both</span></li>
+        <li><span class="m">photographs</span><span><a class="ln" href="https://commons.wikimedia.org/wiki/File:Bike_to_Work_(17687657622).jpg" target="_blank" rel="noopener">Bike to Work Day</a> by U.S. Environmental Protection Agency (Public domain); <a class="ln" href="https://commons.wikimedia.org/wiki/File:Sled_dog_team_passing_the_crowd_(55172571890).jpg" target="_blank" rel="noopener">Sled dog team</a> by Bureau of Land Management Alaska (Katy Perrault) (Public domain), each cut to a square</span></li>
+        <li><span class="m">what runs</span><span>Each implementation's own predictor, model and post-processing, on CPU</span></li>
+        <li><span class="m">compared</span><span>By a script, field by field, exactly</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="training" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same loss at every step.</h2>
+        <p class="lede">Both train the same model on the same data from the same seed, each with its own code.</p>
+      </div>
+      <div class="lcs one">
+        <figure class="lc">
+          <svg viewBox="0 0 420 232" role="img" aria-label="The total training loss at each of 30 iterations, for the original and for the nano code: the two curves are one."><line class="grid" x1="46" x2="410" y1="147.5" y2="147.5"/><text x="38" y="151.0" text-anchor="end">1.5</text><line class="grid" x1="46" x2="410" y1="80.7" y2="80.7"/><text x="38" y="84.2" text-anchor="end">2.0</text><line class="grid" x1="46" x2="410" y1="14.0" y2="14.0"/><text x="38" y="17.5" text-anchor="end">2.5</text><text x="46.0" y="225" text-anchor="start">iteration 1</text><text x="234.3" y="225" text-anchor="middle">16</text><text x="410.0" y="225" text-anchor="end">30</text><polyline class="o" points="46.0,68.6 58.6,10.0 71.1,26.6 83.7,86.4 96.2,112.8 108.8,142.2 121.3,57.2 133.9,83.0 146.4,22.7 159.0,140.9 171.5,98.2 184.1,84.8 196.6,161.5 209.2,127.0 221.7,134.2 234.3,89.7 246.8,118.1 259.4,124.4 271.9,139.9 284.5,185.3 297.0,87.5 309.6,163.3 322.1,144.7 334.7,159.3 347.2,101.8 359.8,191.1 372.3,194.8 384.9,166.9 397.4,206.0 410.0,199.4"/><polyline class="n" points="46.0,68.6 58.6,10.0 71.1,26.6 83.7,86.4 96.2,112.8 108.8,142.2 121.3,57.2 133.9,83.0 146.4,22.7 159.0,140.9 171.5,98.2 184.1,84.8 196.6,161.5 209.2,127.0 221.7,134.2 234.3,89.7 246.8,118.1 259.4,124.4 271.9,139.9 284.5,185.3 297.0,87.5 309.6,163.3 322.1,144.7 334.7,159.3 347.2,101.8 359.8,191.1 372.3,194.8 384.9,166.9 397.4,206.0 410.0,199.4"/><circle cx="46.0" cy="68.6" r="2"/><circle cx="58.6" cy="10.0" r="2"/><circle cx="71.1" cy="26.6" r="2"/><circle cx="83.7" cy="86.4" r="2"/><circle cx="96.2" cy="112.8" r="2"/><circle cx="108.8" cy="142.2" r="2"/><circle cx="121.3" cy="57.2" r="2"/><circle cx="133.9" cy="83.0" r="2"/><circle cx="146.4" cy="22.7" r="2"/><circle cx="159.0" cy="140.9" r="2"/><circle cx="171.5" cy="98.2" r="2"/><circle cx="184.1" cy="84.8" r="2"/><circle cx="196.6" cy="161.5" r="2"/><circle cx="209.2" cy="127.0" r="2"/><circle cx="221.7" cy="134.2" r="2"/><circle cx="234.3" cy="89.7" r="2"/><circle cx="246.8" cy="118.1" r="2"/><circle cx="259.4" cy="124.4" r="2"/><circle cx="271.9" cy="139.9" r="2"/><circle cx="284.5" cy="185.3" r="2"/><circle cx="297.0" cy="87.5" r="2"/><circle cx="309.6" cy="163.3" r="2"/><circle cx="322.1" cy="144.7" r="2"/><circle cx="334.7" cy="159.3" r="2"/><circle cx="347.2" cy="101.8" r="2"/><circle cx="359.8" cy="191.1" r="2"/><circle cx="372.3" cy="194.8" r="2"/><circle cx="384.9" cy="166.9" r="2"/><circle cx="397.4" cy="206.0" r="2"/><circle cx="410.0" cy="199.4" r="2"/></svg>
+          <figcaption class="m"><b>total loss</b><span>30 of 30 values identical</span></figcaption>
+        </figure>
+      </div>
+      <p class="after">The broad grey line is the original, the thin green one the nano code.</p>
+
+      <ul class="kv">
+        <li><span class="m">trained</span><span>Mask R-CNN R50-FPN, started from the model zoo&#x27;s COCO weights, fine-tuned with each tree&#x27;s DefaultTrainer on the 61 photographs of the balloon dataset: 30 iterations of 2 images on the CPU, seed 20261202, one data worker.</span></li>
+        <li><span class="m">recorded</span><span>6 losses at each of 30 iterations: <code>total_loss</code>, <code>loss_cls</code>, <code>loss_box_reg</code>, <code>loss_mask</code>, <code>loss_rpn_cls</code>, <code>loss_rpn_loc</code></span></li>
+        <li><span class="m">compared</span><span>All 180 values identical at full precision</span></li>
+        <li><span class="m">what runs</span><span>Each implementation's own trainer, data loader, model, losses and optimizer</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Speed, measured on both.</h2>
+        <p class="lede">6 benchmarks of what detectron2 is for, run on both in alternation, on CPU.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mask R-CNN R50-FPN: one 800 x 800 photograph</th><td data-l="unit">s per image</td><td data-l="original">0.691</td><td data-l="nano">0.691</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">Keypoint R-CNN R50-FPN: one 800 x 800 photograph</th><td data-l="unit">s per image</td><td data-l="original">0.79</td><td data-l="nano">0.79</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">Panoptic FPN R50: one 800 x 800 photograph</th><td data-l="unit">s per image</td><td data-l="original">0.848</td><td data-l="nano">0.844</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">Build Mask R-CNN R50-FPN from its config</th><td data-l="unit">ms</td><td data-l="original">362</td><td data-l="nano">361</td><td data-l="nano against the original">1.00× the speed</td></tr>
+            <tr><th scope="row">Training data loader with two workers: 12 batches of 4 small images</th><td data-l="unit">ms</td><td data-l="original">92.0</td><td data-l="nano">99.8</td><td data-l="nano against the original">0.92× the speed</td></tr>
+            <tr><th scope="row">Data pipeline in one process: 200 raw samples, 60 mapped, 15 batches of 4</th><td data-l="unit">ms</td><td data-l="original">118</td><td data-l="nano">114</td><td data-l="nano against the original">1.04× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Both trees in the run&#x27;s environment with detectron2&#x27;s C++ extension built from each tree&#x27;s own, identical sources by the same commands (gcc 11.4); runs alternate (original, nano, ...) on one compute node (Intel Xeon Gold 6442Y), 7 runs of each, a run is one process; the median, least and most are given. Inference: CPU, 8 threads, one call to warm up, then the median of 6 calls. Build: the least of 3. The two data loader benchmarks are the functions the nanolize run&#x27;s own two performance criteria timed, with one thread, the median of 5 calls. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the code that was written again, before and after, counted in tokens of source and configuration.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the code of the library, its projects, its tools and its scripts</span></th><td data-l="files"><span class="v"><b>420</b><i>450</i></span></td><td data-l="tokens"><span class="v"><b>368,720</b><i>576,472</i></span></td><td data-l="lines"><span class="v"><b>49,875</b><i>71,975</i></span></td></tr>
+            <tr><th scope="row">Kept as the original<span>the same bytes in both</span></th><td data-l="files">224</td><td data-l="tokens">285,191</td><td data-l="lines"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Source and configuration files as the run counts them, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>Python, with operators in C++ and CUDA</span></li>
+        <li><span class="m">written again</span><span>576,472 to 368,720 tokens <em>(−36.0%)</em></span></li>
+        <li><span class="m">capabilities</span><span>All 96 of the repository are kept; none was dropped</span></li>
+        <li><span class="m">frozen first</span><span>222 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">performance</span><span>2 of 2 criteria of the run pass, both on loading data</span></li>
+        <li><span class="m">installation</span><span>3 of 3 checks: the package builds, installs and imports</span></li>
+        <li><span class="m">tests the run designed</span><span>180 files, beside the code</span></li>
+        <li><span class="m">cost of the run</span><span>$468.85</span></li>
+        <li><span class="m">measured here with</span><span>CPython 3.10.12, torch 2.3.1+cpu, torchvision 0.18.1+cpu, linux/x86_64</span></li>
+        <li><span class="m">its own tests, run here</span><span>307 passed, 1 failed, 29 skipped on the original; 303 passed, 1 failed, 29 skipped, 1 file cannot be imported on the nano code</span></li>
+        <li><span class="m">note</span><span>Kept as the original's bytes: 181 configuration files in YAML, the operators in C++ and CUDA, three tables of LVIS categories, and four parts the run could not test where it checked (the Caffe2 exporter, the MMDetection wrapper, one operator of TensorMask and the Lightning training script).</span></li>
+        <li><span class="m">note</span><span>The run checked on CPU: tests that need a GPU were not part of its acceptance. It was delivered with one gap: 42 test functions of the original were not verified.</span></li>
+        <li><span class="m">note</span><span>One of the repository's test files imports a private helper that the rewritten module no longer has, so its 4 tests cannot run on the nano code. The one test that fails is the same on both.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/facebookresearch/detectron2" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>facebookresearch/detectron2</a> at commit 247691a1. The nano code: <a class="ln" href="https://github.com/nanolize/detectron2-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/detectron2-nano</a>.</p>
+    </div>
+  </section>

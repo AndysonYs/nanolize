@@ -1,0 +1,267 @@
+  <section class="rhead">
+    <div class="wrap">
+      <p class="chip"><i></i><a href="../../#repos">Demos</a><span>/</span>httparse</p>
+      <h1 class="h2 grad">A rewritten httparse parses requests the same.</h1>
+      <p class="sub">httparse is Rust code. <i class="nz">nanolize</i> rewrote the parser with 45.7% fewer tokens. The nano code passes all 22 frozen behavior checks, and answers 6 of 6 inputs tried here exactly as the original does.</p>
+      <article class="case" data-reveal>
+        <header>
+          <div><h3>httparse</h3><span class="m">HTTP/1.x parser for Rust</span></div>
+          <p class="std"><span class="m">accepted on</span>Parses the same bytes into the same parts</p>
+        </header>
+        <div class="figs">
+          <p class="big"><b class="num">−45.7<small>%</small></b><span class="m">tokens of source code, excluding files kept unchanged</span></p>
+          <div class="sz">
+            <div class="o"><span class="k">original</span><span class="track" style="--w:100%"><i></i></span><b>17,265 tokens</b></div>
+            <div class="nano"><span class="k">nano</span><span class="track" style="--w:54.34%"><i></i></span><b>9,381 tokens</b></div>
+          </div>
+          <ul class="gate">
+            <li><span>Written again</span><b class="t">6 files into 5</b></li>
+            <li><span>Kept as the original</span><b class="t">3 files</b></li>
+            <li><span>Tests the run designed</span><b class="t">18 files</b></li>
+            <li><span>Written in</span><b class="t">Rust</b></li>
+            <li><span>Behavior checks pass</span><b>22 / 22</b></li>
+          </ul>
+          <a class="btn gh sm" href="https://github.com/nanolize/httparse-nano" target="_blank" rel="noopener">Nano code<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="rule"></div>
+        <div class="shots viz">
+          <div class="io" data-io style="--il:12;--ol:12">
+            <p class="m">The same input, given to the original and to the nano code</p>
+            <div class="io-pick" role="group" aria-label="An input"><button type="button" aria-pressed="true">GET request</button><button type="button" aria-pressed="false">POST in two reads</button><button type="button" aria-pressed="false">Response</button><button type="button" aria-pressed="false">Refused messages</button><button type="button" aria-pressed="false">Chunk sizes</button><button type="button" aria-pressed="false">ParserConfig switches</button></div>
+            <div class="io-in"><span class="k">input<em>A browser&#x27;s GET request with seven headers: Request::parse</em></span><pre>GET /search?q=http+parser&amp;page=2 HTTP/1.1\r\n
+          Host: www.example.com\r\n
+          User-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0\r\n
+          Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8\r\n
+          Accept-Language: en-US,en;q=0.5\r\n
+          Accept-Encoding: gzip, deflate, br\r\n
+          Cookie: session=8f3a2c; theme=dark\r\n
+          Connection: keep-alive\r\n
+          \r\n</pre></div>
+            <div class="ab">
+              <div><span class="k">original</span><pre>Complete: 313 of 313 bytes consumed
+          method   GET
+          path     /search?q=http+parser&amp;page=2
+          version  HTTP/1.1
+          headers  7
+            Host: www.example.com
+            User-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0
+            Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8
+            Accept-Language: en-US,en;q=0.5
+            Accept-Encoding: gzip, deflate, br
+            Cookie: session=8f3a2c; theme=dark
+            Connection: keep-alive</pre></div>
+              <div class="n"><span class="k">nano</span><pre>Complete: 313 of 313 bytes consumed
+          method   GET
+          path     /search?q=http+parser&amp;page=2
+          version  HTTP/1.1
+          headers  7
+            Host: www.example.com
+            User-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0
+            Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8
+            Accept-Language: en-US,en;q=0.5
+            Accept-Encoding: gzip, deflate, br
+            Cookie: session=8f3a2c; theme=dark
+            Connection: keep-alive</pre></div>
+            </div>
+            <p class="eq m ok"><i></i><span>identical, byte for byte</span></p>
+            <script type="application/json">[{"t":"GET request","w":"A browser's GET request with seven headers: Request::parse","i":"GET /search?q=http+parser&page=2 HTTP/1.1\\r\\n\nHost: www.example.com\\r\\n\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0\\r\\n\nAccept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8\\r\\n\nAccept-Language: en-US,en;q=0.5\\r\\n\nAccept-Encoding: gzip, deflate, br\\r\\n\nCookie: session=8f3a2c; theme=dark\\r\\n\nConnection: keep-alive\\r\\n\n\\r\\n","o":"Complete: 313 of 313 bytes consumed\nmethod   GET\npath     /search?q=http+parser&page=2\nversion  HTTP/1.1\nheaders  7\n  Host: www.example.com\n  User-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0\n  Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8\n  Accept-Language: en-US,en;q=0.5\n  Accept-Encoding: gzip, deflate, br\n  Cookie: session=8f3a2c; theme=dark\n  Connection: keep-alive"},{"t":"POST in two reads","w":"The first read stops inside a header; the second brings the rest and the body","i":"read 1:\nPOST /api/items HTTP/1.1\\r\\n\nHost: api.example.com\\r\\n\nContent-Type: applica\nread 2:\ntion/json\\r\\n\nContent-Length: 25\\r\\n\n\\r\\n\n{\"name\":\"widget\",\"qty\":3}","o":"after read 1 (70 bytes): Partial\nafter read 2 (128 bytes): Complete, 103 bytes consumed\nmethod   POST\npath     /api/items\nversion  HTTP/1.1\nheaders  3\n  Host: api.example.com\n  Content-Type: application/json\n  Content-Length: 25\nbody     the 25 bytes after the headers: {\"name\":\"widget\",\"qty\":3}"},{"t":"Response","w":"A 404 response: status code, reason and headers, Response::parse","i":"HTTP/1.1 404 Not Found\\r\\n\nDate: Mon, 30 Nov 2026 08:00:00 GMT\\r\\n\nContent-Type: text/html; charset=utf-8\\r\\n\nContent-Length: 153\\r\\n\nSet-Cookie: sid=abc123; Path=/; HttpOnly\\r\\n\n\\r\\n","o":"Complete: 166 of 166 bytes consumed\nversion  HTTP/1.1\ncode     404\nreason   Not Found\nheaders  4\n  Date: Mon, 30 Nov 2026 08:00:00 GMT\n  Content-Type: text/html; charset=utf-8\n  Content-Length: 153\n  Set-Cookie: sid=abc123; Path=/; HttpOnly"},{"t":"Refused messages","w":"Seven messages that are not valid HTTP/1.x, and the error each one gets","i":"1  request   GE@T / HTTP/1.1\\r\\n\\r\\n\n2  request   GET / HTTP/2.0\\r\\n\\r\\n\n3  request   GET / HTTP/1.1\\rHost: a\\r\\n\\r\\n\n4  request   GET / HTTP/1.1\\r\\nHost example.com\\r\\n\\r\\n\n5  request   GET / HTTP/1.1\\r\\nHost: a\\x00b\\r\\n\\r\\n\n6  request   GET / HTTP/1.1\\r\\nA: 1\\r\\nB: 2\\r\\n\\r\\n   (room for 1 header)\n7  response  HTTP/1.1 2000 OK\\r\\n\\r\\n","o":"1  Err(Token): invalid token\n2  Err(Version): invalid HTTP version\n3  Err(NewLine): invalid new line\n4  Err(HeaderName): invalid header name\n5  Err(HeaderValue): invalid header value\n6  Err(TooManyHeaders): too many headers\n7  Err(Status): invalid response status"},{"t":"Chunk sizes","w":"The size line of a chunked body: hexadecimal digits, an optional extension, CRLF","i":"httparse::parse_chunk_size(b\"1a\\r\\n\")\nhttparse::parse_chunk_size(b\"FFFF;name=value\\r\\n\")\nhttparse::parse_chunk_size(b\"0\\r\\n\")\nhttparse::parse_chunk_size(b\"4d2\")\nhttparse::parse_chunk_size(b\"4d2 \\t\\r\\n\")\nhttparse::parse_chunk_size(b\"4d2\\n\")\nhttparse::parse_chunk_size(b\"xyz\\r\\n\")\nhttparse::parse_chunk_size(b\"fffffffffffffffff\\r\\n\")","o":"1a\\r\\n                 Complete: 4 bytes consumed, chunk size 26\nFFFF;name=value\\r\\n    Complete: 17 bytes consumed, chunk size 65535\n0\\r\\n                  Complete: 3 bytes consumed, chunk size 0\n4d2                    Partial\n4d2 \\t\\r\\n             Complete: 7 bytes consumed, chunk size 1234\n4d2\\n                  Err(InvalidChunkSize): invalid chunk size\nxyz\\r\\n                Err(InvalidChunkSize): invalid chunk size\nfffffffffffffffff\\r\\n  Err(InvalidChunkSize): invalid chunk size"},{"t":"ParserConfig switches","w":"Four messages the default parser refuses, each parsed again with one switch on","i":"response  HTTP/1.1 200 OK\\r\\nContent-Length : 5\\r\\n\\r\\n\n 1  ParserConfig::default()\n 2  .allow_spaces_after_header_name_in_responses(true)\nrequest   GET    /index.html    HTTP/1.1\\r\\nHost: a\\r\\n\\r\\n\n 3  ParserConfig::default()\n 4  .allow_multiple_spaces_in_request_line_delimiters(true)\nresponse  HTTP/1.1 200 OK\\r\\nX-Note: first\\r\\n second\\r\\n\\r\\n\n 5  ParserConfig::default()\n 6  .allow_obsolete_multiline_headers_in_responses(true)\nrequest   GET / HTTP/1.1\\r\\nBad Header: x\\r\\nHost: a\\r\\n\\r\\n\n 7  ParserConfig::default()\n 8  .ignore_invalid_headers_in_requests(true)","o":"1  Err(HeaderName): invalid header name\n2  Complete: 39 bytes; HTTP/1.1 200 OK; headers: Content-Length: 5\n3  Err(Token): invalid token\n4  Complete: 43 bytes; GET /index.html HTTP/1.1; headers: Host: a\n5  Err(HeaderName): invalid header name\n6  Complete: 43 bytes; HTTP/1.1 200 OK; headers: X-Note: first\\r\\n second\n7  Err(HeaderName): invalid header name\n8  Complete: 42 bytes; GET / HTTP/1.1; headers: Host: a"}]</script>
+          </div>
+          <ul class="gate">
+            <li><span>Inputs that both answer the same</span><b>6 / 6</b></li>
+            <li><span>Speed measured here, against the original</span><b class="t">0.50× to 0.97×</b></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rsec" id="answers" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">The same input, the same answer.</h2>
+        <p class="lede">6 inputs were given to the original and to the nano code, each built from its own tree in the same way. A script compared what they answered.</p>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>GET request</b><span>A browser&#x27;s GET request with seven headers: Request::parse</span></div>
+        <pre class="cs-in">GET /search?q=http+parser&amp;page=2 HTTP/1.1\r\n
+Host: www.example.com\r\n
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0\r\n
+Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8\r\n
+Accept-Language: en-US,en;q=0.5\r\n
+Accept-Encoding: gzip, deflate, br\r\n
+Cookie: session=8f3a2c; theme=dark\r\n
+Connection: keep-alive\r\n
+\r\n</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>Complete: 313 of 313 bytes consumed
+method   GET
+path     /search?q=http+parser&amp;page=2
+version  HTTP/1.1
+headers  7
+  Host: www.example.com
+  User-Agent: Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0
+  Accept: text/html,application/xhtml+xml;q=0.9,*/*;q=0.8
+  Accept-Language: en-US,en;q=0.5
+  Accept-Encoding: gzip, deflate, br
+  Cookie: session=8f3a2c; theme=dark
+  Connection: keep-alive</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>POST in two reads</b><span>The first read stops inside a header; the second brings the rest and the body</span></div>
+        <pre class="cs-in">read 1:
+POST /api/items HTTP/1.1\r\n
+Host: api.example.com\r\n
+Content-Type: applica
+read 2:
+tion/json\r\n
+Content-Length: 25\r\n
+\r\n
+{&quot;name&quot;:&quot;widget&quot;,&quot;qty&quot;:3}</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>after read 1 (70 bytes): Partial
+after read 2 (128 bytes): Complete, 103 bytes consumed
+method   POST
+path     /api/items
+version  HTTP/1.1
+headers  3
+  Host: api.example.com
+  Content-Type: application/json
+  Content-Length: 25
+body     the 25 bytes after the headers: {&quot;name&quot;:&quot;widget&quot;,&quot;qty&quot;:3}</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Response</b><span>A 404 response: status code, reason and headers, Response::parse</span></div>
+        <pre class="cs-in">HTTP/1.1 404 Not Found\r\n
+Date: Mon, 30 Nov 2026 08:00:00 GMT\r\n
+Content-Type: text/html; charset=utf-8\r\n
+Content-Length: 153\r\n
+Set-Cookie: sid=abc123; Path=/; HttpOnly\r\n
+\r\n</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>Complete: 166 of 166 bytes consumed
+version  HTTP/1.1
+code     404
+reason   Not Found
+headers  4
+  Date: Mon, 30 Nov 2026 08:00:00 GMT
+  Content-Type: text/html; charset=utf-8
+  Content-Length: 153
+  Set-Cookie: sid=abc123; Path=/; HttpOnly</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Refused messages</b><span>Seven messages that are not valid HTTP/1.x, and the error each one gets</span></div>
+        <pre class="cs-in">1  request   GE@T / HTTP/1.1\r\n\r\n
+2  request   GET / HTTP/2.0\r\n\r\n
+3  request   GET / HTTP/1.1\rHost: a\r\n\r\n
+4  request   GET / HTTP/1.1\r\nHost example.com\r\n\r\n
+5  request   GET / HTTP/1.1\r\nHost: a\x00b\r\n\r\n
+6  request   GET / HTTP/1.1\r\nA: 1\r\nB: 2\r\n\r\n   (room for 1 header)
+7  response  HTTP/1.1 2000 OK\r\n\r\n</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>1  Err(Token): invalid token
+2  Err(Version): invalid HTTP version
+3  Err(NewLine): invalid new line
+4  Err(HeaderName): invalid header name
+5  Err(HeaderValue): invalid header value
+6  Err(TooManyHeaders): too many headers
+7  Err(Status): invalid response status</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>Chunk sizes</b><span>The size line of a chunked body: hexadecimal digits, an optional extension, CRLF</span></div>
+        <pre class="cs-in">httparse::parse_chunk_size(b&quot;1a\r\n&quot;)
+httparse::parse_chunk_size(b&quot;FFFF;name=value\r\n&quot;)
+httparse::parse_chunk_size(b&quot;0\r\n&quot;)
+httparse::parse_chunk_size(b&quot;4d2&quot;)
+httparse::parse_chunk_size(b&quot;4d2 \t\r\n&quot;)
+httparse::parse_chunk_size(b&quot;4d2\n&quot;)
+httparse::parse_chunk_size(b&quot;xyz\r\n&quot;)
+httparse::parse_chunk_size(b&quot;fffffffffffffffff\r\n&quot;)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>1a\r\n                 Complete: 4 bytes consumed, chunk size 26
+FFFF;name=value\r\n    Complete: 17 bytes consumed, chunk size 65535
+0\r\n                  Complete: 3 bytes consumed, chunk size 0
+4d2                    Partial
+4d2 \t\r\n             Complete: 7 bytes consumed, chunk size 1234
+4d2\n                  Err(InvalidChunkSize): invalid chunk size
+xyz\r\n                Err(InvalidChunkSize): invalid chunk size
+fffffffffffffffff\r\n  Err(InvalidChunkSize): invalid chunk size</pre></div>
+      </div>
+      <div class="cs">
+        <div class="cs-h"><b>ParserConfig switches</b><span>Four messages the default parser refuses, each parsed again with one switch on</span></div>
+        <pre class="cs-in">response  HTTP/1.1 200 OK\r\nContent-Length : 5\r\n\r\n
+ 1  ParserConfig::default()
+ 2  .allow_spaces_after_header_name_in_responses(true)
+request   GET    /index.html    HTTP/1.1\r\nHost: a\r\n\r\n
+ 3  ParserConfig::default()
+ 4  .allow_multiple_spaces_in_request_line_delimiters(true)
+response  HTTP/1.1 200 OK\r\nX-Note: first\r\n second\r\n\r\n
+ 5  ParserConfig::default()
+ 6  .allow_obsolete_multiline_headers_in_responses(true)
+request   GET / HTTP/1.1\r\nBad Header: x\r\nHost: a\r\n\r\n
+ 7  ParserConfig::default()
+ 8  .ignore_invalid_headers_in_requests(true)</pre>
+        <div class="cs-out"><span class="k">original and nano, identical</span><pre>1  Err(HeaderName): invalid header name
+2  Complete: 39 bytes; HTTP/1.1 200 OK; headers: Content-Length: 5
+3  Err(Token): invalid token
+4  Complete: 43 bytes; GET /index.html HTTP/1.1; headers: Host: a
+5  Err(HeaderName): invalid header name
+6  Complete: 43 bytes; HTTP/1.1 200 OK; headers: X-Note: first\r\n second
+7  Err(HeaderName): invalid header name
+8  Complete: 42 bytes; GET / HTTP/1.1; headers: Host: a</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec" id="speed" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">Speed, measured on both.</h2>
+        <p class="lede">6 benchmarks of what httparse is for, run on both in alternation.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">what is timed</th><th scope="col">unit</th><th scope="col">original</th><th scope="col">nano</th><th scope="col">nano against the original</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Parse a browser&#x27;s GET request (9 headers, 720 bytes)</th><td data-l="unit">ns/op</td><td data-l="original">188</td><td data-l="nano">283</td><td data-l="nano against the original">0.67× the speed</td></tr>
+            <tr><th scope="row">Parse a short GET request (2 headers, 68 bytes)</th><td data-l="unit">ns/op</td><td data-l="original">42.4</td><td data-l="nano">54.8</td><td data-l="nano against the original">0.77× the speed</td></tr>
+            <tr><th scope="row">Parse a response (10 headers, 699 bytes)</th><td data-l="unit">ns/op</td><td data-l="original">194</td><td data-l="nano">292</td><td data-l="nano against the original">0.67× the speed</td></tr>
+            <tr><th scope="row">Parse a short response (2 headers, 91 bytes)</th><td data-l="unit">ns/op</td><td data-l="original">40.0</td><td data-l="nano">53.3</td><td data-l="nano against the original">0.75× the speed</td></tr>
+            <tr><th scope="row">Parse one header with a value of 4,096 bytes</th><td data-l="unit">ns/op</td><td data-l="original">880</td><td data-l="nano">910</td><td data-l="nano against the original">0.97× the speed</td></tr>
+            <tr><th scope="row">Parse 128 short header lines</th><td data-l="unit">ns/op</td><td data-l="original">1,201</td><td data-l="nano">2,400</td><td data-l="nano against the original">0.50× the speed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">The repository&#x27;s own criterion benchmark (benches/parse.rs) with its bench profile (opt-level 3, LTO, one codegen unit), built for both trees with rustc 1.100.1 and no target CPU flags (plain x86-64), so each tree picks its SIMD level when it runs: the processor (Intel Xeon Gold 6442Y) has AVX2, and the AVX2 scanners were active in both. Runs alternate original, nano on one core of one compute node; the median of 7 runs of criterion&#x27;s estimate, with the least and the most. Each figure is a median; a compute node is shared, and timings move by a few percent from run to run.</p>
+    </div>
+  </section>
+
+  <section class="rsec" id="code" data-reveal>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2 grad">What was written again.</h2>
+        <p class="lede">The size of the parser, before and after, counted in tokens.</p>
+      </div>
+      <div class="scroll">
+        <table class="rt">
+          <thead><tr><th scope="col">part of the repository</th><th scope="col">files</th><th scope="col">tokens</th><th scope="col">lines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Written again<span>the parser</span></th><td data-l="files"><span class="v"><b>5</b><i>6</i></span></td><td data-l="tokens"><span class="v"><b>9,381</b><i>17,265</i></span></td><td data-l="lines"><span class="v"><b>1,192</b><i>2,124</i></span></td></tr>
+            <tr><th scope="row">Kept as the original<span>the same bytes in both; not counted</span></th><td data-l="files">3</td><td data-l="tokens">3,396</td><td data-l="lines">399</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Source files only, without tests. Where two figures stand in a cell, the nano code's is over the original's.</p>
+
+      <ul class="kv">
+        <li><span class="m">language</span><span>Rust</span></li>
+        <li><span class="m">written again</span><span>17,265 to 9,381 tokens <em>(−45.7%)</em></span></li>
+        <li><span class="m">frozen first</span><span>22 behavior checks; the nano code passes all</span></li>
+        <li><span class="m">capabilities</span><span>9 of 9 kept</span></li>
+        <li><span class="m">installation</span><span>1 of 1 check: the crate builds</span></li>
+        <li><span class="m">cost of the run</span><span>$58.73</span></li>
+        <li><span class="m">tests the run designed</span><span>18 files, beside the code</span></li>
+        <li><span class="m">measured here with</span><span>rustc 1.100.1, x86_64-unknown-linux-gnu</span></li>
+        <li><span class="m">its own tests, run here</span><span>360 passed, on both</span></li>
+        <li><span class="m">note</span><span>The figure leaves out the unit tests that the original keeps inside its source files. With them, the files went from 31,974 to 9,381 tokens.</span></li>
+        <li><span class="m">note</span><span>No SIMD back end was left out: the AVX2 and SSE4.2 scanners are the original's files, and the parser, the word-at-a-time scanners and the NEON scanners were written again. Beyond the six inputs, 20 million more got the same answer from both, in five builds.</span></li>
+        <li><span class="m">note</span><span>The nano code is slower on whole messages: a browser's request takes 1.5 times the original's time, and 128 short header lines twice. The original has a shortcut for the methods GET and POST that the nano code does not have. On a long header value, where the kept scanners do the work, the two are equal. The run had no performance criteria.</span></li>
+        <li><span class="m">note</span><span>The run was delivered with one gap: the fuzz targets were written again without a check, because the fuzzing library was not at hand where the run ran.</span></li>
+      </ul>
+      <p class="src"><a class="ln" href="https://github.com/seanmonstar/httparse" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>seanmonstar/httparse</a> at commit a0fa552e. The nano code: <a class="ln" href="https://github.com/nanolize/httparse-nano" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg>nanolize/httparse-nano</a>.</p>
+    </div>
+  </section>
