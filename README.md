@@ -35,6 +35,7 @@ Agents write more of our code every day, and codebases bloat. Bloat is cognitive
 git clone https://github.com/NVlabs/nanolize.git
 python3 -m venv ~/.local/share/nanolize/venv
 ~/.local/share/nanolize/venv/bin/pip install ./nanolize
+mkdir -p ~/.local/bin
 ln -s ~/.local/share/nanolize/venv/bin/nanolize ~/.local/bin/nanolize
 nanolize --version
 ```
