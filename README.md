@@ -1,18 +1,20 @@
 <p>
 <picture><img src="docs/assets/readme/hero/top.gif" width="100%" align="top"
   alt="nanolize Code with Agents. One line in a terminal: an agent (claude, codex, gemini, deepseek), nanolize, a repository."></picture><picture><img src="docs/assets/readme/hero/row-left.png" width="6.77%" align="top"
-  alt=""></picture><a href="https://nvlabs.github.io/nanolize/"><picture><img src="docs/assets/readme/hero/project-page.png" width="15%" align="top"
-  alt="Project page"></picture></a><picture><img src="docs/assets/readme/hero/gap-1.png" width="1.041%" align="top"
-  alt=""></picture><a href="https://nvlabs.github.io/nanolize/doc"><picture><img src="docs/assets/readme/hero/document.png" width="13.229%" align="top"
-  alt="Document"></picture></a><picture><img src="docs/assets/readme/hero/gap-2.png" width="1.041%" align="top"
-  alt=""></picture><a href="#quick-start"><picture><img src="docs/assets/readme/hero/quick-start.png" width="13.75%" align="top"
-  alt="Quick start"></picture></a><picture><img src="docs/assets/readme/hero/gap-3.png" width="1.041%" align="top"
-  alt=""></picture><a href="https://github.com/NVlabs/nanolize/blob/main/tech_report_nanolize.pdf"><picture><img src="docs/assets/readme/hero/tech-report.png" width="14.479%" align="top"
-  alt="Tech Report"></picture></a><picture><img src="docs/assets/readme/hero/gap-4.png" width="1.041%" align="top"
-  alt=""></picture><a href="https://discord.gg/dfVuTAB4GD"><picture><img src="docs/assets/readme/hero/discord.png" width="11.145%" align="top"
-  alt="Discord"></picture></a><picture><img src="docs/assets/readme/hero/gap-5.png" width="1.041%" align="top"
-  alt=""></picture><picture><img src="docs/assets/readme/hero/wechat.png" width="11.458%" align="top"
-  alt="WeChat"></picture><picture><img src="docs/assets/readme/hero/row-right.png" width="8.95%" align="top"
+  alt=""></picture><a href="https://nvlabs.github.io/nanolize/"><picture><img src="docs/assets/readme/hero/project-page.png" width="13.645%" align="top"
+  alt="Project page"></picture></a><picture><img src="docs/assets/readme/hero/gap-1.png" width="0.937%" align="top"
+  alt=""></picture><a href="https://youtu.be/xcmsp6PqqwI"><picture><img src="docs/assets/readme/hero/video.png" width="8.854%" align="top"
+  alt="Video"></picture></a><picture><img src="docs/assets/readme/hero/gap-2.png" width="0.937%" align="top"
+  alt=""></picture><a href="https://nvlabs.github.io/nanolize/doc"><picture><img src="docs/assets/readme/hero/document.png" width="12.031%" align="top"
+  alt="Document"></picture></a><picture><img src="docs/assets/readme/hero/gap-3.png" width="0.937%" align="top"
+  alt=""></picture><a href="#quick-start"><picture><img src="docs/assets/readme/hero/quick-start.png" width="12.5%" align="top"
+  alt="Quick start"></picture></a><picture><img src="docs/assets/readme/hero/gap-4.png" width="0.989%" align="top"
+  alt=""></picture><a href="https://github.com/NVlabs/nanolize/blob/main/tech_report_nanolize.pdf"><picture><img src="docs/assets/readme/hero/tech-report.png" width="13.177%" align="top"
+  alt="Tech Report"></picture></a><picture><img src="docs/assets/readme/hero/gap-5.png" width="0.937%" align="top"
+  alt=""></picture><a href="https://discord.gg/dfVuTAB4GD"><picture><img src="docs/assets/readme/hero/discord.png" width="10.156%" align="top"
+  alt="Discord"></picture></a><picture><img src="docs/assets/readme/hero/gap-6.png" width="0.937%" align="top"
+  alt=""></picture><picture><img src="docs/assets/readme/hero/wechat.png" width="10.416%" align="top"
+  alt="WeChat"></picture><picture><img src="docs/assets/readme/hero/row-right.png" width="6.77%" align="top"
   alt=""></picture><picture><img src="docs/assets/readme/hero/bottom.png" width="100%" align="top"
   alt="Join the nanolize community to ask questions, share nano repositories, and discuss ideas. Scan to join Discord or WeChat."></picture>
 </p>
@@ -20,8 +22,6 @@
 ## 💡 TLDR: *nanolize* rewrites a repository from scratch into a nano one. Half the tokens, and preserve all (selected) behaviors.
 
 Agents write more of our code every day, and codebases bloat. Bloat is cognitive load. Agents pay for it in tokens, every time they read, edit or run the code. *nanolize* rewrites the code so that every one of those tasks costs less. Install *nanolize* once, name a repository, and the coding agent you already use does the rewrite.
-
-🎬 Watch the *nanolize* video on **[YouTube](https://youtu.be/xcmsp6PqqwI)**.
 
 ## Quick Start
 
