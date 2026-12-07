@@ -27,7 +27,7 @@ Agents write more of our code every day, and codebases bloat. Bloat is cognitive
 
 ### Installation
 
-*nanolize* needs Python 3.11 or later, Git, and a coding agent that is logged in. Claude Code runners also need `bwrap` (bubblewrap).
+*nanolize* needs Python 3.11 or later, Git, and a coding agent that is logged in. Claude Code and Gemini runners also need `bwrap` (bubblewrap).
 
 1. Install the runtime, and put the `nanolize` command on the `PATH` your agent starts with:
 
@@ -50,6 +50,9 @@ claude plugin install nanolize@nanolize
 # Codex
 codex plugin marketplace add https://github.com/NVlabs/nanolize.git
 codex plugin add nanolize@nanolize
+
+# Gemini (Antigravity CLI), from the clone of step 1
+agy plugin install ./nanolize
 ```
 
 Any other agent that speaks MCP can start the server itself with `nanolize serve`.
@@ -61,6 +64,7 @@ Start a conversation next to the repository and name its folder. The folder must
 ```text
 /nanolize:nanolize path/to/repo        # Claude Code
 $nanolize path/to/repo                 # Codex
+/nanolize path/to/repo                 # Gemini (Antigravity CLI)
 ```
 
 The agent opens a local page that shows the run as it goes. You choose the capabilities to keep there and press Submit. To let a run go from start to end with nobody at the keyboard, name the scope and add `unattended=on`:
@@ -73,7 +77,7 @@ A run writes nothing into your checkout and commits nothing on your branch. It w
 
 When a run is over, `nanolize stop` ends what it left running.
 
-📖 Every option, the run page and setup for other agents such as Antigravity and pi are in the **[documentation](https://nvlabs.github.io/nanolize/doc)**.
+📖 Every option, the run page and setup for other agents such as pi are in the **[documentation](https://nvlabs.github.io/nanolize/doc)**.
 
 ## Examples
 
