@@ -7,7 +7,7 @@
   alt="Document"></picture></a><picture><img src="docs/assets/readme/hero/gap-2.png" width="1.041%" align="top"
   alt=""></picture><a href="#quick-start"><picture><img src="docs/assets/readme/hero/quick-start.png" width="13.75%" align="top"
   alt="Quick start"></picture></a><picture><img src="docs/assets/readme/hero/gap-3.png" width="1.041%" align="top"
-  alt=""></picture><a href="https://arxiv.org/abs/xxx"><picture><img src="docs/assets/readme/hero/tech-report.png" width="14.479%" align="top"
+  alt=""></picture><a href="https://github.com/NVlabs/nanolize/blob/main/tech_report_nanolize.pdf"><picture><img src="docs/assets/readme/hero/tech-report.png" width="14.479%" align="top"
   alt="Tech Report"></picture></a><picture><img src="docs/assets/readme/hero/gap-4.png" width="1.041%" align="top"
   alt=""></picture><a href="https://discord.gg/dfVuTAB4GD"><picture><img src="docs/assets/readme/hero/discord.png" width="11.145%" align="top"
   alt="Discord"></picture></a><picture><img src="docs/assets/readme/hero/gap-5.png" width="1.041%" align="top"
