@@ -503,7 +503,10 @@ configured launcher; multi-node orchestration is not inferred. Queued, running,
 exited and behavior-verified are different outcomes. Backend tests use a fake
 scheduler command interface; they are not a claim that a real cluster job or GPU
 test has run. Cluster-specific accounting and environment policies still need a
-real acceptance job when the owner chooses to use that cluster.
+real acceptance job when the owner chooses to use that cluster. For example, on the
+cluster where LongLive was rewritten ([longlive-nano](https://github.com/nanolize/longlive-nano)),
+the GPU partition refused batches that requested no GPU, so every check batch had to
+ask for one.
 
 ## Keep client and service contracts aligned
 
