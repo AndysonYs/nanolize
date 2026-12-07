@@ -51,8 +51,8 @@ claude plugin install nanolize@nanolize
 codex plugin marketplace add https://github.com/NVlabs/nanolize.git
 codex plugin add nanolize@nanolize
 
-# Gemini (Antigravity CLI), from the clone of step 1
-agy plugin install ./nanolize
+# Gemini (Antigravity CLI)
+agy plugin install https://github.com/NVlabs/nanolize.git
 ```
 
 Any other agent that speaks MCP can start the server itself with `nanolize serve`.
